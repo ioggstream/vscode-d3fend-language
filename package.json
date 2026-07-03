@@ -1,0 +1,51 @@
+{
+  "name": "d3fend-language",
+  "version": "0.1.0",
+  "displayName": "D3FEND Language Support",
+  "description": "Autocompletion for MITRE D3FEND concepts (d3f: prefix) in markdown documents",
+  "icon": "docs/logo.png",
+  "keywords": [
+    "d3fend",
+    "markdown",
+    "completion",
+    "security"
+  ],
+  "publisher": "ioggstream",
+  "license": "MIT",
+  "repository": {
+    "url": "https://github.com/ioggstream/vscode-d3fend-language.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ioggstream/vscode-d3fend-language/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/index.js",
+  "browser": "./dist/web/index.js",
+  "categories": [
+    "Other"
+  ],
+  "contributes": {},
+  "devDependencies": {
+    "@stylistic/eslint-plugin-js": "^2.9.0",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.72.0",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "scripts": {
+    "compile-ext": "npx tsx ./build/esbuild-extension.ts",
+    "watch-ext": "npx tsx ./build/esbuild-extension.ts --watch",
+    "package-ext": "npx tsx ./build/esbuild-extension.ts --production",
+    "vscode:prepublish": "npm run package-ext",
+    "lint": "eslint src"
+  }
+}

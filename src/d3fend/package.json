@@ -1,0 +1,20 @@
+{
+  "name": "@ioggstream/d3fend-data",
+  "version": "0.1.0",
+  "description": "MITRE D3FEND data for editor tooling: completion items (data.ts, requires the vscode API) and mermaid shape/icon mappings (icons.ts). Distributed as TypeScript sources; bundle with esbuild or similar.",
+  "license": "MIT",
+  "repository": {
+    "url": "https://github.com/ioggstream/vscode-d3fend-language.git",
+    "directory": "src/d3fend"
+  },
+  "main": "index.ts",
+  "types": "index.ts",
+  "files": [
+    "index.ts",
+    "data.ts",
+    "icons.ts"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
