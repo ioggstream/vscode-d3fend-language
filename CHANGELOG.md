@@ -8,6 +8,9 @@
   pick to browse a concept's parents and children.
 - Generated data gains a `parents` field per item
   (see [ADR 3](docs/adr/0003-hierarchy-navigation.md)).
+- Hovering a `d3f:` token in markdown — including inside mermaid code
+  blocks — shows the concept's label, definition, hierarchy links and a
+  link to d3fend.mitre.org (see [ADR 4](docs/adr/0004-hover-provider.md)).
 
 ## 0.1.0 - Jul 3, 2026
 

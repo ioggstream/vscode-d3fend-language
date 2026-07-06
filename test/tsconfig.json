@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "target": "es2022",
+        "strict": true,
+        "baseUrl": "..",
+        "paths": {
+            "vscode": ["test/vscode-stub.ts"]
+        }
+    },
+    "include": ["../src/**/*.ts", "./*.ts"]
+}
