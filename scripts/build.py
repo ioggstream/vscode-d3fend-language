@@ -25,13 +25,14 @@ KIND_MAP = {
 
 
 def generate_vscode_completion(items):
-    def _item(label, documentation, insert_text, rdf_type):
+    def _item(label, documentation, insert_text, rdf_type, parents):
         kind = KIND_MAP[rdf_type]
         return f"""    {{
         label: '{label}',
         kind: vscode.CompletionItemKind.{kind},
         documentation: {json.dumps(documentation)},
         insertText: '{insert_text}',
+        parents: {json.dumps(parents)},
     }}
 """
 
@@ -53,26 +54,41 @@ def query_items(g):
     items = []
     for rdf_type in KIND_MAP:
         rdf_predicate = (
-            "rdfs:subPropertyOf*"
+            "rdfs:subPropertyOf"
             if rdf_type == "d3f:d3fend-object-property"
-            else "rdfs:subClassOf*"
+            else "rdfs:subClassOf"
         )
         ret = g.query(
             f"""
             SELECT DISTINCT ?s ?label ?documentation
             WHERE {{
-                ?s {rdf_predicate} {rdf_type};
+                ?s {rdf_predicate}* {rdf_type};
                     rdfs:label ?label;
                     d3f:definition ?documentation
                     . }}
             """
         )
+        # Direct parent edges within the same root concept.
+        edges = g.query(
+            f"""
+            SELECT DISTINCT ?s ?parent
+            WHERE {{
+                ?s {rdf_predicate}* {rdf_type} ;
+                    {rdf_predicate} ?parent .
+                ?parent {rdf_predicate}* {rdf_type} .
+            }}
+            """
+        )
+        parents = {}
+        for s, parent in edges:
+            parents.setdefault(s.fragment, set()).add(parent.fragment)
         items.extend(
             {
                 "label": x[1],
                 "documentation": x[2],
                 "insert_text": x[0].fragment,
                 "rdf_type": rdf_type,
+                "parents": sorted(parents.get(x[0].fragment, ())),
             }
             for x in ret
         )

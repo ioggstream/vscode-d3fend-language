@@ -1,5 +1,14 @@
 # Change Log
 
+## Unreleased
+
+- Completion documentation shows the concept hierarchy: definition plus
+  **Parents** / **Children** links.
+- New `d3fend.showHierarchy` command (invoked from those links): a quick
+  pick to browse a concept's parents and children.
+- Generated data gains a `parents` field per item
+  (see [ADR 3](docs/adr/0003-hierarchy-navigation.md)).
+
 ## 0.1.0 - Jul 3, 2026
 
 - Initial release of **D3FEND Language Support** (`d3fend-language`).

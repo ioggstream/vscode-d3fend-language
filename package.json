@@ -19,7 +19,7 @@
     "url": "https://github.com/ioggstream/vscode-d3fend-language/issues"
   },
   "engines": {
-    "vscode": "^1.100.0"
+    "vscode": "^1.120.0"
   },
   "activationEvents": [
     "onLanguage:markdown"
