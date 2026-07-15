@@ -1,6 +1,6 @@
 {
   "name": "@ioggstream/d3fend-data",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MITRE D3FEND data for editor tooling: completion items (data.ts, requires the vscode API) and mermaid shape/icon mappings (icons.ts). Distributed as TypeScript sources; bundle with esbuild or similar.",
   "license": "MIT",
   "repository": {

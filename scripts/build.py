@@ -13,14 +13,16 @@ from rdflib import Graph  # pip install rdflib
 
 logging.basicConfig(level=logging.INFO)
 
-D3FEND_TTL = "https://next.d3fend.mitre.org/ontologies/d3fend.ttl"
+D3FEND_TTL = Path("/tmp/d3fend.ttl")
+D3FEND_HTTP = "https://next.d3fend.mitre.org/ontologies/d3fend.ttl"
 OUTPUT = Path(__file__).parent.parent / "src" / "d3fend" / "data.ts"
 
 KIND_MAP = {
     "d3f:DefensiveTechnique": "Interface",
     "d3f:OffensiveTechnique": "Event",
-    "d3f:DigitalArtifact": "Class",
+    "d3f:Artifact": "Class",
     "d3f:d3fend-object-property": "Property",
+    "d3f:D3FENDCore": "Class",
 }
 
 
@@ -49,10 +51,42 @@ export const D3FEND_DATA = COMPLETION_DATA.reduce((acc: {{ [key: string]: typeof
 }}, {{}});
 """
 
+def _core_items(g):
+    """
+    Add d3f:D3FENDCore items that are not subclasses of other classes.
+    """
+    ret: list[tuple] = g.query(
+        """
+        SELECT DISTINCT ?s ?label ?documentation
+        WHERE {
+            ?s rdfs:subClassOf d3f:D3FENDCore ;
+                rdfs:label ?label ;
+                d3f:definition ?documentation .
+            FILTER NOT EXISTS {
+                ?s rdfs:subClassOf ?parent .
+                FILTER (?parent != d3f:D3FENDCore)
+            }
+        }
+        """
+    )
+    return ret
+
 
 def query_items(g):
     items = []
+    items.extend(
+        {
+            "label": x[1],
+            "documentation": x[2],
+            "insert_text": x[0].fragment,
+            "rdf_type": "d3f:D3FENDCore",
+            "parents": [],
+        }
+        for x in _core_items(g)
+    )
     for rdf_type in KIND_MAP:
+        if rdf_type == "d3f:D3FENDCore":
+            continue
         rdf_predicate = (
             "rdfs:subPropertyOf"
             if rdf_type == "d3f:d3fend-object-property"
@@ -96,9 +130,16 @@ def query_items(g):
 
 
 def generate_files():
+    if not D3FEND_TTL.exists():
+        logging.info("Downloading %s", D3FEND_HTTP)
+        import requests
+        D3FEND_TTL.write_bytes(requests.get(D3FEND_HTTP).content)
+    else:
+        logging.info("Using cached %s", D3FEND_TTL)
+
     g = Graph()
     logging.info("Parsing %s (this can take a while)", D3FEND_TTL)
-    g.parse(D3FEND_TTL)
+    g.parse(D3FEND_TTL, format="text/turtle")
     items = query_items(g)
     OUTPUT.write_text(generate_vscode_completion(items))
     logging.info("Generated %s with %d items", OUTPUT, len(items))

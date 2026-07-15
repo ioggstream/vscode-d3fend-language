@@ -15,21 +15,18 @@ from build import KIND_MAP, generate_vscode_completion
 DATA_TS = Path(__file__).parent.parent / "src" / "d3fend" / "data.ts"
 
 HEADER = "import * as vscode from 'vscode';"
-ARRAY_RE = re.compile(
-    r"export const COMPLETION_DATA = \[(?P<items>.*)\];", re.DOTALL
-)
+ARRAY_RE = re.compile(r"export const COMPLETION_DATA = \[(?P<items>.*)\];", re.DOTALL)
 ITEM_RE = re.compile(
     r"\{\s*"
     r"label: '(?P<label>[^']*)',\s*"
     r"kind: vscode\.CompletionItemKind\.(?P<kind>\w+),\s*"
     r"documentation: (?P<documentation>\"(?:[^\"\\]|\\.)*\"),\s*"
     r"insertText: '(?P<insert_text>[^']*)',\s*"
+    r"parents: (?P<parents>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*"
     r"\}",
     re.DOTALL,
 )
-FOOTER_RE = re.compile(
-    r"export const D3FEND_DATA = COMPLETION_DATA\.reduce", re.DOTALL
-)
+FOOTER_RE = re.compile(r"export const D3FEND_DATA = COMPLETION_DATA\.reduce", re.DOTALL)
 VALID_KINDS = set(KIND_MAP.values())
 
 SAMPLE_ITEMS = [
@@ -38,24 +35,28 @@ SAMPLE_ITEMS = [
         "documentation": 'A method with "quotes" and\nnewlines.',
         "insert_text": "DefensiveTechnique",
         "rdf_type": "d3f:DefensiveTechnique",
+        "parents": [],
     },
     {
         "label": "Phishing",
         "documentation": "An offensive technique.",
         "insert_text": "Phishing",
         "rdf_type": "d3f:OffensiveTechnique",
+        "parents": ["OffensiveTechnique"],
     },
     {
         "label": "Access Token",
         "documentation": "A digital artifact.",
         "insert_text": "AccessToken",
         "rdf_type": "d3f:DigitalArtifact",
+        "parents": ["Credential", "DigitalArtifact"],
     },
     {
         "label": "accesses",
         "documentation": "An object property.",
         "insert_text": "accesses",
         "rdf_type": "d3f:d3fend-object-property",
+        "parents": [],
     },
 ]
 
@@ -68,10 +69,11 @@ def assert_compliant(text, expected_item_count=None):
     assert items, "COMPLETION_DATA has no parseable items"
     if expected_item_count is not None:
         assert len(items) == expected_item_count
-    for label, kind, documentation, insert_text in items:
+    for label, kind, documentation, insert_text, parents in items:
         assert kind in VALID_KINDS, f"unexpected kind {kind} for {label}"
         assert insert_text, f"empty insertText for {label}"
         assert documentation.startswith('"') and documentation.endswith('"')
+        assert parents.startswith("[") and parents.endswith("]")
     assert FOOTER_RE.search(text), "missing D3FEND_DATA footer"
 
 

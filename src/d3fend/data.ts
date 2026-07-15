@@ -2,6 +2,62 @@ import * as vscode from 'vscode';
 
 export const COMPLETION_DATA = [
     {
+        label: 'Agent',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An entity capable of performing intentional actions.",
+        insertText: 'Agent',
+        parents: [],
+    }
+    ,    {
+        label: 'Artifact',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A man-made object taken as a whole.",
+        insertText: 'Artifact',
+        parents: [],
+    }
+    ,    {
+        label: 'Condition',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An assumption on which rests the validity or effect of something else.",
+        insertText: 'Condition',
+        parents: [],
+    }
+    ,    {
+        label: 'Event',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An Event is an occurrence or action within a system, process, or environment within a finite span of time.",
+        insertText: 'Event',
+        parents: [],
+    }
+    ,    {
+        label: 'Physical Location',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "The terms location  [here, a physical location] and place in geography are used to identify a point or an area on the Earth's surface or elsewhere. The term location generally implies a higher degree of certainty than place, which often indicates an entity with an ambiguous boundary, relying more on human or social attributes of place identity and sense of place than on geometry. The distinction between space and place is considered a central concern of geography, and has been addressed by scholars such as Yi-Fu Tuan and John Agnew.",
+        insertText: 'PhysicalLocation',
+        parents: [],
+    }
+    ,    {
+        label: 'Time',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "Time is the one-dimensional continuum of temporal regions within which all processes unfold and at which all continuants exist. A temporal region is a specific portion of this continuum that may be either zero-dimensional (a temporal instant) or one-dimensional (a temporal interval). Temporal regions serve as the temporal boundaries and extents for occurrents (processes, events) and provide the temporal indexing for the existence of continuants (entities that persist through time).",
+        insertText: 'Time',
+        parents: [],
+    }
+    ,    {
+        label: 'Vulnerability',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A Vulnerability is a publicly disclosed instance of one or more weaknesses in a product that an attacker could exploit, violating its confidentiality, integrity, or availability.",
+        insertText: 'Vulnerability',
+        parents: [],
+    }
+    ,    {
+        label: 'Weakness',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A weakness is a condition in a software, firmware, hardware, or service component that, under certain circumstances, could contribute to the introduction of vulnerabilities.",
+        insertText: 'Weakness',
+        parents: [],
+    }
+    ,    {
         label: 'Defensive Technique',
         kind: vscode.CompletionItemKind.Interface,
         documentation: "A method which makes a computer system more difficult to attack.",
@@ -7849,11 +7905,18 @@ export const COMPLETION_DATA = [
         parents: ["ResourceDevelopmentTechnique"],
     }
     ,    {
+        label: 'Artifact',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A man-made object taken as a whole.",
+        insertText: 'Artifact',
+        parents: [],
+    }
+    ,    {
         label: 'Digital Artifact',
         kind: vscode.CompletionItemKind.Class,
         documentation: "An information-bearing artifact (object) that is, or is encoded to be used with, a digital computer system. This concept is broad to include the literal instances of an artifact, or an implicit summarization of changes to or properties of other artifacts.",
         insertText: 'DigitalArtifact',
-        parents: [],
+        parents: ["Artifact"],
     }
     ,    {
         label: 'Digital Information',
@@ -11115,7 +11178,7 @@ export const COMPLETION_DATA = [
         kind: vscode.CompletionItemKind.Class,
         documentation: "A digital system is a group of interacting or interrelated digital artifacts that act according to a set of rules to form a unified whole. A digital system, surrounded and influenced by its environment, is described by its boundaries, structure and purpose and expressed in its functioning. Systems are the subjects of study of systems theory.",
         insertText: 'DigitalSystem',
-        parents: ["DigitalInformationBearer"],
+        parents: ["DigitalInformationBearer", "System"],
     }
     ,    {
         label: 'Legacy System',
@@ -11318,7 +11381,7 @@ export const COMPLETION_DATA = [
         kind: vscode.CompletionItemKind.Class,
         documentation: "Hardware devices are the physical artifacts that constitute a network or computer system. Hardware devices are the physical parts or components of a computer, such as the monitor, keyboard, computer data storage, hard disk drive (HDD), graphic cards, sound cards, memory (RAM), motherboard, and so on, all of which are tangible physical objects. By contrast, software is instructions that can be stored and run by hardware. Hardware is directed by the software to execute any command or instruction. A combination of hardware and software forms a usable computing system.",
         insertText: 'HardwareDevice',
-        parents: ["DigitalInformationBearer"],
+        parents: ["DigitalInformationBearer", "PhysicalArtifact"],
     }
     ,    {
         label: 'Data Acquisition Unit',
@@ -11339,7 +11402,7 @@ export const COMPLETION_DATA = [
         kind: vscode.CompletionItemKind.Class,
         documentation: "A system comprised of an automatic door closer on the door, an input device, a controlling device, and a lock, usually mechanical, which is released or activated when the correct combination is entered or correct token is presented.",
         insertText: 'ElectronicCombinationLock',
-        parents: ["HardwareDevice"],
+        parents: ["CombinationLock", "HardwareDevice"],
     }
     ,    {
         label: 'Input Device',
@@ -13818,6 +13881,118 @@ export const COMPLETION_DATA = [
         documentation: "In the context of computer operating systems, a volume or logical drive is a single accessible storage area with a single file system, typically (though not necessarily) resident on a single partition of a hard disk. Although a volume might be different from a physical disk drive, it can still be accessed with an operating system's logical interface. However, a volume differs from a partition.",
         insertText: 'Volume',
         parents: ["DigitalInformationBearer"],
+    }
+    ,    {
+        label: 'Computer Enclosure',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A part providing protection of computer equipment against certain external influences and protects against direct contact.",
+        insertText: 'ComputerEnclosure',
+        parents: ["PhysicalArtifact"],
+    }
+    ,    {
+        label: 'Computer Cabinet',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A computer cabinet houses one or more computers and can range in size and material.",
+        insertText: 'ComputerCabinet',
+        parents: ["ComputerEnclosure"],
+    }
+    ,    {
+        label: 'Computer Case',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A computer case is a computer enclosure which encloses a single primary computer.",
+        insertText: 'ComputerCase',
+        parents: ["ComputerEnclosure"],
+    }
+    ,    {
+        label: 'Physical Key',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A physical key is used to operate a lock, typically metal, designed with specific markers that match the internal mechanism of a lock, allowing it to rotate the lock when inserted.",
+        insertText: 'PhysicalKey',
+        parents: ["PhysicalArtifact"],
+    }
+    ,    {
+        label: 'Physical Lock',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A lock is a mechanical latching device for securing moveable portions of physical barriers in a secured position.",
+        insertText: 'PhysicalLock',
+        parents: ["PhysicalArtifact"],
+    }
+    ,    {
+        label: 'Combination Lock',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A combination lock is a type of locking device in which a sequence of symbols, usually numbers, is used to open the lock.",
+        insertText: 'CombinationLock',
+        parents: ["PhysicalLock"],
+    }
+    ,    {
+        label: 'Physical Key Lock',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A mechanical locking device for securing moveable portions of physical barriers (e.g., doors, gates, drawers) in a secured position.",
+        insertText: 'PhysicalKeyLock',
+        parents: ["PhysicalLock"],
+    }
+    ,    {
+        label: 'Signal',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "In electronics and telecommunications, signal refers to any time-varying voltage, current, or electromagnetic wave that carries information.",
+        insertText: 'Signal',
+        parents: ["PhysicalArtifact"],
+    }
+    ,    {
+        label: 'Electrical Signal',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "Time-varying voltage or current that carries information.",
+        insertText: 'ElectricalSignal',
+        parents: ["Signal"],
+    }
+    ,    {
+        label: 'Electromagnetic Signal',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An electromagnetic wave that carries information.",
+        insertText: 'ElectromagneticSignal',
+        parents: ["Signal"],
+    }
+    ,    {
+        label: 'GNSS Signal',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A GNSS (Global Navigation Satellite System) signal is a low-power radio signal broadcast from satellites that contains a carrier wave, a ranging code, and a navigation message. The receiver uses the carrier wave to precisely measure the time it takes for the signal to travel from the satellite, while the navigation message provides essential information like the satellite's position (ephemeris) and clock information.",
+        insertText: 'GNSSSignal',
+        parents: ["ElectromagneticSignal"],
+    }
+    ,    {
+        label: 'Vehicle',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A vehicle is a machine designed for self-propulsion, usually to transport people, cargo, or both.",
+        insertText: 'Vehicle',
+        parents: ["PhysicalArtifact"],
+    }
+    ,    {
+        label: 'Spacecraft',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A spacecraft is a vehicle that is designed to fly and operate in outer space. Spacecraft are used for a variety of purposes, including communications, Earth observation, meteorology, navigation, space colonization, planetary exploration, and transportation of humans and cargo.",
+        insertText: 'Spacecraft',
+        parents: ["Vehicle"],
+    }
+    ,    {
+        label: 'Satellite',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A satellite or an artificial satellite is an object, typically a spacecraft, placed into orbit around a celestial body. They have a variety of uses, including communication relay, weather forecasting, navigation (GPS), broadcasting, scientific research, and Earth observation.",
+        insertText: 'Satellite',
+        parents: ["Spacecraft"],
+    }
+    ,    {
+        label: 'GNSS Satellite',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A GNSS satellite is part of a space-based constellation that transmits signals, allowing receivers on Earth to determine their position, navigation, and timing (PNT) through trilateration.",
+        insertText: 'GNSSSatellite',
+        parents: ["Satellite"],
+    }
+    ,    {
+        label: 'System',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An artifact (instrumentality) that combines interrelated interacting artifacts designed to work as a coherent entity.  [Note that not all digital artifacts are systems nor are all systems digital artifacts.]",
+        insertText: 'System',
+        parents: ["Artifact"],
     }
     ,    {
         label: 'd3fend-kb-object-property',

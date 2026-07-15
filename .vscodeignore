@@ -1,7 +1,6 @@
 .vscode/**
 .vscode-test/**
 build/
-scripts/
 src/
 **/*.map
 .gitignore
@@ -13,3 +12,10 @@ test-workspace/
 *docker*
 *.sh
 *.vsix
+.ruff_cache
+.pytest_cache
+test/*
+# dev
+.pre-commit-config.yaml
+lesson.md
+scripts/
