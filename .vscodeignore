@@ -21,3 +21,4 @@ test/*
 lesson.md
 scripts/
 docs/adr/
+docs/d3fend.ttl

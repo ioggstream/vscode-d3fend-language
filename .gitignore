@@ -9,3 +9,4 @@ dist*
 .hypothesis
 .pytest_cache
 *.py[co]
+docs/d3fend.ttl
