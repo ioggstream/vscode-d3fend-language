@@ -48,7 +48,7 @@ SAMPLE_ITEMS = [
         "label": "Access Token",
         "documentation": "A digital artifact.",
         "insert_text": "AccessToken",
-        "rdf_type": "d3f:DigitalArtifact",
+        "rdf_type": "d3f:Artifact",
         "parents": ["Credential", "DigitalArtifact"],
     },
     {

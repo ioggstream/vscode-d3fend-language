@@ -53,7 +53,9 @@ export const D3FEND_DATA = COMPLETION_DATA.reduce((acc: {{ [key: string]: typeof
 
 def _core_items(g):
     """
-    Add d3f:D3FENDCore items that are not subclasses of other classes.
+    Add d3f:D3FENDCore items that are not subclasses of other classes,
+    to avoid multiple inheritance in the completion data.
+    These items are the "main" classes of the ontology.
     """
     ret: list[tuple] = g.query(
         """
@@ -74,16 +76,33 @@ def _core_items(g):
 
 def query_items(g):
     items = []
-    items.extend(
+    seen_insert_text = set()
+
+    def _add(item):
+        if item["insert_text"] in seen_insert_text:
+            return
+        seen_insert_text.add(item["insert_text"])
+        items.append(item)
+
+    _add(
         {
-            "label": x[1],
-            "documentation": x[2],
-            "insert_text": x[0].fragment,
+            "label": "D3FEND Core",
+            "documentation": "The root class of the D3FEND ontology.",
+            "insert_text": "d3f:D3FENDCore",
             "rdf_type": "d3f:D3FENDCore",
             "parents": [],
         }
-        for x in _core_items(g)
     )
+    for x in _core_items(g):
+        _add(
+            {
+                "label": x[1],
+                "documentation": x[2],
+                "insert_text": x[0].fragment,
+                "rdf_type": "d3f:D3FENDCore",
+                "parents": ["d3f:D3FENDCore"],
+            }
+        )
     for rdf_type in KIND_MAP:
         if rdf_type == "d3f:D3FENDCore":
             continue
@@ -116,16 +135,16 @@ def query_items(g):
         parents = {}
         for s, parent in edges:
             parents.setdefault(s.fragment, set()).add(parent.fragment)
-        items.extend(
-            {
-                "label": x[1],
-                "documentation": x[2],
-                "insert_text": x[0].fragment,
-                "rdf_type": rdf_type,
-                "parents": sorted(parents.get(x[0].fragment, ())),
-            }
-            for x in ret
-        )
+        for x in ret:
+            _add(
+                {
+                    "label": x[1],
+                    "documentation": x[2],
+                    "insert_text": x[0].fragment,
+                    "rdf_type": rdf_type,
+                    "parents": sorted(parents.get(x[0].fragment, ())),
+                }
+            )
     return items
 
 

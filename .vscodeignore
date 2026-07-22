@@ -14,8 +14,10 @@ test-workspace/
 *.vsix
 .ruff_cache
 .pytest_cache
+.hypothesis
 test/*
 # dev
 .pre-commit-config.yaml
 lesson.md
 scripts/
+docs/adr/

@@ -2,60 +2,67 @@ import * as vscode from 'vscode';
 
 export const COMPLETION_DATA = [
     {
+        label: 'D3FEND Core',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "The root class of the D3FEND ontology.",
+        insertText: 'd3f:D3FENDCore',
+        parents: [],
+    }
+    ,    {
         label: 'Agent',
         kind: vscode.CompletionItemKind.Class,
         documentation: "An entity capable of performing intentional actions.",
         insertText: 'Agent',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Artifact',
         kind: vscode.CompletionItemKind.Class,
         documentation: "A man-made object taken as a whole.",
         insertText: 'Artifact',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Condition',
         kind: vscode.CompletionItemKind.Class,
         documentation: "An assumption on which rests the validity or effect of something else.",
         insertText: 'Condition',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Event',
         kind: vscode.CompletionItemKind.Class,
         documentation: "An Event is an occurrence or action within a system, process, or environment within a finite span of time.",
         insertText: 'Event',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Physical Location',
         kind: vscode.CompletionItemKind.Class,
         documentation: "The terms location  [here, a physical location] and place in geography are used to identify a point or an area on the Earth's surface or elsewhere. The term location generally implies a higher degree of certainty than place, which often indicates an entity with an ambiguous boundary, relying more on human or social attributes of place identity and sense of place than on geometry. The distinction between space and place is considered a central concern of geography, and has been addressed by scholars such as Yi-Fu Tuan and John Agnew.",
         insertText: 'PhysicalLocation',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Time',
         kind: vscode.CompletionItemKind.Class,
         documentation: "Time is the one-dimensional continuum of temporal regions within which all processes unfold and at which all continuants exist. A temporal region is a specific portion of this continuum that may be either zero-dimensional (a temporal instant) or one-dimensional (a temporal interval). Temporal regions serve as the temporal boundaries and extents for occurrents (processes, events) and provide the temporal indexing for the existence of continuants (entities that persist through time).",
         insertText: 'Time',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Vulnerability',
         kind: vscode.CompletionItemKind.Class,
         documentation: "A Vulnerability is a publicly disclosed instance of one or more weaknesses in a product that an attacker could exploit, violating its confidentiality, integrity, or availability.",
         insertText: 'Vulnerability',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Weakness',
         kind: vscode.CompletionItemKind.Class,
         documentation: "A weakness is a condition in a software, firmware, hardware, or service component that, under certain circumstances, could contribute to the introduction of vulnerabilities.",
         insertText: 'Weakness',
-        parents: [],
+        parents: ["d3f:D3FENDCore"],
     }
     ,    {
         label: 'Defensive Technique',
@@ -7905,13 +7912,6 @@ export const COMPLETION_DATA = [
         parents: ["ResourceDevelopmentTechnique"],
     }
     ,    {
-        label: 'Artifact',
-        kind: vscode.CompletionItemKind.Class,
-        documentation: "A man-made object taken as a whole.",
-        insertText: 'Artifact',
-        parents: [],
-    }
-    ,    {
         label: 'Digital Artifact',
         kind: vscode.CompletionItemKind.Class,
         documentation: "An information-bearing artifact (object) that is, or is encoded to be used with, a digital computer system. This concept is broad to include the literal instances of an artifact, or an implicit summarization of changes to or properties of other artifacts.",
@@ -13613,20 +13613,6 @@ export const COMPLETION_DATA = [
         label: 'Create Process',
         kind: vscode.CompletionItemKind.Class,
         documentation: "A process spawn refers to a function that loads and executes a new child process.The current process may wait for the child to terminate or may continue to execute asynchronously. Creating a new subprocess requires enough memory in which both the child process and the current program can execute. There is a family of spawn functions in DOS, inherited by Microsoft Windows. There is also a different family of spawn functions in an optional extension of the POSIX standards.  Fork-exec is another technique combining two Unix system calls, which can effect a process spawn.",
-        insertText: 'CreateProcess',
-        parents: ["SystemCall"],
-    }
-    ,    {
-        label: 'Create Process',
-        kind: vscode.CompletionItemKind.Class,
-        documentation: "Creates a process.",
-        insertText: 'CreateProcess',
-        parents: ["SystemCall"],
-    }
-    ,    {
-        label: 'Create Process',
-        kind: vscode.CompletionItemKind.Class,
-        documentation: "Executes a process.",
         insertText: 'CreateProcess',
         parents: ["SystemCall"],
     }
