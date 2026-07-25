@@ -27,7 +27,15 @@ KIND_MAP = {
 
 
 def generate_vscode_completion(items):
-    def _item(label, documentation, insert_text, rdf_type, parents):
+    def _item(
+        label,
+        documentation,
+        insert_text,
+        rdf_type,
+        parents,
+        inverse_of=None,
+        characteristics=(),
+    ):
         kind = KIND_MAP[rdf_type]
         return f"""    {{
         label: '{label}',
@@ -35,6 +43,8 @@ def generate_vscode_completion(items):
         documentation: {json.dumps(documentation)},
         insertText: '{insert_text}',
         parents: {json.dumps(parents)},
+        inverseOf: {json.dumps(inverse_of)},
+        characteristics: {json.dumps(list(characteristics))},
     }}
 """
 
@@ -72,6 +82,42 @@ def _core_items(g):
         """
     )
     return ret
+
+
+# OWL property characteristics to surface, keyed by their rdf:type fragment.
+PROPERTY_CHARACTERISTICS = {
+    "TransitiveProperty": "transitive",
+    "SymmetricProperty": "symmetric",
+}
+
+
+def _property_characteristics(g):
+    """
+    For d3fend object properties, collect owl:inverseOf (checked in both
+    directions, since the ttl only declares it on one side of the pair) and
+    any characteristics from PROPERTY_CHARACTERISTICS (e.g. transitive,
+    symmetric).
+    """
+    inverse_of = {}
+    for s, o in g.query(
+        """
+        SELECT DISTINCT ?s ?o
+        WHERE {
+            { ?s owl:inverseOf ?o . }
+            UNION
+            { ?o owl:inverseOf ?s . }
+        }
+        """
+    ):
+        inverse_of[s.fragment] = o.fragment
+
+    characteristics = {}
+    for owl_type, name in PROPERTY_CHARACTERISTICS.items():
+        for (s,) in g.query(
+            f"SELECT DISTINCT ?s WHERE {{ ?s a owl:{owl_type} . }}"
+        ):
+            characteristics.setdefault(s.fragment, []).append(name)
+    return inverse_of, characteristics
 
 
 def query_items(g):
@@ -135,14 +181,21 @@ def query_items(g):
         parents = {}
         for s, parent in edges:
             parents.setdefault(s.fragment, set()).add(parent.fragment)
+        if rdf_type == "d3f:d3fend-object-property":
+            inverse_of, characteristics = _property_characteristics(g)
+        else:
+            inverse_of, characteristics = {}, {}
         for x in ret:
+            fragment = x[0].fragment
             _add(
                 {
                     "label": x[1],
                     "documentation": x[2],
-                    "insert_text": x[0].fragment,
+                    "insert_text": fragment,
                     "rdf_type": rdf_type,
-                    "parents": sorted(parents.get(x[0].fragment, ())),
+                    "parents": sorted(parents.get(fragment, ())),
+                    "inverse_of": inverse_of.get(fragment),
+                    "characteristics": sorted(characteristics.get(fragment, ())),
                 }
             )
     return items
