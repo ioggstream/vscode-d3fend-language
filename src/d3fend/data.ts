@@ -19540,6 +19540,195 @@ export const COMPLETION_DATA = [
         inverseOf: null,
         characteristics: [],
     }
+    ,    {
+        label: 'Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An agent that attempts to exploit vulnerabilities to gain unauthorized access to data or systems.",
+        insertText: 'Attacker',
+        parents: ["Agent"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Local Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who is physically near or on the premises of the target network or systems.",
+        insertText: 'LocalAttacker',
+        parents: ["Attacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Local Area Network Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who exploits vulnerabilities within the same local area network.",
+        insertText: 'LocalAreaNetworkAttacker',
+        parents: ["LocalAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Physical Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who is physically close enough to interact with the system directly, such as through physical access to devices.",
+        insertText: 'PhysicalAttacker',
+        parents: ["LocalAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Remote Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who exploits systems without being physically present near the target, often over the internet.",
+        insertText: 'RemoteAttacker',
+        parents: ["Attacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Internet-based Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A remote attacker who leverages the internet to conduct attacks, such as through phishing, malware, or direct network attacks.",
+        insertText: 'InternetBasedAttacker',
+        parents: ["RemoteAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Wireless Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who targets wireless communication methods, like Wi-Fi, without needing physical access to the premises.",
+        insertText: 'WirelessAttacker',
+        parents: ["RemoteAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Supply Chain Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An attacker who exploits vulnerabilities in the supply chain to compromise systems or data.",
+        insertText: 'SupplyChainAttacker',
+        parents: ["Attacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Trusted Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An individual who exploits their authorized access to conduct unauthorized actions, either intentionally or through negligence.",
+        insertText: 'TrustedAttacker',
+        parents: ["Attacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Trusted Administrator Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A trusted attacker who misuses administrative access to execute attacks, often with elevated privileges.",
+        insertText: 'TrustedAdministratorAttacker',
+        parents: ["TrustedAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Trusted User Attacker',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A trusted attacker who abuses regular user-level access privileges to compromise systems or data.",
+        insertText: 'TrustedUserAttacker',
+        parents: ["TrustedAttacker"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Non-Person Entity',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An entity related to information technology with a digital identity that acts in cyberspace, but is not a human actor. This can include organizations, hardware objects (physical entities/devices), software objects (virtual/logical entities), and information artifacts.",
+        insertText: 'Non-PersonEntity',
+        parents: ["Agent"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Organization',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An organization with a defined mission/goal and a defined boundary, using systems to execute that mission, and with responsibility for managing its own risks and performance. An enterprise may consist of all or some of the following business aspects: acquisition, program management, human resources, financial management, security, and systems, information and mission management",
+        insertText: 'Organization',
+        parents: ["Non-PersonEntity"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Provider',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "Providers are entities that intentionally offer, supply, or facilitate goods, services, or resources through actions of their agents.",
+        insertText: 'Provider',
+        parents: ["Organization"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Product Developer',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A product developer intentionally designs, creates, or improves products, which may include physical goods, software, or other outputs.",
+        insertText: 'ProductDeveloper',
+        parents: ["Provider"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Open-source Developer',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "An open-source developer contributes to the development, maintenance, or improvement of open-source projects.",
+        insertText: 'Open-sourceDeveloper',
+        parents: ["ProductDeveloper"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Service Provider',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A service provider offers delivery of intangible outputs such as expertise, support, or access to resources to individuals, organizations, or other entities.",
+        insertText: 'ServiceProvider',
+        parents: ["Provider"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Cloud Service Provider',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A cloud service provider delivers scalable and distributed computing resources over a network, enabling clients to access infrastructure, platforms, and applications remotely.",
+        insertText: 'CloudServiceProvider',
+        parents: ["ServiceProvider"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Vendor',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A vendor sells or supplies goods and services to customers.",
+        insertText: 'Vendor',
+        parents: ["Provider"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'Person',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A person is a human being.",
+        insertText: 'Person',
+        parents: ["Agent"],
+        inverseOf: null,
+        characteristics: [],
+    }
+    ,    {
+        label: 'User',
+        kind: vscode.CompletionItemKind.Class,
+        documentation: "A user is a person [or agent] who uses a computer or network service. Users generally use a system or a software product without the technical expertise required to fully understand it. Power users use advanced features of programs, though they are not necessarily capable of computer programming and system administration. A user often has a user account and is identified to the system by a username (or user name). Other terms for username include login name, screenname (or screen name), nickname (or nick) and handle, which is derived from the identical Citizen's Band radio term. Some software products provide services to other systems and have no direct end users.",
+        insertText: 'User',
+        parents: ["Agent"],
+        inverseOf: null,
+        characteristics: [],
+    }
 ];
 
 

@@ -23,6 +23,7 @@ KIND_MAP = {
     "d3f:Artifact": "Class",
     "d3f:d3fend-object-property": "Property",
     "d3f:D3FENDCore": "Class",
+    "d3f:Agent": "Class",
 }
 
 
