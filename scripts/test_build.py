@@ -23,6 +23,8 @@ ITEM_RE = re.compile(
     r"documentation: (?P<documentation>\"(?:[^\"\\]|\\.)*\"),\s*"
     r"insertText: '(?P<insert_text>[^']*)',\s*"
     r"parents: (?P<parents>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*"
+    r"inverseOf: (?P<inverse_of>null|\"(?:[^\"\\]|\\.)*\"),\s*"
+    r"characteristics: (?P<characteristics>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*"
     r"\}",
     re.DOTALL,
 )
@@ -69,7 +71,7 @@ def assert_compliant(text, expected_item_count=None):
     assert items, "COMPLETION_DATA has no parseable items"
     if expected_item_count is not None:
         assert len(items) == expected_item_count
-    for label, kind, documentation, insert_text, parents in items:
+    for label, kind, documentation, insert_text, parents, inverse_of, characteristics in items:
         assert kind in VALID_KINDS, f"unexpected kind {kind} for {label}"
         assert insert_text, f"empty insertText for {label}"
         assert documentation.startswith('"') and documentation.endswith('"')
