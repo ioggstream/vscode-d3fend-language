@@ -6,8 +6,23 @@ Type `d3f:` in a markdown file to get completion items for D3FEND
 defensive techniques, offensive techniques, digital artifacts and
 object properties, each with its definition as documentation.
 
+The documentation panel of the highlighted completion item also shows
+the concept's **Parents** and **Children** as links: clicking one opens
+a quick pick with that concept's own hierarchy, so you can browse the
+D3FEND class tree up and down to discover related classes.
+
+Hovering an existing `d3f:` token — in prose or inside a fenced code
+block such as a mermaid graph — shows the same information: label,
+definition, **Parents** / **Children** links and a link to the concept
+page on d3fend.mitre.org.
+
 ```markdown
 A [User](d3f:User) can be protected by a [Firewall](d3f:Firewall) requiring a [configuration](d3f:SystemFirewallConfiguration).
+```
+
+```mermaid
+graph
+u((d3f:UserAccount)) -->|d3f:abuses| s[d3f:SystemConfigurationDatabase]
 ```
 
 Mermaid rendering of `d3f:`-annotated diagrams is **not** part of this

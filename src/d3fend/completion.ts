@@ -1,6 +1,7 @@
 
 import * as vscode from 'vscode';
 import { COMPLETION_DATA } from './data';
+import { hierarchyMarkdown } from './hierarchy';
 
 const createCompletionItem = (item: { label: string; kind: vscode.CompletionItemKind; documentation: string; insertText: string; range: vscode.Range; }): vscode.CompletionItem => {
     if (item.insertText === undefined) {
@@ -28,7 +29,7 @@ const createD3fCompletion = (range: vscode.Range): vscode.CompletionItem[] => {
 };
 
 
-export function provideCompletionItems(document: vscode.TextDocument, position: vscode.Position, token: vscode.CancellationToken, context: vscode.CompletionContext) {
+export function provideCompletionItems(document: vscode.TextDocument, position: vscode.Position) {
     const textUntilPosition = document.lineAt(position).text.slice(0, position.character);
     // Only complete right after "d3f:", replacing the partial word typed so far.
     const match = textUntilPosition.match(
@@ -41,4 +42,14 @@ export function provideCompletionItems(document: vscode.TextDocument, position: 
     return createD3fCompletion(
         new vscode.Range(p0, position)
     );
+}
+
+// Called lazily by vscode only for the highlighted item, so building the
+// hierarchy markdown here keeps provideCompletionItems cheap.
+export function resolveCompletionItem(item: vscode.CompletionItem) {
+    const md = hierarchyMarkdown(item.insertText as string);
+    if (md) {
+        item.documentation = md;
+    }
+    return item;
 }
