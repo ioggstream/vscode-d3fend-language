@@ -1,11 +1,12 @@
+---
 name: Build VSIX
 
 on:
   push:
     branches:
-      - '**'
+    - '**'
     tags:
-      - 'v*'
+    - 'v*'
   pull_request:
 
 jobs:
@@ -15,24 +16,24 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
+    - name: Checkout code
+      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+      with:
+        persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # zizmor: ignore[cache-poisoning] v5.0.0, caching disabled
-        with:
-          node-version: '22'
+    - name: Setup Node.js
+      uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # zizmor: ignore[cache-poisoning] v5.0.0, caching disabled
+      with:
+        node-version: '22'
 
-      - name: Install dependencies
-        run: npm ci
+    - name: Install dependencies
+      run: npm ci
 
-      - name: Package extension
-        run: npx @vscode/vsce@3.9.2 package
+    - name: Package extension
+      run: npx @vscode/vsce@3.9.2 package
 
-      - name: Upload VSIX as artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: extension-vsix
-          path: '*.vsix'
+    - name: Upload VSIX as artifact
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+      with:
+        name: extension-vsix
+        path: '*.vsix'

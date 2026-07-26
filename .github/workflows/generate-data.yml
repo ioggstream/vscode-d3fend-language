@@ -1,3 +1,4 @@
+---
 name: Generate D3FEND completion data
 
 on:
@@ -11,29 +12,31 @@ jobs:
       pull-requests: write
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
+    - name: Checkout code
+      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+      with:
+        persist-credentials: false
 
-      - name: Setup Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
-        with:
-          python-version: '3.12'
+    - name: Setup Python
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+      with:
+        python-version: '3.12'
 
-      - name: Install dependencies
-        run: pip install -r scripts/requirements.txt pytest
+    - name: Install dependencies
+      run: pip install -r scripts/requirements.txt pytest
 
-      - name: Generate src/d3fend/data.ts from the D3FEND ontology
-        run: python scripts/build.py
+    - name: Generate src/d3fend/data.ts from the D3FEND ontology
+      run: python scripts/build.py
 
-      - name: Check generated data.ts structure
-        run: pytest scripts/test_build.py
+    - name: Check generated data.ts structure
+      run: pytest scripts/test_build.py
 
-      - name: Open pull request with regenerated data
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-        with:
-          commit-message: Regenerate d3fend completion data
-          title: Regenerate d3fend completion data
-          body: Automated regeneration of `src/d3fend/data.ts` from https://next.d3fend.mitre.org/ontologies/d3fend.ttl via `scripts/build.py`.
-          branch: chore/regenerate-d3fend-data
+    - name: Open pull request with regenerated data
+      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
+      with:
+        commit-message: Regenerate d3fend completion data
+        title: Regenerate d3fend completion data
+        body: Automated regeneration of `src/d3fend/data.ts` from
+          https://next.d3fend.mitre.org/ontologies/d3fend.ttl
+          via `scripts/build.py`.
+        branch: chore/regenerate-d3fend-data
