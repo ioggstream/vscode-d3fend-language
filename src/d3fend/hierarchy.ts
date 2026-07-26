@@ -9,7 +9,15 @@ export interface D3fendItem {
     documentation: string;
     insertText: string;
     parents: string[];
+    inverseOf?: string | null;
+    characteristics?: string[];
 }
+
+// Maps an owl property characteristic name to its hover-text marker.
+const CHARACTERISTIC_MARKERS: { [key: string]: string } = {
+    transitive: '(T)',
+    symmetric: '(S)',
+};
 
 // insertText -> direct children insertTexts, inverted from `parents` once at load.
 const CHILDREN: { [key: string]: string[] } = {};
@@ -41,7 +49,14 @@ export function hierarchyMarkdown(insertText: string): vscode.MarkdownString | u
     if (!item) {
         return undefined;
     }
-    const lines = [item.documentation];
+    const markers = (item.characteristics ?? [])
+        .map((c) => CHARACTERISTIC_MARKERS[c])
+        .filter(Boolean)
+        .join(' ');
+    const lines = [markers ? `${item.documentation} ${markers}` : item.documentation];
+    if (item.inverseOf) {
+        lines.push(`**Inverse:** ${hierarchyLink(item.inverseOf)}`);
+    }
     if (item.parents.length) {
         lines.push(`**Parents:** ${item.parents.map(hierarchyLink).join(' · ')}`);
     }
@@ -68,13 +83,22 @@ export async function showHierarchy(insertText: string): Promise<void> {
         detail: getItem(key)?.documentation,
         insertText: key,
     });
+    // Full description shown as its own row (not squeezed into the search
+    // box placeholder, which truncates long text). It has no insertText,
+    // so picking it is a no-op.
+    const descriptionItem: Pick = {
+        label: `$(info) ${item.label}`,
+        detail: item.documentation,
+    };
     const picks: Pick[] = [
+        descriptionItem,
+        { label: '', kind: vscode.QuickPickItemKind.Separator },
         ...item.parents.map(entry('$(arrow-up)')),
         ...getChildren(insertText).map(entry('$(arrow-down)')),
     ];
     const chosen = await vscode.window.showQuickPick(picks, {
         title: `d3f:${insertText} — ${item.label}`,
-        placeHolder: item.documentation,
+        placeHolder: 'Search parents and children',
         matchOnDescription: true,
     });
     if (chosen?.insertText) {
