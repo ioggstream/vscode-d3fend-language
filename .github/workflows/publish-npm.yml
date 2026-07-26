@@ -1,9 +1,10 @@
+---
 name: Publish d3fend-data npm package
 
 on:
   push:
     tags:
-      - 'v*'
+    - 'v*'
   workflow_dispatch:
 
 jobs:
@@ -14,19 +15,19 @@ jobs:
       packages: write
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
+    - name: Checkout code
+      uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+      with:
+        persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # zizmor: ignore[cache-poisoning] v5.0.0, caching disabled
-        with:
-          node-version: '22'
-          registry-url: https://npm.pkg.github.com
+    - name: Setup Node.js
+      uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # zizmor: ignore[cache-poisoning] v5.0.0, caching disabled
+      with:
+        node-version: '22'
+        registry-url: https://npm.pkg.github.com
 
-      - name: Publish @ioggstream/d3fend-data to GitHub Packages
-        run: npm publish
-        working-directory: src/d3fend
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Publish @ioggstream/d3fend-data to GitHub Packages
+      run: npm publish
+      working-directory: src/d3fend
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
