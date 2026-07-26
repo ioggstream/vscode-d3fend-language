@@ -1,6 +1,6 @@
 {
   "name": "d3fend-language",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "displayName": "D3FEND Language Support",
   "description": "Autocompletion for MITRE D3FEND concepts (d3f: prefix) in markdown documents",
   "icon": "docs/logo.png",
