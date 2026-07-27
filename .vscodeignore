@@ -1,24 +1,31 @@
 .vscode/**
 .vscode-test/**
+
+# Build
+.cache
+docs/d3fend.ttl
 build/
 src/
 **/*.map
+node_modules/**
+*.vsix
+
+# Dev
 .gitignore
 tsconfig*.json
-node_modules/**
 test-workspace/
 .github
 .git
 *docker*
 *.sh
-*.vsix
 .ruff_cache
 .pytest_cache
 .hypothesis
+.*yaml*
 test/*
+
 # dev
 .pre-commit-config.yaml
 lesson.md
 scripts/
 docs/adr/
-docs/d3fend.ttl

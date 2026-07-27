@@ -36,6 +36,27 @@ export const getItem = (insertText: string): D3fendItem | undefined =>
 export const getChildren = (insertText: string): string[] =>
     CHILDREN[insertText] ?? [];
 
+// Root-first chain of ancestor labels above `insertText`, following the
+// first parent at each level (branches from multi-parent items are already
+// surfaced as separate rows in showHierarchy's picks). Excludes the item
+// itself. Guards against cycles in case of malformed ontology data.
+export const getAncestorPath = (insertText: string): string[] => {
+    const path: string[] = [];
+    const visited = new Set<string>([insertText]);
+    let current = getItem(insertText);
+    while (current && current.parents.length) {
+        const parentKey = current.parents[0];
+        if (visited.has(parentKey)) {
+            break;
+        }
+        visited.add(parentKey);
+        const parent = getItem(parentKey);
+        path.unshift(parent?.label ?? parentKey);
+        current = parent;
+    }
+    return path;
+};
+
 const hierarchyLink = (insertText: string): string => {
     const label = getItem(insertText)?.label ?? insertText;
     const args = encodeURIComponent(JSON.stringify([insertText]));
@@ -54,6 +75,10 @@ export function hierarchyMarkdown(insertText: string): vscode.MarkdownString | u
         .filter(Boolean)
         .join(' ');
     const lines = [markers ? `${item.documentation} ${markers}` : item.documentation];
+    const ancestorPath = getAncestorPath(insertText);
+    if (ancestorPath.length) {
+        lines.push(`**Path:** ${ancestorPath.join(' › ')}`);
+    }
     if (item.inverseOf) {
         lines.push(`**Inverse:** ${hierarchyLink(item.inverseOf)}`);
     }
@@ -86,9 +111,11 @@ export async function showHierarchy(insertText: string): Promise<void> {
     // Full description shown as its own row (not squeezed into the search
     // box placeholder, which truncates long text). It has no insertText,
     // so picking it is a no-op.
+    const ancestorPath = getAncestorPath(insertText);
+    const breadcrumb = ancestorPath.length ? `${ancestorPath.join(' › ')}\n\n` : '';
     const descriptionItem: Pick = {
         label: `$(info) ${item.label}`,
-        detail: item.documentation,
+        detail: `${breadcrumb}${item.documentation}`,
     };
     const picks: Pick[] = [
         descriptionItem,

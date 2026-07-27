@@ -9,11 +9,12 @@ import json
 import logging
 from pathlib import Path
 
-from rdflib import Graph  # pip install rdflib
+from rdflib import Graph, URIRef, Dataset  # pip install rdflib
 
 logging.basicConfig(level=logging.INFO)
 
-D3FEND_TTL = Path("/tmp/d3fend.ttl")
+D3FEND_TTL = Path(__file__).parent.parent / "docs" / "d3fend.ttl"
+D3FEND_CACHE : Path = Path(__file__).parent.parent / ".cache" / "d3fend.oxigraph"
 D3FEND_HTTP = "https://next.d3fend.mitre.org/ontologies/d3fend.ttl"
 OUTPUT = Path(__file__).parent.parent / "src" / "d3fend" / "data.ts"
 
@@ -24,7 +25,29 @@ KIND_MAP = {
     "d3f:d3fend-object-property": "Property",
     "d3f:D3FENDCore": "Class",
     "d3f:Agent": "Class",
+    "d3f:Tactic": "Event",
+    "d3f:Plan": "Event",
 }
+
+
+def compute_statistics(items):
+    """Summarize extraction counts: items per KIND_MAP type, plus edge/relation counts."""
+    stats = {rdf_type: 0 for rdf_type in KIND_MAP}
+    relations = 0
+    inverse_of_pairs = 0
+    characteristics = 0
+    for item in items:
+        stats[item["rdf_type"]] += 1
+        relations += len(item["parents"])
+        if item.get("inverse_of"):
+            inverse_of_pairs += 1
+        if item.get("characteristics"):
+            characteristics += 1
+    stats["total"] = len(items)
+    stats["relations"] = relations
+    stats["inverse_of_pairs"] = inverse_of_pairs
+    stats["characteristics"] = characteristics
+    return stats
 
 
 def generate_vscode_completion(items):
@@ -38,14 +61,17 @@ def generate_vscode_completion(items):
         characteristics=(),
     ):
         kind = KIND_MAP[rdf_type]
+        extra = ""
+        if inverse_of:
+            extra += f"\n        inverseOf: {json.dumps(inverse_of)},"
+        if characteristics:
+            extra += f"\n        characteristics: {json.dumps(list(characteristics))},"
         return f"""    {{
-        label: '{label}',
+        label: {json.dumps(label)},
         kind: vscode.CompletionItemKind.{kind},
         documentation: {json.dumps(documentation)},
-        insertText: '{insert_text}',
-        parents: {json.dumps(parents)},
-        inverseOf: {json.dumps(inverse_of)},
-        characteristics: {json.dumps(list(characteristics))},
+        insertText: {json.dumps(insert_text)},
+        parents: {json.dumps(parents)},{extra}
     }}
 """
 
@@ -60,6 +86,9 @@ export const D3FEND_DATA = COMPLETION_DATA.reduce((acc: {{ [key: string]: typeof
     acc[item.insertText as string] = item;
     return acc;
 }}, {{}});
+
+// Summary counts of extracted classes/relations, for sanity-checking ontology updates.
+export const D3FEND_STATISTICS = {json.dumps(compute_statistics(items), indent=4)};
 """
 
 def _core_items(g):
@@ -70,11 +99,14 @@ def _core_items(g):
     """
     ret: list[tuple] = g.query(
         """
+        PREFIX d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
         SELECT DISTINCT ?s ?label ?documentation
         WHERE {
             ?s rdfs:subClassOf d3f:D3FENDCore ;
-                rdfs:label ?label ;
-                d3f:definition ?documentation .
+                rdfs:label ?label .
+            OPTIONAL { ?s d3f:definition ?documentation }
             FILTER NOT EXISTS {
                 ?s rdfs:subClassOf ?parent .
                 FILTER (?parent != d3f:D3FENDCore)
@@ -102,6 +134,10 @@ def _property_characteristics(g):
     inverse_of = {}
     for s, o in g.query(
         """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        PREFIX d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
         SELECT DISTINCT ?s ?o
         WHERE {
             { ?s owl:inverseOf ?o . }
@@ -144,7 +180,7 @@ def query_items(g):
         _add(
             {
                 "label": x[1],
-                "documentation": x[2],
+                "documentation": x[2] or "",
                 "insert_text": x[0].fragment,
                 "rdf_type": "d3f:D3FENDCore",
                 "parents": ["d3f:D3FENDCore"],
@@ -160,17 +196,23 @@ def query_items(g):
         )
         ret = g.query(
             f"""
+            PREFIX d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
             SELECT DISTINCT ?s ?label ?documentation
             WHERE {{
                 ?s {rdf_predicate}* {rdf_type};
-                    rdfs:label ?label;
-                    d3f:definition ?documentation
-                    . }}
+                    rdfs:label ?label .
+                OPTIONAL {{ ?s d3f:definition ?documentation }}
+                }}
             """
         )
         # Direct parent edges within the same root concept.
         edges = g.query(
             f"""
+            PREFIX d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
             SELECT DISTINCT ?s ?parent
             WHERE {{
                 ?s {rdf_predicate}* {rdf_type} ;
@@ -191,7 +233,7 @@ def query_items(g):
             _add(
                 {
                     "label": x[1],
-                    "documentation": x[2],
+                    "documentation": x[2] or "",
                     "insert_text": fragment,
                     "rdf_type": rdf_type,
                     "parents": sorted(parents.get(fragment, ())),
@@ -203,6 +245,20 @@ def query_items(g):
 
 
 def generate_files():
+    g = load_graph(D3FEND_HTTP)
+    items = query_items(g)
+    OUTPUT.write_text(generate_vscode_completion(items))
+    logging.info("Generated %s with %d items", OUTPUT, len(items))
+    logging.info("Statistics: %s", compute_statistics(items))
+
+
+def load_graph(url: str) -> Graph:
+    """
+    Load an RDF graph from a URL or local file path,
+    and save a cached copy using oxigraph store in the docs/cache directory.
+    """
+    GRAPH_URI = URIRef("http://d3fend.mitre.org/ontologies/d3fend/1.4.0/d3fend.owl")
+
     if not D3FEND_TTL.exists():
         logging.info("Downloading %s", D3FEND_HTTP)
         import requests
@@ -210,13 +266,20 @@ def generate_files():
     else:
         logging.info("Using cached %s", D3FEND_TTL)
 
-    g = Graph()
-    logging.info("Parsing %s (this can take a while)", D3FEND_TTL)
-    g.parse(D3FEND_TTL, format="text/turtle")
-    items = query_items(g)
-    OUTPUT.write_text(generate_vscode_completion(items))
-    logging.info("Generated %s with %d items", OUTPUT, len(items))
+    if not D3FEND_CACHE.exists():
+        D3FEND_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        logging.info("Creating Oxigraph store at %s", D3FEND_CACHE)
+        ds = Dataset(store="Oxigraph")
+        ds.open(D3FEND_CACHE.as_posix(), create=True)
+        logging.info("Parsing %s (this can take a while)", D3FEND_TTL)
+        g = ds.graph(GRAPH_URI)
+        g.parse(D3FEND_TTL.as_posix(), format="ttl")
+        ds.close()
 
+    logging.info("Loading Oxigraph store from %s", D3FEND_CACHE)
+    ds = Dataset(store="Oxigraph")
+    ds.open(D3FEND_CACHE.as_posix(), create=False)
+    return ds.graph(GRAPH_URI)
 
 if __name__ == "__main__":
     generate_files()

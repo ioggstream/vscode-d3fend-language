@@ -23,8 +23,8 @@ ITEM_RE = re.compile(
     r"documentation: (?P<documentation>\"(?:[^\"\\]|\\.)*\"),\s*"
     r"insertText: '(?P<insert_text>[^']*)',\s*"
     r"parents: (?P<parents>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*"
-    r"inverseOf: (?P<inverse_of>null|\"(?:[^\"\\]|\\.)*\"),\s*"
-    r"characteristics: (?P<characteristics>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*"
+    r"(?:inverseOf: (?P<inverse_of>null|\"(?:[^\"\\]|\\.)*\"),\s*)?"
+    r"(?:characteristics: (?P<characteristics>\[(?:[^\[\]\"\\]|\"(?:[^\"\\]|\\.)*\")*\]),\s*)?"
     r"\}",
     re.DOTALL,
 )
@@ -93,3 +93,20 @@ def test_generated_kinds_match_rdf_types():
 @pytest.mark.skipif(not DATA_TS.exists(), reason="data.ts not present")
 def test_existing_data_ts_is_compliant():
     assert_compliant(DATA_TS.read_text())
+
+
+REQUIRED_INSERT_TEXTS = [
+    "DefensiveTechnique",
+    "OffensiveTechnique",
+    "DigitalArtifact",
+    "Goal",
+]
+
+
+@pytest.mark.skipif(not DATA_TS.exists(), reason="data.ts not present")
+def test_existing_data_ts_has_required_entries():
+    text = DATA_TS.read_text()
+    items = ITEM_RE.findall(ARRAY_RE.search(text).group("items"))
+    insert_texts = {i[3] for i in items}
+    missing = [name for name in REQUIRED_INSERT_TEXTS if name not in insert_texts]
+    assert not missing, f"missing required entries in data.ts: {missing}"
