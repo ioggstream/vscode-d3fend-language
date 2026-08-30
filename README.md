@@ -16,7 +16,17 @@ D3FEND class tree up and down to discover related classes.
 Hovering an existing `d3f:` token — in prose or inside a fenced code
 block such as a mermaid graph — shows the same information: label,
 definition, **Parents** / **Children** links and a link to the concept
-page on d3fend.mitre.org.
+page on d3fend.mitre.org. ATT&CK sub-technique identifiers such as
+`d3f:T1001.001` are recognised in full, dot included.
+
+Offensive techniques also list the **impacted artifacts**, grouped by
+relation (`produces`, `modifies`, `accesses`, …); a sub-technique that
+declares none of its own shows its ancestor's, marked as inherited.
+
+Concepts the ontology flags as deprecated — ATT&CK techniques revoked by
+MITRE — are hidden from completion and from the hierarchy navigation.
+Hovering one that is already written in a document still works and marks
+it as deprecated, so existing notes keep resolving.
 
 ```markdown
 A [User](d3f:User) can be protected by a [Firewall](d3f:Firewall) requiring a [configuration](d3f:SystemFirewallConfiguration).

@@ -36,6 +36,8 @@ def compute_statistics(items):
     relations = 0
     inverse_of_pairs = 0
     characteristics = 0
+    deprecated = 0
+    artifact_relations = 0
     for item in items:
         stats[item["rdf_type"]] += 1
         relations += len(item["parents"])
@@ -43,10 +45,17 @@ def compute_statistics(items):
             inverse_of_pairs += 1
         if item.get("characteristics"):
             characteristics += 1
+        if item.get("deprecated"):
+            deprecated += 1
+        artifact_relations += sum(
+            len(targets) for targets in (item.get("artifacts") or {}).values()
+        )
     stats["total"] = len(items)
     stats["relations"] = relations
     stats["inverse_of_pairs"] = inverse_of_pairs
     stats["characteristics"] = characteristics
+    stats["deprecated"] = deprecated
+    stats["artifact_relations"] = artifact_relations
     return stats
 
 
@@ -59,6 +68,8 @@ def generate_vscode_completion(items):
         parents,
         inverse_of=None,
         characteristics=(),
+        deprecated=False,
+        artifacts=None,
     ):
         kind = KIND_MAP[rdf_type]
         extra = ""
@@ -66,6 +77,10 @@ def generate_vscode_completion(items):
             extra += f"\n        inverseOf: {json.dumps(inverse_of)},"
         if characteristics:
             extra += f"\n        characteristics: {json.dumps(list(characteristics))},"
+        if deprecated:
+            extra += "\n        deprecated: true,"
+        if artifacts:
+            extra += f"\n        artifacts: {json.dumps(artifacts, sort_keys=True)},"
         return f"""    {{
         label: {json.dumps(label)},
         kind: vscode.CompletionItemKind.{kind},
@@ -157,9 +172,60 @@ def _property_characteristics(g):
     return inverse_of, characteristics
 
 
+def _deprecated(g):
+    """Fragments of the classes flagged `owl:deprecated true` in the ontology.
+
+    Mostly ATT&CK techniques revoked by MITRE (see their rdfs:comment). They are
+    still emitted, so hovering one in an existing document keeps working, but the
+    extension hides them from completion and from the hierarchy navigation.
+    """
+    return {
+        s.fragment
+        for (s,) in g.query(
+            """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+            SELECT DISTINCT ?s WHERE { ?s owl:deprecated true . }
+            """
+        )
+    }
+
+
+def _artifact_relations(g):
+    """Artifacts impacted by each offensive technique, as {fragment: {property: [artifact]}}.
+
+    The ontology flattens the `owl:Restriction`s on each `d3f:T*` class into
+    direct triples (e.g. `d3f:T1001 d3f:produces d3f:OutboundInternetNetworkTraffic`),
+    so a plain triple pattern is enough. Sub-techniques declare none of their
+    own; the extension resolves those from the nearest ancestor at runtime.
+    """
+    relations: dict[str, dict[str, list]] = {}
+    for s, p, o in g.query(
+        """
+        PREFIX d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+        SELECT DISTINCT ?s ?p ?o
+        WHERE {
+            ?s rdfs:subClassOf* d3f:OffensiveTechnique ;
+                ?p ?o .
+            ?p rdfs:subPropertyOf* d3f:d3fend-object-property .
+            ?o rdfs:subClassOf* d3f:Artifact .
+        }
+        """
+    ):
+        relations.setdefault(s.fragment, {}).setdefault(p.fragment, []).append(o.fragment)
+    return {
+        fragment: {prop: sorted(set(targets)) for prop, targets in sorted(props.items())}
+        for fragment, props in relations.items()
+    }
+
+
 def query_items(g):
     items = []
     seen_insert_text = set()
+    deprecated = _deprecated(g)
+    artifact_relations = _artifact_relations(g)
 
     def _add(item):
         if item["insert_text"] in seen_insert_text:
@@ -239,6 +305,8 @@ def query_items(g):
                     "parents": sorted(parents.get(fragment, ())),
                     "inverse_of": inverse_of.get(fragment),
                     "characteristics": sorted(characteristics.get(fragment, ())),
+                    "deprecated": fragment in deprecated,
+                    "artifacts": artifact_relations.get(fragment),
                 }
             )
     return items

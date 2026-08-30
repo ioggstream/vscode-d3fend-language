@@ -2030,6 +2030,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft Office add-ins to obtain persistence on a compromised system. Office add-ins can be used to add functionality to Office programs. (Citation: Microsoft Office Add-ins) There are different types of add-ins that can be used by the various Office products; including Word/Excel add-in Libraries (WLL/XLL), VBA add-ins, Office Component Object Model (COM) add-ins, automation add-ins, VBA Editor (VBE), Visual Studio Tools for Office (VSTO) add-ins, and Outlook add-ins. (Citation: MRWLabs Office Persistence Add-ins)(Citation: FireEye Mail CDS 2018)",
         insertText: "T1137.006",
         parents: ["T1137"],
+        artifacts: {"adds": ["Software"], "may-modify": ["SystemConfigurationDatabase"], "modifies": ["OfficeApplication"]},
     }
     ,    {
         label: "AppCert DLLs",
@@ -2037,6 +2038,7 @@ export const COMPLETION_DATA = [
         documentation: "Dynamic-link libraries (DLLs) that are specified in the AppCertDLLs Registry key under <code>HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Session Manager</code> are loaded into every process that calls the ubiquitously used application programming interface (API) functions CreateProcess, CreateProcessAsUser, CreateProcessWithLoginW, CreateProcessWithTokenW, or WinExec. (Citation: Elastic Process Injection July 2017)",
         insertText: "T1182",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "AppCert DLLs",
@@ -2044,6 +2046,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by AppCert DLLs loaded into processes. Dynamic-link libraries (DLLs) that are specified in the <code>AppCertDLLs</code> Registry key under <code>HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Session Manager\\</code> are loaded into every process that calls the ubiquitously used application programming interface (API) functions <code>CreateProcess</code>, <code>CreateProcessAsUser</code>, <code>CreateProcessWithLoginW</code>, <code>CreateProcessWithTokenW</code>, or <code>WinExec</code>. (Citation: Elastic Process Injection July 2017)",
         insertText: "T1546.009",
         parents: ["T1546"],
+        artifacts: {"invokes": ["CreateProcess"], "loads": ["SharedLibraryFile"], "modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "AppInit DLLs",
@@ -2051,6 +2054,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by AppInit DLLs loaded into processes. Dynamic-link libraries (DLLs) that are specified in the <code>AppInit_DLLs</code> value in the Registry keys <code>HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows</code> or <code>HKEY_LOCAL_MACHINE\\Software\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows</code> are loaded by user32.dll into every process that loads user32.dll. In practice this is nearly every program, since user32.dll is a very common library. (Citation: Elastic Process Injection July 2017)",
         insertText: "T1546.010",
         parents: ["T1546"],
+        artifacts: {"invokes": ["CreateProcess"], "loads": ["SharedLibraryFile"], "modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "AppInit DLLs",
@@ -2058,6 +2062,7 @@ export const COMPLETION_DATA = [
         documentation: "Dynamic-link libraries (DLLs) that are specified in the AppInit_DLLs value in the Registry keys <code>HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows</code> or <code>HKEY_LOCAL_MACHINE\\Software\\Wow6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Windows</code> are loaded by user32.dll into every process that loads user32.dll. In practice this is nearly every program, since user32.dll is a very common library. (Citation: Elastic Process Injection July 2017) Similar to [Process Injection](https://attack.mitre.org/techniques/T1055), these values can be abused to obtain persistence and privilege escalation by causing a malicious DLL to be loaded and run in the context of separate processes on the computer. (Citation: AppInit Registry)",
         insertText: "T1103",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "AppleScript",
@@ -2065,6 +2070,7 @@ export const COMPLETION_DATA = [
         documentation: "macOS and OS X applications send AppleEvent messages to each other for interprocess communications (IPC). These messages can be easily scripted with AppleScript for local or remote IPC. Osascript executes AppleScript and any other Open Scripting Architecture (OSA) language scripts. A list of OSA languages installed on a system can be found by using the <code>osalang</code> program.",
         insertText: "T1155",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "AppleScript",
@@ -2086,6 +2092,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary can leverage a computer's peripheral devices (e.g., microphones and webcams) or applications (e.g., voice and video call services) to capture audio recordings for the purpose of listening into sensitive conversations to gather information.(Citation: ESET Attor Oct 2019)",
         insertText: "T1123",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["AudioInputDevice"]},
     }
     ,    {
         label: "BITS Jobs",
@@ -2093,6 +2100,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks. Windows Background Intelligent Transfer Service (BITS) is a low-bandwidth, asynchronous file transfer mechanism exposed through [Component Object Model](https://attack.mitre.org/techniques/T1559/001) (COM).(Citation: Microsoft COM)(Citation: Microsoft BITS) BITS is commonly used by updaters, messengers, and other applications preferred to operate in the background (using available idle bandwidth) without interrupting other networked applications. File transfer tasks are implemented as BITS jobs, which contain a queue of one or more file operations.",
         insertText: "T1197",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        artifacts: {"may-produce": ["IntranetIPCNetworkTraffic", "IntranetWebNetworkTraffic", "OutboundInternetWebTraffic"]},
     }
     ,    {
         label: "Bash History",
@@ -2100,6 +2108,7 @@ export const COMPLETION_DATA = [
         documentation: "Bash keeps track of the commands users type on the command-line with the \"history\" utility. Once a user logs out, the history is flushed to the user\u2019s <code>.bash_history</code> file. For each user, this file resides at the same location: <code>~/.bash_history</code>. Typically, this file keeps track of the user\u2019s last 500 commands. Users often type usernames and passwords on the command-line as parameters to programs, which then get saved to this file when they log out. Attackers can abuse this by looking through the file for potential credentials. (Citation: External to DA, the OS X Way)",
         insertText: "T1139",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Binary Padding",
@@ -2107,6 +2116,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use binary padding to add junk data and change the on-disk representation of malware. This can be done without affecting the functionality or behavior of a binary, but can increase the size of the binary beyond what some security tools are capable of handling due to file size limitations.",
         insertText: "T1027.001",
         parents: ["T1027"],
+        artifacts: {"modifies": ["ExecutableBinary"]},
     }
     ,    {
         label: "Binary Padding",
@@ -2114,6 +2124,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can use binary padding to add junk data and change the on-disk representation of malware without affecting the functionality or behavior of the binary. This will often increase the size of the binary beyond what some security tools are capable of handling due to file size limitations.",
         insertText: "T1009",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Bind Mounts",
@@ -2128,6 +2139,7 @@ export const COMPLETION_DATA = [
         documentation: "A bootkit is a malware variant that modifies the boot sectors of a hard drive, including the Master Boot Record (MBR) and Volume Boot Record (VBR). (Citation: MTrends 2016)",
         insertText: "T1067",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Bootkit",
@@ -2135,6 +2147,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use bootkits to persist on systems. Bootkits reside at a layer below the operating system and may make it difficult to perform full remediation unless an organization suspects one was used and can act accordingly.",
         insertText: "T1542.003",
         parents: ["T1542"],
+        artifacts: {"may-modify": ["BootLoader", "BootSector", "VolumeBootRecord"]},
     }
     ,    {
         label: "Botnet",
@@ -2170,6 +2183,7 @@ export const COMPLETION_DATA = [
         documentation: "The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. (Citation: Microsoft Connection Manager Oct 2009) CMSTP.exe accepts an installation information file (INF) as a parameter and installs a service profile leveraged for remote access connections.",
         insertText: "T1191",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "CMSTP",
@@ -2177,6 +2191,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. (Citation: Microsoft Connection Manager Oct 2009) CMSTP.exe accepts an installation information file (INF) as a parameter and installs a service profile leveraged for remote access connections.",
         insertText: "T1218.003",
         parents: ["T1218"],
+        artifacts: {"invokes": ["CreateProcess"], "may-produce": ["NetworkTraffic"]},
     }
     ,    {
         label: "COR_PROFILER",
@@ -2184,6 +2199,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage the COR_PROFILER environment variable to hijack the execution flow of programs that load the .NET CLR. The COR_PROFILER is a .NET Framework feature which allows developers to specify an unmanaged (or external of .NET) profiling DLL to be loaded into each .NET process that loads the Common Language Runtime (CLR). These profilers are designed to monitor, troubleshoot, and debug managed code executed by the .NET CLR.(Citation: Microsoft Profiling Mar 2017)(Citation: Microsoft COR_PROFILER Feb 2013)",
         insertText: "T1574.012",
         parents: ["T1574"],
+        artifacts: {"adds": ["SharedLibraryFile"], "modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Ccache Files",
@@ -2212,6 +2228,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may collect data stored in the clipboard from users copying information within or between applications.",
         insertText: "T1115",
         parents: ["CollectionTechnique"],
+        artifacts: {"reads": ["Clipboard"]},
     }
     ,    {
         label: "Cloud API",
@@ -2226,6 +2243,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of cloud accounts. Cloud accounts are those created and configured by an organization for use by users, remote support, services, or for administration of resources within a cloud service provider or SaaS application.",
         insertText: "T1087.004",
         parents: ["T1087"],
+        artifacts: {"enumerates": ["CloudUserAccount"]},
     }
     ,    {
         label: "Cloud Account",
@@ -2233,6 +2251,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create a cloud account to maintain access to victim systems. With a sufficient level of access, such accounts may be used to establish secondary credentialed access that does not require persistent remote access tools to be deployed on the system.(Citation: Microsoft O365 Admin Roles)(Citation: Microsoft Support O365 Add Another Admin, October 2019)(Citation: AWS Create IAM User)(Citation: GCP Create Cloud Identity Users)(Citation: Microsoft Azure AD Users)",
         insertText: "T1136.003",
         parents: ["T1136"],
+        artifacts: {"creates": ["CloudUserAccount"]},
     }
     ,    {
         label: "Cloud Accounts",
@@ -2247,6 +2266,7 @@ export const COMPLETION_DATA = [
         documentation: "Valid accounts in cloud environments may allow adversaries to perform actions to achieve Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Cloud accounts are those created and configured by an organization for use by users, remote support, services, or for administration of resources within a cloud service provider or SaaS application. Cloud Accounts can exist solely in the cloud; alternatively, they may be hybrid-joined between on-premises systems and the cloud through syncing or federation with other identity sources such as Windows Active Directory. (Citation: AWS Identity Federation)(Citation: Google Federating GC)(Citation: Microsoft Deploying AD Federation)",
         insertText: "T1078.004",
         parents: ["T1078"],
+        artifacts: {"uses": ["CloudUserAccount"]},
     }
     ,    {
         label: "Cloud Accounts",
@@ -2275,6 +2295,7 @@ export const COMPLETION_DATA = [
         documentation: "Code signing provides a level of authenticity on a binary from the developer and a guarantee that the binary has not been tampered with. (Citation: Wikipedia Code Signing) However, adversaries are known to use code signing certificates to masquerade malware and tools as legitimate binaries (Citation: Janicab). The certificates used during an operation may be created, forged, or stolen by the adversary. (Citation: Securelist Digital Certificates) (Citation: Symantec Digital Certificates)",
         insertText: "T1116",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Code Signing",
@@ -2296,6 +2317,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage Confluence repositories to mine valuable information. Often found in development environments alongside Atlassian JIRA, Confluence is generally used to store development-related documentation, however, in general may contain more diverse categories of useful information, such as:",
         insertText: "T1213.001",
         parents: ["T1213"],
+        artifacts: {"accesses": ["WebFileResource"]},
     }
     ,    {
         label: "Container API",
@@ -2310,6 +2332,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings.",
         insertText: "T1218.002",
         parents: ["T1218"],
+        artifacts: {"invokes": ["CreateProcess"], "may-modify": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Create Account",
@@ -2317,6 +2340,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create an account to maintain access to victim systems.(Citation: Symantec WastedLocker June 2020) With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system.",
         insertText: "T1136",
         parents: ["PersistenceTechnique"],
+        artifacts: {"creates": ["UserAccount"]},
     }
     ,    {
         label: "Create Snapshot",
@@ -2324,6 +2348,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may create a snapshot or data backup within a cloud account to evade defenses. A snapshot is a point-in-time copy of an existing cloud compute component such as a virtual machine (VM), virtual hard drive, or volume. An adversary may leverage permissions to create a snapshot in order to bypass restrictions that prevent access to existing compute service infrastructure, unlike in [Revert Cloud Instance](https://attack.mitre.org/techniques/T1578/004) where an adversary may revert to a snapshot to evade detection and remove evidence of their presence.",
         insertText: "T1578.001",
         parents: ["T1578"],
+        artifacts: {"creates": ["ComputingSnapshot"]},
     }
     ,    {
         label: "Credentials",
@@ -2345,6 +2370,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access credentials and other sensitive information by abusing a Windows Domain Controller's application programming interface (API)(Citation: Microsoft DRSR Dec 2017) (Citation: Microsoft GetNCCChanges) (Citation: Samba DRSUAPI) (Citation: Wine API samlib.dll) to simulate the replication process from a remote domain controller using a technique called DCSync.",
         insertText: "T1003.006",
         parents: ["T1003"],
+        artifacts: {"may-modify": ["EventLog"], "produces": ["IntranetAdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "DHCP Spoofing",
@@ -2352,6 +2378,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may redirect network traffic to adversary-owned systems by spoofing Dynamic Host Configuration Protocol (DHCP) traffic and acting as a malicious DHCP server on the victim network. By achieving the adversary-in-the-middle (AiTM) position, adversaries may collect network communications, including passed credentials, especially those sent over insecure, unencrypted protocols. This may also enable follow-on behaviors such as [Network Sniffing](https://attack.mitre.org/techniques/T1040) or [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002).",
         insertText: "T1557.003",
         parents: ["T1557"],
+        artifacts: {"creates": ["DHCPNetworkTraffic"]},
     }
     ,    {
         label: "DLL",
@@ -2359,6 +2386,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking the search order used to load DLLs. Windows systems use a common method to look for required DLLs to load into a program. (Citation: Microsoft Dynamic Link Library Search Order)(Citation: FireEye Hijacking July 2010) Hijacking DLL loads may be for the purpose of establishing persistence as well as elevating privileges and/or evading restrictions on file execution.",
         insertText: "T1574.001",
         parents: ["T1574"],
+        artifacts: {"may-create": ["SharedLibraryFile"]},
     }
     ,    {
         label: "DNS",
@@ -2373,6 +2401,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.",
         insertText: "T1071.004",
         parents: ["T1071"],
+        artifacts: {"produces": ["OutboundInternetDNSLookupTraffic"]},
     }
     ,    {
         label: "DNS Calculation",
@@ -2408,6 +2437,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may compress data (e.g., sensitive documents) that is collected prior to exfiltration in order to make it portable and minimize the amount of data sent over the network. The compression is done separately from the exfiltration channel and is performed using a custom program or algorithm, or a more common compression library or utility such as 7zip, RAR, ZIP, or zlib.",
         insertText: "T1002",
         parents: ["ExfiltrationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Data Encoding",
@@ -2415,6 +2445,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system. Use of data encoding may adhere to existing protocol specifications and includes use of ASCII, Unicode, Base64, MIME, or other binary-to-text and character encoding systems.(Citation: Wikipedia Binary-to-text Encoding) (Citation: Wikipedia Character Encoding) Some data encoding systems may also result in data compression, such as gzip.",
         insertText: "T1132",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Data Encrypted",
@@ -2422,6 +2453,7 @@ export const COMPLETION_DATA = [
         documentation: "Data is encrypted before being exfiltrated in order to hide the information that is being exfiltrated from detection or to make the exfiltration less conspicuous upon inspection by a defender. The encryption is performed by a utility, programming library, or custom algorithm on the data itself and is considered separate from any encryption performed by the command and control or file transfer protocol. Common file archive formats that can encrypt files are RAR and zip.",
         insertText: "T1022",
         parents: ["ExfiltrationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Data Staged",
@@ -2429,6 +2461,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may stage collected data in a central location or directory prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.(Citation: PWC Cloud Hopper April 2017)",
         insertText: "T1074",
         parents: ["CollectionTechnique"],
+        artifacts: {"reads": ["Resource"]},
     }
     ,    {
         label: "Databases",
@@ -2464,6 +2497,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create a domain account to maintain access to victim systems. Domain accounts are those managed by Active Directory Domain Services where access and permissions are configured across systems and services that are part of that domain. Domain accounts can cover user, administrator, and service accounts. With a sufficient level of access, the <code>net user /add /domain</code> command can be used to create a domain account.(Citation: Savill 1999)",
         insertText: "T1136.002",
         parents: ["T1136"],
+        artifacts: {"creates": ["DomainUserAccount"]},
     }
     ,    {
         label: "Domain Account",
@@ -2471,6 +2505,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of domain accounts. This information can help adversaries determine which domain accounts exist to aid in follow-on behavior such as targeting specific accounts which possess particular privileges.",
         insertText: "T1087.002",
         parents: ["T1087"],
+        artifacts: {"enumerates": ["DomainUserAccount"]},
     }
     ,    {
         label: "Domain Accounts",
@@ -2478,6 +2513,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.(Citation: TechNet Credential Theft) Domain accounts are those managed by Active Directory Domain Services where access and permissions are configured across systems and services that are part of that domain. Domain accounts can cover users, administrators, and services.(Citation: Microsoft AD Accounts)",
         insertText: "T1078.002",
         parents: ["T1078"],
+        artifacts: {"uses": ["DomainUserAccount"]},
     }
     ,    {
         label: "Domain Fronting",
@@ -2485,6 +2521,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may take advantage of routing schemes in Content Delivery Networks (CDNs) and other services which host multiple domains to obfuscate the intended destination of HTTPS traffic or traffic tunneled through HTTPS. (Citation: Fifield Blocking Resistent Communication through domain fronting 2015) Domain fronting involves using different domain names in the SNI field of the TLS header and the Host field of the HTTP header. If both domains are served from the same CDN, then the CDN may route to the address specified in the HTTP header after unwrapping the TLS header. A variation of the the technique, \"domainless\" fronting, utilizes a SNI field that is left blank; this may allow the fronting to work even when the CDN attempts to validate that the SNI and HTTP Host fields match (if the blank SNI fields are ignored).",
         insertText: "T1090.004",
         parents: ["T1090"],
+        artifacts: {"produces": ["OutboundInternetEncryptedWebTraffic"]},
     }
     ,    {
         label: "Domain Fronting",
@@ -2492,6 +2529,7 @@ export const COMPLETION_DATA = [
         documentation: "Domain fronting takes advantage of routing schemes in Content Delivery Networks (CDNs) and other services which host multiple domains to obfuscate the intended destination of HTTPS traffic or traffic tunneled through HTTPS. (Citation: Fifield Blocking Resistent Communication through domain fronting 2015) The technique involves using different domain names in the SNI field of the TLS header and the Host field of the HTTP header. If both domains are served from the same CDN, then the CDN may route to the address specified in the HTTP header after unwrapping the TLS header. A variation of the the technique, \"domainless\" fronting, utilizes a SNI field that is left blank; this may allow the fronting to work even when the CDN attempts to validate that the SNI and HTTP Host fields match (if the blank SNI fields are ignored).",
         insertText: "T1172",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Domain Groups",
@@ -2527,6 +2565,7 @@ export const COMPLETION_DATA = [
         documentation: "macOS and OS X use a common method to look for required dynamic libraries (dylib) to load into a program based on search paths. Adversaries can take advantage of ambiguous paths to plant dylibs to gain privilege escalation or persistence.",
         insertText: "T1157",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Dylib Hijacking",
@@ -2534,6 +2573,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own payloads by placing a malicious dynamic library (dylib) with an expected name in a path a victim application searches at runtime. The dynamic loader will try to find the dylibs based on the sequential order of the search paths. Paths to dylibs may be prefixed with <code>@rpath</code>, which allows developers to use relative paths to specify an array of search paths used at runtime based on the location of the executable.  Additionally, if weak linking is used, such as the <code>LC_LOAD_WEAK_DYLIB</code> function, an application will still execute even if an expected dylib is not present. Weak linking enables developers to run an application on multiple macOS versions as new APIs are added.",
         insertText: "T1574.004",
         parents: ["T1574"],
+        artifacts: {"may-create": ["SharedLibraryFile"], "may-modify": ["SharedLibraryFile"]},
     }
     ,    {
         label: "Email Account",
@@ -2583,6 +2623,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gain persistence and elevate privileges by executing malicious content triggered by the Event Monitor Daemon (emond). Emond is a [Launch Daemon](https://attack.mitre.org/techniques/T1543/004) that accepts events from various services, runs them through a simple rules engine, and takes action. The emond binary at <code>/sbin/emond</code> will load any rules from the <code>/etc/emond.d/rules/</code> directory and take action once an explicitly defined event takes place.",
         insertText: "T1546.014",
         parents: ["T1546"],
+        artifacts: {"may-create": ["PropertyListFile"], "may-modify": ["PropertyListFile"], "modifies": ["ConfigurationResource"]},
     }
     ,    {
         label: "Emond",
@@ -2590,6 +2631,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use Event Monitor Daemon (emond) to establish persistence by scheduling malicious commands to run on predictable event triggers. Emond is a [Launch Daemon](https://attack.mitre.org/techniques/T1160) that accepts events from various services, runs them through a simple rules engine, and takes action. The emond binary at <code>/sbin/emond</code> will load any rules from the <code>/etc/emond.d/rules/</code> directory and take action once an explicitly defined event takes place. The rule files are in the plist format and define the name, event type, and action to take. Some examples of event types include system startup and user authentication. Examples of actions are to run a system command or send an email. The emond service will not launch if there is no file present in the QueueDirectories path <code>/private/var/db/emondClients</code>, specified in the [Launch Daemon](https://attack.mitre.org/techniques/T1160) configuration file at<code>/System/Library/LaunchDaemons/com.apple.emond.plist</code>.(Citation: xorrior emond Jan 2018)(Citation: magnusviri emond Apr 2016)(Citation: sentinelone macos persist Jun 2019)",
         insertText: "T1519",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Employee Names",
@@ -2632,6 +2674,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Adversaries use these types of proxies to manage command and control communications, to provide resiliency in the face of connection loss, or to ride over existing trusted communications paths to avoid suspicion.",
         insertText: "T1090.002",
         parents: ["T1090"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Fast Flux DNS",
@@ -2646,6 +2689,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may delete files left behind by the actions of their intrusion activity. Malware, tools, or other non-native files dropped or created on a system by an adversary may leave traces to indicate to what was done within a network and how. Removal of these files can occur during an intrusion, or as part of a post-intrusion process to minimize the adversary's footprint.",
         insertText: "T1107",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "File Deletion",
@@ -2653,6 +2697,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may delete files left behind by the actions of their intrusion activity. Malware, tools, or other non-native files dropped or created on a system by an adversary (ex: [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) may leave traces to indicate to what was done within a network and how. Removal of these files can occur during an intrusion, or as part of a post-intrusion process to minimize the adversary's footprint.",
         insertText: "T1070.004",
         parents: ["T1070"],
+        artifacts: {"deletes": ["File"], "may-modify": ["File"]},
     }
     ,    {
         label: "Financial Theft",
@@ -2674,6 +2719,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries who have the KRBTGT account password hash may forge Kerberos ticket-granting tickets (TGT), also known as a golden ticket.(Citation: AdSecurity Kerberos GT Aug 2015) Golden tickets enable adversaries to generate authentication material for any account in Active Directory.(Citation: CERT-EU Golden Ticket Protection)",
         insertText: "T1558.001",
         parents: ["T1558"],
+        artifacts: {"forges": ["KerberosTicketGrantingTicket"]},
     }
     ,    {
         label: "HISTCONTROL",
@@ -2681,6 +2727,7 @@ export const COMPLETION_DATA = [
         documentation: "The <code>HISTCONTROL</code> environment variable keeps track of what should be saved by the <code>history</code> command and eventually into the <code>~/.bash_history</code> file when a user logs out. This setting can be configured to ignore commands that start with a space by simply setting it to \"ignorespace\". <code>HISTCONTROL</code> can also be set to ignore duplicate commands by setting it to \"ignoredups\". In some Linux systems, this is set by default to \"ignoreboth\" which covers both of the previous examples. This means that \u201c ls\u201d will not be saved, but \u201cls\u201d would be saved by history. <code>HISTCONTROL</code> does not exist by default on macOS, but can be set by the user and will be respected. Adversaries can use this to operate without leaving traces by simply prepending a space to all of their terminal commands.",
         insertText: "T1148",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "HTML Smuggling",
@@ -2688,6 +2735,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may smuggle data and files past content filters by hiding malicious payloads inside of seemingly benign HTML files. HTML documents can store large binary objects known as JavaScript Blobs (immutable data that represents raw bytes) that can later be constructed into file-like objects. Data may also be stored in Data URLs, which enable embedding media type or MIME files inline of HTML documents. HTML5 also introduced a download attribute that may be used to initiate file downloads.(Citation: HTML Smuggling Menlo Security 2020)(Citation: Outlflank HTML Smuggling 2018)",
         insertText: "T1027.006",
         parents: ["T1027"],
+        artifacts: {"creates": ["JavaScriptBlob"], "hides": ["DigitalArtifact"]},
     }
     ,    {
         label: "Hardware",
@@ -2702,6 +2750,7 @@ export const COMPLETION_DATA = [
         documentation: "Every user account in macOS has a userID associated with it. When creating a user, you can specify the userID for that account. There is a property value in <code>/Library/Preferences/com.apple.loginwindow</code> called <code>Hide500Users</code> that prevents users with userIDs 500 and lower from appearing at the login screen. By using the [Create Account](https://attack.mitre.org/techniques/T1136) technique with a userID under 500 and enabling this property (setting it to Yes), an adversary can hide their user accounts much more easily: <code>sudo dscl . -create /Users/username UniqueID 401</code> (Citation: Cybereason OSX Pirrit).",
         insertText: "T1147",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Hidden Users",
@@ -2709,6 +2758,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use hidden users to hide the presence of user accounts they create or modify. Administrators may want to hide users when there are many user accounts on a given system or if they want to hide their administrative or other management accounts from other users.",
         insertText: "T1564.002",
         parents: ["T1564"],
+        artifacts: {"modifies": ["UserInitConfigurationFile"]},
     }
     ,    {
         label: "Hidden Window",
@@ -2716,6 +2766,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may implement hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation can be hidden. This may be utilized by system administrators to avoid disrupting user work environments when carrying out administrative tasks. Adversaries may abuse operating system functionality to hide otherwise visible windows from users so as not to alert the user to adversary activity on the system.",
         insertText: "T1143",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Hidden Window",
@@ -2723,6 +2774,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation can be hidden. This may be utilized by system administrators to avoid disrupting user work environments when carrying out administrative tasks.",
         insertText: "T1564.003",
         parents: ["T1564"],
+        artifacts: {"may-modify": ["PropertyListFile", "SystemConfigurationDatabase"]},
     }
     ,    {
         label: "Hide Artifacts",
@@ -2737,6 +2789,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows processes often leverage application programming interface (API) functions to perform tasks that require reusable system resources. Windows API functions are typically stored in dynamic-link libraries (DLLs) as exported functions.",
         insertText: "T1179",
         parents: ["CredentialAccessTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Hybrid Identity",
@@ -2751,6 +2804,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated and should no longer be used.**",
         insertText: "T1062",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Hypervisor CLI",
@@ -2779,6 +2833,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may install malicious components that run on Internet Information Services (IIS) web servers to establish persistence. IIS provides several mechanisms to extend the functionality of the web servers. For example, Internet Server Application Programming Interface (ISAPI) extensions and filters can be installed to examine and/or modify incoming and outgoing IIS web requests. Extensions and filters are deployed as DLL files that export three functions: <code>Get{Extension/Filter}Version</code>, <code>Http{Extension/Filter}Proc</code>, and (optionally) <code>Terminate{Extension/Filter}</code>. IIS modules may also be installed to extend IIS web servers.(Citation: Microsoft ISAPI Extension Overview 2017)(Citation: Microsoft ISAPI Filter Overview 2017)(Citation: IIS Backdoor 2011)(Citation: Trustwave IIS Module 2013)",
         insertText: "T1505.004",
         parents: ["T1505"],
+        artifacts: {"adds": ["Software"]},
     }
     ,    {
         label: "IP Addresses",
@@ -2828,6 +2883,7 @@ export const COMPLETION_DATA = [
         documentation: "When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: [Bypass User Account Control](https://attack.mitre.org/techniques/T1088)).",
         insertText: "T1141",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "InstallUtil",
@@ -2842,6 +2898,7 @@ export const COMPLETION_DATA = [
         documentation: "InstallUtil is a command-line utility that allows for installation and uninstallation of resources by executing specific installer components specified in .NET binaries. (Citation: MSDN InstallUtil) InstallUtil is located in the .NET directories on a Windows system: <code>C:\\Windows\\Microsoft.NET\\Framework\\v<version>\\InstallUtil.exe</code> and <code>C:\\Windows\\Microsoft.NET\\Framework64\\v<version>\\InstallUtil.exe</code>. InstallUtil.exe is digitally signed by Microsoft.",
         insertText: "T1118",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Internal Proxy",
@@ -2849,6 +2906,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Adversaries use internal proxies to manage command and control communications inside a compromised environment, to reduce the number of simultaneous outbound network connections, to provide resiliency in the face of connection loss, or to ride over existing trusted communications paths between infected systems to avoid suspicion. Internal proxy connections may use common peer-to-peer (p2p) networking protocols, such as SMB, to better blend in with the environment.",
         insertText: "T1090.001",
         parents: ["T1090"],
+        artifacts: {"produces": ["IntranetNetworkTraffic"]},
     }
     ,    {
         label: "JamPlus",
@@ -2877,6 +2935,7 @@ export const COMPLETION_DATA = [
         documentation: "Service principal names (SPNs) are used to uniquely identify each instance of a Windows service. To enable authentication, Kerberos requires that SPNs be associated with at least one service logon account (an account specifically tasked with running a service (Citation: Microsoft Detecting Kerberoasting Feb 2018)). (Citation: Microsoft SPN) (Citation: Microsoft SetSPN) (Citation: SANS Attacking Kerberos Nov 2014) (Citation: Harmj0y Kerberoast Nov 2016)",
         insertText: "T1208",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Kerberoasting",
@@ -2884,6 +2943,7 @@ export const COMPLETION_DATA = [
         documentation: "Service Provider Name (SPN) scanning is one way to gather hashes, which results in RPC calls conforming to the NSPI protocol.",
         insertText: "T1558.003",
         parents: ["T1558"],
+        artifacts: {"may-produce": ["RPCNetworkTraffic"]},
     }
     ,    {
         label: "Keychain",
@@ -2891,6 +2951,8 @@ export const COMPLETION_DATA = [
         documentation: "Keychains are the built-in way for macOS to keep track of users' passwords and credentials for many services and features such as WiFi passwords, websites, secure notes, certificates, and Kerberos. Keychain files are located in <code>~/Library/Keychains/</code>,<code>/Library/Keychains/</code>, and <code>/Network/Library/Keychains/</code>. (Citation: Wikipedia keychain) The <code>security</code> command-line utility, which is built into macOS by default, provides a useful way to manage these credentials.",
         insertText: "T1142",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
+        artifacts: {"accesses": ["EncryptedCredential"]},
     }
     ,    {
         label: "Keychain",
@@ -2898,6 +2960,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may acquire credentials from Keychain. Keychain (or Keychain Services) is the macOS credential management system that stores account names, passwords, private keys, certificates, sensitive application data, payment data, and secure notes. There are three types of Keychains: Login Keychain, System Keychain, and Local Items (iCloud) Keychain. The default Keychain is the Login Keychain, which stores user passwords and information. The System Keychain stores items accessed by the operating system, such as items shared among users on a host. The Local Items (iCloud) Keychain is used for items synced with Apple\u2019s iCloud service.",
         insertText: "T1555.001",
         parents: ["T1555"],
+        artifacts: {"accesses": ["MacOSKeychain"]},
     }
     ,    {
         label: "Keylogging",
@@ -2905,6 +2968,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may log user keystrokes to intercept credentials as the user types them. Keylogging is likely to be used to acquire credentials for new access opportunities when [OS Credential Dumping](https://attack.mitre.org/techniques/T1003) efforts are not effective, and may require an adversary to intercept keystrokes on a system for a substantial period of time before credentials can be successfully captured. In order to increase the likelihood of capturing credentials quickly, an adversary may also perform actions such as clearing browser cookies to force users to reauthenticate to systems.(Citation: Talos Kimsuky Nov 2021)",
         insertText: "T1056.001",
         parents: ["T1056"],
+        artifacts: {"accesses": ["KeyboardInputDevice"]},
     }
     ,    {
         label: "LSA Secrets",
@@ -2912,6 +2976,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries with SYSTEM access to a host may attempt to access Local Security Authority (LSA) secrets, which can contain a variety of different credential materials, such as credentials for service accounts.(Citation: Passcape LSA Secrets)(Citation: Microsoft AD Admin Tier Model)(Citation: Tilbury Windows Credentials) LSA secrets are stored in the registry at <code>HKEY_LOCAL_MACHINE\\SECURITY\\Policy\\Secrets</code>. LSA secrets can also be dumped from memory.(Citation: ired Dumping LSA Secrets)",
         insertText: "T1003.004",
         parents: ["T1003"],
+        artifacts: {"may-access": ["Process", "SystemPasswordDatabase"]},
     }
     ,    {
         label: "LSASS Driver",
@@ -2919,6 +2984,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify or add LSASS drivers to obtain persistence on compromised systems. The Windows security subsystem is a set of components that manage and enforce the security policy for a computer or domain. The Local Security Authority (LSA) is the main component responsible for local security policy and user authentication. The LSA includes multiple dynamic link libraries (DLLs) associated with various other security functions, all of which run in the context of the LSA Subsystem Service (LSASS) lsass.exe process.(Citation: Microsoft Security Subsystem)",
         insertText: "T1547.008",
         parents: ["T1547"],
+        artifacts: {"may-create": ["SharedLibraryFile"], "modifies": ["SystemServiceSoftware"]},
     }
     ,    {
         label: "LSASS Driver",
@@ -2926,6 +2992,7 @@ export const COMPLETION_DATA = [
         documentation: "The Windows security subsystem is a set of components that manage and enforce the security policy for a computer or domain. The Local Security Authority (LSA) is the main component responsible for local security policy and user authentication. The LSA includes multiple dynamic link libraries (DLLs) associated with various other security functions, all of which run in the context of the LSA Subsystem Service (LSASS) lsass.exe process. (Citation: Microsoft Security Subsystem)",
         insertText: "T1177",
         parents: ["ExecutionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "LSASS Memory",
@@ -2933,6 +3000,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested by an administrative user or SYSTEM and used to conduct [Lateral Movement](https://attack.mitre.org/tactics/TA0008) using [Use Alternate Authentication Material](https://attack.mitre.org/techniques/T1550).",
         insertText: "T1003.001",
         parents: ["T1003"],
+        artifacts: {"accesses": ["AuthenticationService", "Process"]},
     }
     ,    {
         label: "Launch Agent",
@@ -2940,6 +3008,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create or modify launch agents to repeatedly execute malicious payloads as part of persistence. When a user logs in, a per-user launchd process is started which loads the parameters for each launch-on-demand user agent from the property list (.plist) file found in <code>/System/Library/LaunchAgents</code>, <code>/Library/LaunchAgents</code>, and <code>~/Library/LaunchAgents</code>.(Citation: AppleDocs Launch Agent Daemons)(Citation: OSX Keydnap malware) (Citation: Antiquated Mac Malware) Property list files use the <code>Label</code>, <code>ProgramArguments </code>, and <code>RunAtLoad</code> keys to identify the Launch Agent's name, executable location, and execution time.(Citation: OSX.Dok Malware) Launch Agents are often installed to perform updates to programs, launch user specified programs at login, or to conduct other developer tasks.",
         insertText: "T1543.001",
         parents: ["T1543"],
+        artifacts: {"creates": ["PropertyListFile"]},
     }
     ,    {
         label: "Launch Agent",
@@ -2947,6 +3016,7 @@ export const COMPLETION_DATA = [
         documentation: "Per Apple\u2019s developer documentation, when a user logs in, a per-user launchd process is started which loads the parameters for each launch-on-demand user agent from the property list (plist) files found in <code>/System/Library/LaunchAgents</code>, <code>/Library/LaunchAgents</code>, and <code>$HOME/Library/LaunchAgents</code> (Citation: AppleDocs Launch Agent Daemons) (Citation: OSX Keydnap malware) (Citation: Antiquated Mac Malware). These launch agents have property list files which point to the executables that will be launched (Citation: OSX.Dok Malware).",
         insertText: "T1159",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Launch Daemon",
@@ -2954,6 +3024,7 @@ export const COMPLETION_DATA = [
         documentation: "Per Apple\u2019s developer documentation, when macOS and OS X boot up, launchd is run to finish system initialization. This process loads the parameters for each launch-on-demand system-level daemon from the property list (plist) files found in <code>/System/Library/LaunchDaemons</code> and <code>/Library/LaunchDaemons</code> (Citation: AppleDocs Launch Agent Daemons). These LaunchDaemons have property list files which point to the executables that will be launched (Citation: Methods of Mac Malware Persistence).",
         insertText: "T1160",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Launch Daemon",
@@ -2961,6 +3032,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create or modify Launch Daemons to execute malicious payloads as part of persistence. Launch Daemons are plist files used to interact with Launchd, the service management framework used by macOS. Launch Daemons require elevated privileges to install, are executed for every user on a system prior to login, and run in the background without the need for user interaction. During the macOS initialization startup, the launchd process loads the parameters for launch-on-demand system-level daemons from plist files found in <code>/System/Library/LaunchDaemons/</code> and <code>/Library/LaunchDaemons/</code>. Required Launch Daemons parameters include a <code>Label</code> to identify the task, <code>Program</code> to provide a path to the executable, and <code>RunAtLoad</code> to specify when the task is run. Launch Daemons are often used to provide access to shared resources, updates to software, or conduct automation tasks.(Citation: AppleDocs Launch Agent Daemons)(Citation: Methods of Mac Malware Persistence)(Citation: launchd Keywords for plists)",
         insertText: "T1543.004",
         parents: ["T1543"],
+        artifacts: {"modifies": ["PropertyListFile"]},
     }
     ,    {
         label: "Launchctl",
@@ -2975,6 +3047,7 @@ export const COMPLETION_DATA = [
         documentation: "Launchctl controls the macOS launchd process which handles things like launch agents and launch daemons, but can execute other commands or programs itself. Launchctl supports taking subcommands on the command-line, interactively, or even redirected from standard input. By loading or reloading launch agents or launch daemons, adversaries can install persistence or execute changes they made  (Citation: Sofacy Komplex Trojan). Running a command from launchctl is as simple as <code>launchctl submit -l <labelName> -- /Path/to/thing/to/execute \"arg\" \"arg\" \"arg\"</code>. Loading, unloading, or reloading launch agents or launch daemons can require elevated privileges.",
         insertText: "T1152",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Launchd",
@@ -2982,6 +3055,8 @@ export const COMPLETION_DATA = [
         documentation: "This technique is deprecated due to the inaccurate usage. The report cited did not provide technical detail as to how the malware interacted directly with launchd rather than going through known services. Other system services are used to interact with launchd rather than launchd being used by itself.",
         insertText: "T1053.004",
         parents: ["T1053"],
+        deprecated: true,
+        artifacts: {"creates": ["PropertyListFile"]},
     }
     ,    {
         label: "Link Target",
@@ -3003,6 +3078,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of local system accounts. This information can help adversaries determine which local accounts exist on a system to aid in follow-on behavior.",
         insertText: "T1087.001",
         parents: ["T1087"],
+        artifacts: {"enumerates": ["LocalUserAccount"]},
     }
     ,    {
         label: "Local Account",
@@ -3010,6 +3086,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create a local account to maintain access to victim systems. Local accounts are those configured by an organization for use by users, remote support, services, or for administration on a single system or service.",
         insertText: "T1136.001",
         parents: ["T1136"],
+        artifacts: {"creates": ["LocalUserAccount"]},
     }
     ,    {
         label: "Local Accounts",
@@ -3017,6 +3094,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may obtain and abuse credentials of a local account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Local accounts are those configured by an organization for use by users, remote support, services, or for administration on a single system or service.",
         insertText: "T1078.003",
         parents: ["T1078"],
+        artifacts: {"uses": ["LocalUserAccount"]},
     }
     ,    {
         label: "Local Groups",
@@ -3038,6 +3116,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use a Login Hook to establish persistence executed upon user logon. A login hook is a plist file that points to a specific script to execute with root privileges upon user logon. The plist file is located in the <code>/Library/Preferences/com.apple.loginwindow.plist</code> file and can be modified using the <code>defaults</code> command-line utility. This behavior is the same for logout hooks where a script can be executed upon user logout. All hooks require administrator permissions to modify or create hooks.(Citation: Login Scripts Apple Dev)(Citation: LoginWindowScripts Apple Dev)",
         insertText: "T1037.002",
         parents: ["T1037"],
+        artifacts: {"modifies": ["UserInitScript"]},
     }
     ,    {
         label: "Login Item",
@@ -3045,6 +3124,7 @@ export const COMPLETION_DATA = [
         documentation: "MacOS provides the option to list specific applications to run when a user logs in. These applications run under the logged in user's context, and will be started every time the user logs in. Login items installed using the Service Management Framework are not visible in the System Preferences and can only be removed by the application that created them (Citation: Adding Login Items). Users have direct control over login items installed using a shared file list which are also visible in System Preferences (Citation: Adding Login Items). These login items are stored in the user's <code>~/Library/Preferences/</code> directory in a plist file called <code>com.apple.loginitems.plist</code> (Citation: Methods of Mac Malware Persistence). Some of these applications can open visible dialogs to the user, but they don\u2019t all have to since there is an option to \u2018Hide\u2019 the window. If an adversary can register their own login item or modified an existing one, then they can use it to execute their code for a persistence mechanism each time the user logs in (Citation: Malware Persistence on OS X) (Citation: OSX.Dok Malware). The API method <code> SMLoginItemSetEnabled </code> can be used to set Login Items, but scripting languages like [AppleScript](https://attack.mitre.org/techniques/T1155) can do this as well  (Citation: Adding Login Items).",
         insertText: "T1162",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Login Items",
@@ -3052,6 +3132,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may add login items to execute upon user login to gain persistence or escalate privileges. Login items are applications, documents, folders, or server connections that are automatically launched when a user logs in.(Citation: Open Login Items Apple) Login items can be added via a shared file list or Service Management Framework.(Citation: Adding Login Items) Shared file list login items can be set using scripting languages such as [AppleScript](https://attack.mitre.org/techniques/T1059/002), whereas the Service Management Framework uses the API call <code>SMLoginItemSetEnabled</code>.",
         insertText: "T1547.015",
         parents: ["T1547"],
+        artifacts: {"modifies": ["UserLogonInitResource"]},
     }
     ,    {
         label: "Lua",
@@ -3066,6 +3147,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse mmc.exe to proxy execution of malicious .msc files. Microsoft Management Console (MMC) is a binary that may be signed by Microsoft and is used in several ways in either its GUI or in a command prompt.(Citation: win_mmc)(Citation: what_is_mmc) MMC can be used to create, open, and save custom consoles that contain administrative tools created by Microsoft, called snap-ins. These snap-ins may be used to manage Windows systems locally or remotely. MMC can also be used to open Microsoft created .msc files to manage system configuration.(Citation: win_msc_files_overview)",
         insertText: "T1218.014",
         parents: ["T1218"],
+        artifacts: {"executes": ["ShellCommand"], "may-add": ["Software"], "may-modify": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "MSBuild",
@@ -3073,6 +3155,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use MSBuild to proxy execution of code through a trusted Windows utility. MSBuild.exe (Microsoft Build Engine) is a software build platform used by Visual Studio. It handles XML formatted project files that define requirements for loading and building various platforms and configurations.(Citation: MSDN MSBuild)",
         insertText: "T1127.001",
         parents: ["T1127"],
+        artifacts: {"modifies": ["CompilerConfigurationFile"], "runs": ["Compiler"]},
     }
     ,    {
         label: "Mail Protocols",
@@ -3080,6 +3163,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.",
         insertText: "T1071.003",
         parents: ["T1071"],
+        artifacts: {"produces": ["OutboundInternetMailTraffic"]},
     }
     ,    {
         label: "Malicious File",
@@ -3087,6 +3171,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution. This user action will typically be observed as follow-on behavior from [Spearphishing Attachment](https://attack.mitre.org/techniques/T1566/001). Adversaries may use several types of files that require a user to execute them, including .doc, .pdf, .xls, .rtf, .scr, .exe, .lnk, .pif, and .cpl.",
         insertText: "T1204.002",
         parents: ["T1204"],
+        artifacts: {"executes": ["ExecutableFile"]},
     }
     ,    {
         label: "Malicious Image",
@@ -3101,6 +3186,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution. This user action will typically be observed as follow-on behavior from [Spearphishing Link](https://attack.mitre.org/techniques/T1566/002). Clicking on a link may also lead to other execution techniques such as exploitation of a browser or application vulnerability via [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203). Links may also lead users to download files that require execution via [Malicious File](https://attack.mitre.org/techniques/T1204/002).",
         insertText: "T1204.001",
         parents: ["T1204"],
+        artifacts: {"accesses": ["URL"], "produces": ["OutboundInternetWebTraffic"]},
     }
     ,    {
         label: "Malvertising",
@@ -3136,6 +3222,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse mavinject.exe to proxy execution of malicious code. Mavinject.exe is the Microsoft Application Virtualization Injector, a Windows utility that can inject code into external processes as part of Microsoft Application Virtualization (App-V).(Citation: LOLBAS Mavinject)",
         insertText: "T1218.013",
         parents: ["T1218"],
+        artifacts: {"invokes": ["CreateThread"], "modifies": ["ProcessSegment"]},
     }
     ,    {
         label: "Modify Registry",
@@ -3143,6 +3230,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may interact with the Windows Registry to hide configuration information within Registry keys, remove information as part of cleaning up, or as part of other techniques to aid in persistence and execution.",
         insertText: "T1112",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        artifacts: {"modifies": ["WindowsRegistry"]},
     }
     ,    {
         label: "Mshta",
@@ -3150,6 +3238,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility. There are several examples of different types of threats leveraging mshta.exe during initial compromise and for execution of code (Citation: Cylance Dust Storm) (Citation: Red Canary HTA Abuse Part Deux) (Citation: FireEye Attacks Leveraging HTA) (Citation: Airbus Security Kovter Analysis) (Citation: FireEye FIN7 April 2017)",
         insertText: "T1218.005",
         parents: ["T1218"],
+        artifacts: {"interprets": ["MicrosoftHTMLApplication"], "invokes": ["CreateProcess"]},
     }
     ,    {
         label: "Mshta",
@@ -3157,6 +3246,7 @@ export const COMPLETION_DATA = [
         documentation: "Mshta.exe is a utility that executes Microsoft HTML Applications (HTA). HTA files have the file extension <code>.hta</code>. (Citation: Wikipedia HTML Application) HTAs are standalone applications that execute using the same models and technologies of Internet Explorer, but outside of the browser. (Citation: MSDN HTML Applications)",
         insertText: "T1170",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Msiexec",
@@ -3171,6 +3261,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may chain together multiple proxies to disguise the source of malicious traffic. Typically, a defender will be able to identify the last proxy traffic traversed before it enters their network; the defender may or may not be able to identify any previous proxies before the last-hop proxy. This technique makes identifying the original source of the malicious traffic even more difficult by requiring the defender to trace malicious traffic through several proxies to identify its source.",
         insertText: "T1090.003",
         parents: ["T1090"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Multi-hop Proxy",
@@ -3178,6 +3269,7 @@ export const COMPLETION_DATA = [
         documentation: "To disguise the source of malicious traffic, adversaries may chain together multiple proxies. Typically, a defender will be able to identify the last proxy traffic traversed before it enters their network; the defender may or may not be able to identify any previous proxies before the last-hop proxy. This technique makes identifying the original source of the malicious traffic even more difficult by requiring the defender to trace malicious traffic through several proxies to identify its source.",
         insertText: "T1188",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "NTDS",
@@ -3185,6 +3277,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access or create a copy of the Active Directory domain database in order to steal credential information, as well as obtain other information about domain members such as devices, users, and access rights. By default, the NTDS file (NTDS.dit) is located in <code>%SystemRoot%\\NTDS\\Ntds.dit</code> of a domain controller.(Citation: Wikipedia Active Directory)",
         insertText: "T1003.003",
         parents: ["T1003"],
+        artifacts: {"accesses": ["EncryptedCredential"]},
     }
     ,    {
         label: "Native API",
@@ -3192,6 +3285,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may interact with the native OS application programming interface (API) to execute behaviors. Native APIs provide a controlled means of calling low-level OS services within the kernel, such as those involving hardware/devices, memory, and processes.(Citation: NT API Windows)(Citation: Linux Kernel API) These native APIs are leveraged by the OS during system boot (when other system components are not yet initialized) as well as carrying out tasks and requests during routine operations.",
         insertText: "T1106",
         parents: ["ExecutionTechnique"],
+        artifacts: {"invokes": ["SystemCall"]},
     }
     ,    {
         label: "Network Devices",
@@ -3206,6 +3300,7 @@ export const COMPLETION_DATA = [
         documentation: "When operating systems boot up, they can start programs or applications called services that perform background system functions. (Citation: TechNet Services) A service's configuration information, including the file path to the service's executable, is stored in the Windows Registry.",
         insertText: "T1050",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Odbcconf",
@@ -3220,6 +3315,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse the Microsoft Office \"Office Test\" Registry key to obtain persistence on a compromised system. An Office Test Registry location exists that allows a user to specify an arbitrary DLL that will be executed every time an Office application is started. This Registry key is thought to be used by Microsoft to load DLLs for testing and debugging purposes while developing Office applications. This Registry key is not created by default during an Office installation.(Citation: Hexacorn Office Test)(Citation: Palo Alto Office Test Sofacy)",
         insertText: "T1137.002",
         parents: ["T1137"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Outlook Forms",
@@ -3227,6 +3323,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft Outlook forms to obtain persistence on a compromised system. Outlook forms are used as templates for presentation and functionality in Outlook messages. Custom Outlook forms can be created that will execute code when a specifically crafted email is sent by an adversary utilizing the same custom Outlook form.(Citation: SensePost Outlook Forms)",
         insertText: "T1137.003",
         parents: ["T1137"],
+        artifacts: {"adds": ["OfficeApplicationFile"]},
     }
     ,    {
         label: "Outlook Rules",
@@ -3234,6 +3331,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft Outlook rules to obtain persistence on a compromised system. Outlook rules allow a user to define automated behavior to manage email messages. A benign rule might, for example, automatically move an email to a particular folder in Outlook if it contains specific words from a specific sender. Malicious Outlook rules can be created that can trigger code execution when an adversary sends a specifically crafted email to that user.(Citation: SilentBreak Outlook Rules)",
         insertText: "T1137.005",
         parents: ["T1137"],
+        artifacts: {"modifies": ["ApplicationConfigurationDatabase"]},
     }
     ,    {
         label: "Pass the Hash",
@@ -3241,6 +3339,7 @@ export const COMPLETION_DATA = [
         documentation: "Pass the hash (PtH) is a method of authenticating as a user without having access to the user's cleartext password. This method bypasses standard authentication steps that require a cleartext password, moving directly into the portion of the authentication that uses the password hash. In this technique, valid password hashes for the account being used are captured using a Credential Access technique. Captured hashes are used with PtH to authenticate as that user. Once authenticated, PtH may be used to perform actions on local or remote systems.",
         insertText: "T1075",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Pass the Hash",
@@ -3262,6 +3361,7 @@ export const COMPLETION_DATA = [
         documentation: "Pass the ticket (PtT) is a method of authenticating to a system using Kerberos tickets without having access to an account's password. Kerberos authentication can be used as the first step to lateral movement to a remote system.",
         insertText: "T1097",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Phishing",
@@ -3276,6 +3376,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use port knocking to hide open ports used for persistence or command and control. To enable a port, an adversary sends a series of attempted connections to a predefined sequence of closed ports. After the sequence is completed, opening a port is often accomplished by the host based firewall, but could also be implemented by custom software.",
         insertText: "T1205.001",
         parents: ["T1205"],
+        artifacts: {"produces": ["NetworkTraffic"]},
     }
     ,    {
         label: "Port Monitors",
@@ -3283,6 +3384,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use port monitors to run an adversary supplied DLL during system boot for persistence or privilege escalation. A port monitor can be set through the <code>AddMonitor</code> API call to set a DLL to be loaded at startup.(Citation: AddMonitor) This DLL can be located in <code>C:\\Windows\\System32</code> and will be loaded and run by the print spooler service, `spoolsv.exe`, under SYSTEM level permissions on boot.(Citation: Bloxham)",
         insertText: "T1547.010",
         parents: ["T1547"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Port Monitors",
@@ -3290,6 +3392,7 @@ export const COMPLETION_DATA = [
         documentation: "A port monitor can be set through the  (Citation: AddMonitor) API call to set a DLL to be loaded at startup. (Citation: AddMonitor) This DLL can be located in <code>C:\\Windows\\System32</code> and will be loaded by the print spooler service, spoolsv.exe, on boot. The spoolsv.exe process also runs under SYSTEM level permissions. (Citation: Bloxham) Alternatively, an arbitrary DLL can be loaded if permissions allow writing a fully-qualified pathname for that DLL to <code>HKLM\\SYSTEM\\CurrentControlSet\\Control\\Print\\Monitors</code>.",
         insertText: "T1013",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Power Settings",
@@ -3304,6 +3407,7 @@ export const COMPLETION_DATA = [
         documentation: "PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system. (Citation: TechNet PowerShell) Adversaries can use PowerShell to perform a number of actions, including discovery of information and execution of code. Examples include the Start-Process cmdlet which can be used to run an executable and the Invoke-Command cmdlet which runs a command locally or on a remote computer.",
         insertText: "T1086",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "PowerShell",
@@ -3325,6 +3429,7 @@ export const COMPLETION_DATA = [
         documentation: "Private cryptographic keys and certificates are used for authentication, encryption/decryption, and digital signatures. (Citation: Wikipedia Public Key Crypto)",
         insertText: "T1145",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Private Keys",
@@ -3332,6 +3437,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search for private key certificate files on compromised systems for insecurely stored credentials. Private cryptographic keys and certificates are used for authentication, encryption/decryption, and digital signatures.(Citation: Wikipedia Public Key Crypto) Common key and certificate file extensions include: .key, .pgp, .gpg, .ppk., .p12, .pem, .pfx, .cer, .p7b, .asc.",
         insertText: "T1552.004",
         parents: ["T1552"],
+        artifacts: {"accesses": ["PrivateKey"]},
     }
     ,    {
         label: "Proc Filesystem",
@@ -3339,6 +3445,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gather credentials from the proc filesystem or `/proc`. The proc filesystem is a pseudo-filesystem used as an interface to kernel data structures for Linux based systems managing virtual memory. For each process, the `/proc/<PID>/maps` file shows how memory is mapped within the process\u2019s virtual address space. And `/proc/<PID>/mem`, exposed for debugging purposes, provides access to the process\u2019s virtual address space.(Citation: Picus Labs Proc cump 2022)(Citation: baeldung Linux proc map 2022)",
         insertText: "T1003.007",
         parents: ["T1003"],
+        artifacts: {"accesses": ["OperatingSystemFile", "ProcessImage"]},
     }
     ,    {
         label: "Proc Memory",
@@ -3346,6 +3453,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into processes via the /proc filesystem in order to evade process-based defenses as well as possibly elevate privileges. Proc memory injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.009",
         parents: ["T1055"],
+        artifacts: {"accesses": ["OperatingSystemFile"], "may-modify": ["OperatingSystemFile"]},
     }
     ,    {
         label: "Proxy",
@@ -3374,6 +3482,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.",
         insertText: "T1012",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"accesses": ["SystemConfigurationDatabase"], "may-invoke": ["GetSystemConfigValue"]},
     }
     ,    {
         label: "RC Scripts",
@@ -3381,6 +3490,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by modifying RC scripts which are executed during a Unix-like system\u2019s startup. These files allow system administrators to map and start custom services at startup for different run levels. RC scripts require root privileges to modify.",
         insertText: "T1037.004",
         parents: ["T1037"],
+        artifacts: {"modifies": ["SystemInitScript"]},
     }
     ,    {
         label: "RDP Hijacking",
@@ -3388,6 +3498,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may hijack a legitimate user\u2019s remote desktop session to move laterally within an environment. Remote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS).(Citation: TechNet Remote Desktop Services)",
         insertText: "T1563.002",
         parents: ["T1563"],
+        artifacts: {"accesses": ["RDPSession"]},
     }
     ,    {
         label: "ROMMONkit",
@@ -3395,6 +3506,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse the ROM Monitor (ROMMON) by loading an unauthorized firmware with adversary code to provide persistent access and manipulate device behavior that is difficult to detect. (Citation: Cisco Synful Knock Evolution)(Citation: Cisco Blog Legacy Device Attacks)",
         insertText: "T1542.004",
         parents: ["T1542"],
+        artifacts: {"modifies": ["SystemFirmware"]},
     }
     ,    {
         label: "Rc.common",
@@ -3402,6 +3514,7 @@ export const COMPLETION_DATA = [
         documentation: "During the boot process, macOS executes <code>source /etc/rc.common</code>, which is a shell script containing various utility functions. This file also defines routines for processing command-line arguments and for gathering system settings, and is thus recommended to include in the start of Startup Item Scripts (Citation: Startup Items). In macOS and OS X, this is now a deprecated technique in favor of launch agents and launch daemons, but is currently still used.",
         insertText: "T1163",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Regsvcs/Regasm",
@@ -3409,6 +3522,7 @@ export const COMPLETION_DATA = [
         documentation: "Regsvcs and Regasm are Windows command-line utilities that are used to register .NET Component Object Model (COM) assemblies. Both are digitally signed by Microsoft. (Citation: MSDN Regsvcs) (Citation: MSDN Regasm)",
         insertText: "T1121",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Regsvcs/Regasm",
@@ -3423,6 +3537,7 @@ export const COMPLETION_DATA = [
         documentation: "Regsvr32.exe is a command-line program used to register and unregister object linking and embedding controls, including dynamic link libraries (DLLs), on Windows systems. Regsvr32.exe can be used to execute arbitrary binaries. (Citation: Microsoft Regsvr32)",
         insertText: "T1117",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Regsvr32",
@@ -3437,6 +3552,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into a service that accepts remote connections, such as telnet, SSH, and VNC. The adversary may then perform actions as the logged-on user.",
         insertText: "T1021",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"produces": ["IntranetNetworkTraffic"]},
     }
     ,    {
         label: "Rootkit",
@@ -3444,6 +3560,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components. Rootkits are programs that hide the existence of malware by intercepting/hooking and modifying operating system API calls that supply system information. (Citation: Symantec Windows Rootkits)",
         insertText: "T1014",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"may-modify": ["BootSector", "Firmware", "Kernel", "KernelModule", "SharedLibraryFile"]},
     }
     ,    {
         label: "Rundll32",
@@ -3451,6 +3568,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse rundll32.exe to proxy execution of malicious code. Using rundll32.exe, vice executing directly (i.e. [Shared Modules](https://attack.mitre.org/techniques/T1129)), may avoid triggering security tools that may not monitor execution of the rundll32.exe process because of allowlists or false positives from normal operations. Rundll32.exe is commonly associated with executing DLL payloads (ex: <code>rundll32.exe {DLLname, DLLfunction}</code>).",
         insertText: "T1218.011",
         parents: ["T1218"],
+        artifacts: {"invokes": ["CreateProcess"], "loads": ["SharedLibraryFile"]},
     }
     ,    {
         label: "Rundll32",
@@ -3458,6 +3576,7 @@ export const COMPLETION_DATA = [
         documentation: "The rundll32.exe program can be called to execute an arbitrary binary. Adversaries may take advantage of this functionality to proxy execution of code to avoid triggering security tools that may not monitor execution of the rundll32.exe process because of whitelists or false positives from Windows using rundll32.exe for normal operations.",
         insertText: "T1085",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "SAML Tokens",
@@ -3493,6 +3612,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user.",
         insertText: "T1021.004",
         parents: ["T1021"],
+        artifacts: {"creates": ["SSHSession"], "produces": ["AdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "SSH Hijacking",
@@ -3500,6 +3620,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may hijack a legitimate user's SSH session to move laterally within an environment. Secure Shell (SSH) is a standard means of remote access on Linux and macOS systems. It allows a user to connect to another system via an encrypted tunnel, commonly authenticating through a password, certificate or the use of an asymmetric encryption key pair.",
         insertText: "T1563.001",
         parents: ["T1563"],
+        artifacts: {"accesses": ["SSHSession"]},
     }
     ,    {
         label: "SSH Hijacking",
@@ -3507,6 +3628,7 @@ export const COMPLETION_DATA = [
         documentation: "Secure Shell (SSH) is a standard means of remote access on Linux and macOS systems. It allows a user to connect to another system via an encrypted tunnel, commonly authenticating through a password, certificate or the use of an asymmetric encryption key pair.",
         insertText: "T1184",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "SVG Smuggling",
@@ -3521,6 +3643,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Windows safe mode to disable endpoint defenses. Safe mode starts up the Windows operating system with a limited set of drivers and services. Third-party security software such as endpoint detection and response (EDR) tools may not start after booting Windows in safe mode. There are two versions of safe mode: Safe Mode and Safe Mode with Networking. It is possible to start additional services after a safe mode boot.(Citation: Microsoft Safe Mode)(Citation: Sophos Snatch Ransomware 2019)",
         insertText: "T1562.009",
         parents: ["T1562"],
+        artifacts: {"disables": ["EndpointSensor", "SystemConfigurationInitDatabaseRecord"]},
     }
     ,    {
         label: "Scan Databases",
@@ -3535,6 +3658,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [schtasks](https://attack.mitre.org/software/S0111) utility can be run directly on the command line, or the Task Scheduler can be opened through the GUI within the Administrator Tools section of the Control Panel.(Citation: Stack Overflow) In some cases, adversaries have used a .NET wrapper for the Windows Task Scheduler, and alternatively, adversaries have used the Windows netapi32 library and [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) (WMI) to create a scheduled task. Adversaries may also utilize the Powershell Cmdlet `Invoke-CimMethod`, which leverages WMI class `PS_ScheduledTask` to create a scheduled task via an XML path.(Citation: Red Canary - Atomic Red Team)",
         insertText: "T1053.005",
         parents: ["T1053"],
+        artifacts: {"executes": ["ScheduledJob"]},
     }
     ,    {
         label: "Screen Capture",
@@ -3542,6 +3666,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation. Screen capturing functionality may be included as a feature of a remote access tool used in post-compromise operations. Taking a screenshot is also typically possible through native utilities or API calls, such as <code>CopyFromScreen</code>, <code>xwd</code>, or <code>screencapture</code>.(Citation: CopyFromScreen .NET)(Citation: Antiquated Mac Malware)",
         insertText: "T1113",
         parents: ["CollectionTechnique"],
+        artifacts: {"may-access": ["DisplayServer"], "may-invoke": ["GetScreenCapture"]},
     }
     ,    {
         label: "Screensaver",
@@ -3549,6 +3674,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by user inactivity. Screensavers are programs that execute after a configurable time of user inactivity and consist of Portable Executable (PE) files with a .scr file extension.(Citation: Wikipedia Screensaver) The Windows screensaver application scrnsave.scr is located in <code>C:\\Windows\\System32\\</code>, and <code>C:\\Windows\\sysWOW64\\</code>  on 64-bit Windows systems, along with screensavers included with base Windows installations.",
         insertText: "T1546.002",
         parents: ["T1546"],
+        artifacts: {"creates": ["ExecutableFile"], "modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Screensaver",
@@ -3556,6 +3682,7 @@ export const COMPLETION_DATA = [
         documentation: "Screensavers are programs that execute after a configurable time of user inactivity and consist of Portable Executable (PE) files with a .scr file extension.(Citation: Wikipedia Screensaver) The Windows screensaver application scrnsave.scr is located in <code>C:\\Windows\\System32\\</code>, and <code>C:\\Windows\\sysWOW64\\</code> on 64-bit Windows systems, along with screensavers included with base Windows installations.",
         insertText: "T1180",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Scripting",
@@ -3563,6 +3690,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059) where appropriate.**",
         insertText: "T1064",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Search Engines",
@@ -3619,6 +3747,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated and should no longer be used.**",
         insertText: "T1051",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Sharepoint",
@@ -3626,6 +3755,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage the SharePoint repository as a source to mine valuable information. SharePoint will often contain useful information for an adversary to learn about the structure and functionality of the internal network and systems. For example, the following is a list of example information that may hold potential value to an adversary and may also be found on SharePoint:",
         insertText: "T1213.002",
         parents: ["T1213"],
+        artifacts: {"accesses": ["WebFileResource"]},
     }
     ,    {
         label: "Shell History",
@@ -3633,6 +3763,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search the bash command history on compromised systems for insecurely stored credentials. Bash keeps track of the commands users type on the command-line with the \"history\" utility. Once a user logs out, the history is flushed to the user\u2019s <code>.bash_history</code> file. For each user, this file resides at the same location: <code>~/.bash_history</code>. Typically, this file keeps track of the user\u2019s last 500 commands. Users often type usernames and passwords on the command-line as parameters to programs, which then get saved to this file when they log out. Adversaries can abuse this by looking through the file for potential credentials. (Citation: External to DA, the OS X Way)",
         insertText: "T1552.003",
         parents: ["T1552"],
+        artifacts: {"accesses": ["CommandHistoryLogFile"]},
     }
     ,    {
         label: "Silver Ticket",
@@ -3668,6 +3799,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated and should no longer be used.**",
         insertText: "T1153",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Startup Items",
@@ -3675,6 +3807,7 @@ export const COMPLETION_DATA = [
         documentation: "Per Apple\u2019s documentation, startup items execute during the final phase of the boot process and contain shell scripts or other executable files along with configuration information used by the system to determine the execution order for all startup items (Citation: Startup Items). This is technically a deprecated version (superseded by Launch Daemons), and thus the appropriate folder, <code>/Library/StartupItems</code> isn\u2019t guaranteed to exist on the system by default, but does appear to exist by default on macOS Sierra. A startup item is a directory whose executable and configuration property list (plist), <code>StartupParameters.plist</code>, reside in the top-level directory.",
         insertText: "T1165",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Startup Items",
@@ -3682,6 +3815,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use startup items automatically executed at boot initialization to establish persistence. Startup items execute during the final phase of the boot process and contain shell scripts or other executable files along with configuration information used by the system to determine the execution order for all startup items.(Citation: Startup Items)",
         insertText: "T1037.005",
         parents: ["T1037"],
+        artifacts: {"modifies": ["SystemStartupDirectory"]},
     }
     ,    {
         label: "Steganography",
@@ -3703,6 +3837,7 @@ export const COMPLETION_DATA = [
         documentation: "The sudoers file, <code>/etc/sudoers</code>, describes which users can run which commands and from which terminals. This also describes which commands users can run as other users or groups. This provides the idea of least privilege such that users are running in their lowest possible permissions for most of the time and only elevate to other users or permissions as needed, typically by prompting for a password. However, the sudoers file can also specify when to not prompt users for passwords with a line like <code>user1 ALL=(ALL) NOPASSWD: ALL</code> (Citation: OSX.Dok Malware).",
         insertText: "T1169",
         parents: ["PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Sudo Caching",
@@ -3710,6 +3845,7 @@ export const COMPLETION_DATA = [
         documentation: "The <code>sudo</code> command \"allows a system administrator to delegate authority to give certain users (or groups of users) the ability to run some (or all) commands as root or another user while providing an audit trail of the commands and their arguments.\" (Citation: sudo man page 2018) Since sudo was made for the system administrator, it has some useful configuration features such as a <code>timestamp_timeout</code> that is the amount of time in minutes between instances of <code>sudo</code> before it will re-prompt for a password. This is because <code>sudo</code> has the ability to cache credentials for a period of time. Sudo creates (or touches) a file at <code>/var/db/sudo</code> with a timestamp of when sudo was last run to determine this timeout. Additionally, there is a <code>tty_tickets</code> variable that treats each new tty (terminal session) in isolation. This means that, for example, the sudo timeout of one tty will not affect another tty (you will have to type the password again).",
         insertText: "T1206",
         parents: ["PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "System Checks",
@@ -3724,6 +3860,7 @@ export const COMPLETION_DATA = [
         documentation: "The BIOS (Basic Input/Output System) and The Unified Extensible Firmware Interface (UEFI) or Extensible Firmware Interface (EFI) are examples of system firmware that operate as the software interface between the operating system and hardware of a computer. (Citation: Wikipedia BIOS) (Citation: Wikipedia UEFI) (Citation: About UEFI)",
         insertText: "T1019",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "System Firmware",
@@ -3731,6 +3868,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify system firmware to persist on systems.The BIOS (Basic Input/Output System) and The Unified Extensible Firmware Interface (UEFI) or Extensible Firmware Interface (EFI) are examples of system firmware that operate as the software interface between the operating system and hardware of a computer.(Citation: Wikipedia BIOS)(Citation: Wikipedia UEFI)(Citation: About UEFI)",
         insertText: "T1542.001",
         parents: ["T1542"],
+        artifacts: {"modifies": ["SystemFirmware"]},
     }
     ,    {
         label: "System Services",
@@ -3752,6 +3890,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create or modify systemd services to repeatedly execute malicious payloads as part of persistence. Systemd is a system and service manager commonly used for managing background daemon processes (also known as services) and other system resources.(Citation: Linux man-pages: systemd January 2014) Systemd is the default initialization (init) system on many Linux distributions replacing legacy init systems, including SysVinit and Upstart, while remaining backwards compatible.",
         insertText: "T1543.002",
         parents: ["T1543"],
+        artifacts: {"may-create": ["OperatingSystemConfigurationFile"], "may-modify": ["OperatingSystemConfigurationFile"]},
     }
     ,    {
         label: "Systemd Service",
@@ -3759,6 +3898,7 @@ export const COMPLETION_DATA = [
         documentation: "Systemd services can be used to establish persistence on a Linux system. The systemd service manager is commonly used for managing background daemon processes (also known as services) and other system resources.(Citation: Linux man-pages: systemd January 2014)(Citation: Freedesktop.org Linux systemd 29SEP2018) Systemd is the default initialization (init) system on many Linux distributions starting with Debian 8, Ubuntu 15.04, CentOS 7, RHEL 7, Fedora 15, and replaces legacy init systems including SysVinit and Upstart while remaining backwards compatible with the aforementioned init systems.",
         insertText: "T1501",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Systemd Timers",
@@ -3773,6 +3913,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse netbooting to load an unauthorized network device operating system from a Trivial File Transfer Protocol (TFTP) server. TFTP boot (netbooting) is commonly used by network administrators to load configuration-controlled network device images from a centralized management server. Netbooting is one option in the boot sequence and can be used to centralize, manage, and control device images.",
         insertText: "T1542.005",
         parents: ["T1542"],
+        artifacts: {"creates": ["TFTPNetworkTraffic"]},
     }
     ,    {
         label: "Time Providers",
@@ -3780,6 +3921,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse time providers to execute DLLs when the system boots. The Windows Time service (W32Time) enables time synchronization across and within domains.(Citation: Microsoft W32Time Feb 2018) W32Time time providers are responsible for retrieving time stamps from hardware/network resources and outputting these values to other network clients.(Citation: Microsoft TimeProvider)",
         insertText: "T1547.003",
         parents: ["T1547"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Time Providers",
@@ -3787,6 +3929,7 @@ export const COMPLETION_DATA = [
         documentation: "The Windows Time service (W32Time) enables time synchronization across and within domains. (Citation: Microsoft W32Time Feb 2018) W32Time time providers are responsible for retrieving time stamps from hardware/network resources and outputting these values to other network clients. (Citation: Microsoft TimeProvider)",
         insertText: "T1209",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Timestomp",
@@ -3794,6 +3937,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may take actions to hide the deployment of new, or modification of existing files to obfuscate their activities. Timestomping is a technique that modifies the timestamps of a file (the modify, access, create, and change times), often to mimic files that are in the same folder. This is done, for example, on files that have been modified or created by the adversary so that they do not appear conspicuous to forensic investigators or file analysis tools. Timestomping may be used along with file name [Masquerading](https://attack.mitre.org/techniques/T1036) to hide malware and tools. (Citation: WindowsIR Anti-Forensic Techniques)",
         insertText: "T1099",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Timestomp",
@@ -3801,6 +3945,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify file time attributes to hide new or changes to existing files. Timestomping is a technique that modifies the timestamps of a file (the modify, access, create, and change times), often to mimic files that are in the same folder. This is done, for example, on files that have been modified or created by the adversary so that they do not appear conspicuous to forensic investigators or file analysis tools.",
         insertText: "T1070.006",
         parents: ["T1070"],
+        artifacts: {"forges": ["FileSystemMetadata"]},
     }
     ,    {
         label: "Tool",
@@ -3815,6 +3960,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft transport agents to establish persistent access to systems. Microsoft Exchange transport agents can operate on email messages passing through the transport pipeline to perform various tasks such as filtering spam, filtering malicious attachments, journaling, or adding a corporate signature to the end of all outgoing emails.(Citation: Microsoft TransportAgent Jun 2016)(Citation: ESET LightNeuron May 2019) Transport agents can be written by application developers and then compiled to .NET assemblies that are subsequently registered with the Exchange server. Transport agents will be invoked during a specified stage of email processing and carry out developer defined tasks.",
         insertText: "T1505.002",
         parents: ["T1505"],
+        artifacts: {"adds": ["MessageTransferAgent"], "modifies": ["MailServer"]},
     }
     ,    {
         label: "Trap",
@@ -3822,6 +3968,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by an interrupt signal. The <code>trap</code> command allows programs and shells to specify commands that will be executed upon receiving interrupt signals. A common situation is a script allowing for graceful termination and handling of common keyboard interrupts like <code>ctrl+c</code> and <code>ctrl+d</code>.",
         insertText: "T1546.005",
         parents: ["T1546"],
+        artifacts: {"executes": ["ShellCommand"], "may-create": ["ExecutableScript"], "may-modify": ["ExecutableScript"], "modifies": ["EventLog"]},
     }
     ,    {
         label: "Trap",
@@ -3829,6 +3976,7 @@ export const COMPLETION_DATA = [
         documentation: "The <code>trap</code> command allows programs and shells to specify commands that will be executed upon receiving interrupt signals. A common situation is a script allowing for graceful termination and handling of common  keyboard interrupts like <code>ctrl+c</code> and <code>ctrl+d</code>. Adversaries can use this to register code to be executed when the shell encounters specific interrupts either to gain execution or as a persistence mechanism. Trap commands are of the following format <code>trap 'command list' signals</code> where \"command list\" will be executed when \"signals\" are received.(Citation: Trap Manual)(Citation: Cyberciti Trap Statements)",
         insertText: "T1154",
         parents: ["ExecutionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Udev Rules",
@@ -3871,6 +4019,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may hide malicious Visual Basic for Applications (VBA) payloads embedded within MS Office documents by replacing the VBA source code with benign data.(Citation: FireEye VBA stomp Feb 2020)",
         insertText: "T1564.007",
         parents: ["T1564"],
+        artifacts: {"modifies": ["OfficeApplicationFile"]},
     }
     ,    {
         label: "VDSO Hijacking",
@@ -3878,6 +4027,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into processes via VDSO hijacking in order to evade process-based defenses as well as possibly elevate privileges. Virtual dynamic shared object (vdso) hijacking is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.014",
         parents: ["T1055"],
+        artifacts: {"accesses": ["SharedLibraryFile"], "invokes": ["SystemCall"]},
     }
     ,    {
         label: "VNC",
@@ -3892,6 +4042,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials provide to make it harder to detect their presence.",
         insertText: "T1078",
         parents: ["DefenseEvasionTechnique", "InitialAccessTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        artifacts: {"uses": ["UserAccount"]},
     }
     ,    {
         label: "Verclsid",
@@ -3906,6 +4057,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files.",
         insertText: "T1125",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["DigitalCamera", "VideoInputDevice"]},
     }
     ,    {
         label: "Visual Basic",
@@ -3934,6 +4086,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may forge web cookies that can be used to gain access to web applications or Internet services. Web applications and services (hosted in cloud SaaS environments or on-premise servers) often use session cookies to authenticate and authorize user access.",
         insertText: "T1606.001",
         parents: ["T1606"],
+        artifacts: {"forges": ["SessionCookie"]},
     }
     ,    {
         label: "Web Protocols",
@@ -3941,6 +4094,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.",
         insertText: "T1071.001",
         parents: ["T1071"],
+        artifacts: {"may-transfer": ["CertificateFile"], "produces": ["OutboundInternetWebTraffic"]},
     }
     ,    {
         label: "Web Service",
@@ -3948,6 +4102,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system. Popular websites and social media acting as a mechanism for C2 may give a significant amount of cover due to the likelihood that hosts within a network are already communicating with them prior to a compromise. Using common services, such as those offered by Google or Twitter, makes it easier for adversaries to hide in expected noise. Web service providers commonly use SSL/TLS encryption, giving adversaries an added level of protection.",
         insertText: "T1102",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetWebTraffic"]},
     }
     ,    {
         label: "Web Services",
@@ -3969,6 +4124,7 @@ export const COMPLETION_DATA = [
         documentation: "A Web shell is a Web script that is placed on an openly accessible Web server to allow an adversary to use the Web server as a gateway into a network. A Web shell may provide a set of functions to execute or a command-line interface on the system that hosts the Web server. In addition to a server-side script, a Web shell may have a client interface program that is used to talk to the Web server (see, for example, China Chopper Web shell client). (Citation: Lee 2013)",
         insertText: "T1100",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Web Shell",
@@ -3976,6 +4132,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may backdoor web servers with web shells to establish persistent access to systems. A Web shell is a Web script that is placed on an openly accessible Web server to allow an adversary to access the Web server as a gateway into a network. A Web shell may provide a set of functions to execute or a command-line interface on the system that hosts the Web server.(Citation: volexity_0day_sophos_FW)",
         insertText: "T1505.003",
         parents: ["T1505"],
+        artifacts: {"adds": ["WebScriptFile"], "modifies": ["WebServer"], "produces": ["Process"]},
     }
     ,    {
         label: "Wi-Fi Discovery",
@@ -3997,6 +4154,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions.(Citation: TechNet Services) Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry.",
         insertText: "T1543.003",
         parents: ["T1543"],
+        artifacts: {"modifies": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "XPC Services",
@@ -4011,6 +4169,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exploit software vulnerabilities in an attempt to collect credentials. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code.\u00a0",
         insertText: "T1212",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"may-access": ["AuthenticationService", "CredentialManagementSystem"], "may-modify": ["ProcessCodeSegment", "StackFrame"]},
     }
     ,    {
         label: "Windows File and Directory Permissions Modification",
@@ -4032,6 +4191,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access cached domain credentials used to allow authentication to occur in the event a domain controller is unavailable.(Citation: Microsoft - Cached Creds)",
         insertText: "T1003.005",
         parents: ["T1003"],
+        artifacts: {"accesses": ["EncryptedCredential"], "may-modify": ["Log"]},
     }
     ,    {
         label: "XSL Script Processing",
@@ -4039,6 +4199,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may bypass application control and obscure execution of code by embedding scripts inside XSL files. Extensible Stylesheet Language (XSL) files are commonly used to describe the processing and rendering of data within XML files. To support complex operations, the XSL standard includes support for embedded scripting in various languages. (Citation: Microsoft XSLT Script Mar 2017)",
         insertText: "T1220",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"adds": ["File"], "interprets": ["ExecutableScript"], "invokes": ["CreateProcess"]},
     }
     ,    {
         label: "Delete Cloud Instance",
@@ -4046,6 +4207,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may delete a cloud instance after they have performed malicious activities in an attempt to evade detection and remove evidence of their presence.  Deleting an instance or virtual machine can remove valuable forensic artifacts and other evidence of suspicious behavior if the instance is not recoverable.",
         insertText: "T1578.003",
         parents: ["T1578"],
+        artifacts: {"deletes": ["CloudInstanceMetadata", "Host"]},
     }
     ,    {
         label: "Python Startup Hooks",
@@ -4074,6 +4236,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to make payloads difficult to discover and analyze by delivering files to victims as uncompiled code. Similar to [Obfuscated Files or Information](https://attack.mitre.org/techniques/T1027), text-based source code files may subvert analysis and scrutiny from protections targeting executables/binaries. These payloads will need to be compiled before execution; typically via native utilities such as csc.exe or GCC/MinGW.(Citation: ClearSky MuddyWater Nov 2018)",
         insertText: "T1500",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Compile After Delivery",
@@ -4081,6 +4244,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to make payloads difficult to discover and analyze by delivering files to victims as uncompiled code. Text-based source code files may subvert analysis and scrutiny from protections targeting executables/binaries. These payloads will need to be compiled before execution; typically via native utilities such as csc.exe or GCC/MinGW.(Citation: ClearSky MuddyWater Nov 2018)",
         insertText: "T1027.004",
         parents: ["T1027"],
+        artifacts: {"creates": ["ExecutableFile"]},
     }
     ,    {
         label: "Data Destruction",
@@ -4095,6 +4259,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may perform sudo caching and/or use the sudoers file to elevate privileges. Adversaries may do this to execute commands as other users or spawn processes with higher privileges.",
         insertText: "T1548.003",
         parents: ["T1548"],
+        artifacts: {"may-modify": ["EventLog"], "modifies": ["OperatingSystemConfigurationFile"]},
     }
     ,    {
         label: "PowerShell Profile",
@@ -4102,6 +4267,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gain persistence and elevate privileges by executing malicious content triggered by PowerShell profiles. A PowerShell profile  (<code>profile.ps1</code>) is a script that runs when [PowerShell](https://attack.mitre.org/techniques/T1059/001) starts and can be used as a logon script to customize user environments.",
         insertText: "T1546.013",
         parents: ["T1546"],
+        artifacts: {"modifies": ["PowerShellProfileScript"]},
     }
     ,    {
         label: "PowerShell Profile",
@@ -4109,6 +4275,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gain persistence and elevate privileges in certain situations by abusing [PowerShell](https://attack.mitre.org/techniques/T1086) profiles. A PowerShell profile  (<code>profile.ps1</code>) is a script that runs when PowerShell starts and can be used as a logon script to customize user environments. PowerShell supports several profiles depending on the user or host program. For example, there can be different profiles for PowerShell host programs such as the PowerShell console, PowerShell ISE or Visual Studio Code. An administrator can also configure a profile that applies to all users and host programs on the local computer. (Citation: Microsoft About Profiles)",
         insertText: "T1504",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Create Cloud Instance",
@@ -4116,6 +4283,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may create a new instance or virtual machine (VM) within the compute service of a cloud account to evade defenses. Creating a new instance may allow an adversary to bypass firewall rules and permissions that exist on instances currently residing within an account. An adversary may [Create Snapshot](https://attack.mitre.org/techniques/T1578/001) of one or more volumes in an account, create a new instance, mount the snapshots, and then apply a less restrictive security policy to collect [Data from Local System](https://attack.mitre.org/techniques/T1005) or for [Remote Data Staging](https://attack.mitre.org/techniques/T1074/002).(Citation: Mandiant M-Trends 2020)",
         insertText: "T1578.002",
         parents: ["T1578"],
+        artifacts: {"creates": ["CloudInstanceMetadata", "Host"]},
     }
     ,    {
         label: "Archive via Utility",
@@ -4123,6 +4291,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration. Many utilities include functionalities to compress, encrypt, or otherwise package data into a format that is easier/more secure to transport.",
         insertText: "T1560.001",
         parents: ["T1560"],
+        artifacts: {"creates": ["ArchiveFile"]},
     }
     ,    {
         label: "Installer Packages",
@@ -4158,6 +4327,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into processes via the asynchronous procedure call (APC) queue in order to evade process-based defenses as well as possibly elevate privileges. APC injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.004",
         parents: ["T1055"],
+        artifacts: {"may-invoke": ["CreateProcess"]},
     }
     ,    {
         label: "SIP and Trust Provider Hijacking",
@@ -4165,6 +4335,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may tamper with SIP and trust provider components to mislead the operating system and application control tools when conducting signature validation checks. In user mode, Windows Authenticode (Citation: Microsoft Authenticode) digital signatures are used to verify a file's origin and integrity, variables that may be used to establish trust in signed code (ex: a driver with a valid Microsoft signature may be handled as safe). The signature validation process is handled via the WinVerifyTrust application programming interface (API) function,  (Citation: Microsoft WinVerifyTrust) which accepts an inquiry and coordinates with the appropriate trust provider, which is responsible for validating parameters of a signature. (Citation: SpectorOps Subverting Trust Sept 2017)",
         insertText: "T1553.003",
         parents: ["T1553"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "SIP and Trust Provider Hijacking",
@@ -4172,6 +4343,7 @@ export const COMPLETION_DATA = [
         documentation: "In user mode, Windows Authenticode (Citation: Microsoft Authenticode) digital signatures are used to verify a file's origin and integrity, variables that may be used to establish trust in signed code (ex: a driver with a valid Microsoft signature may be handled as safe). The signature validation process is handled via the WinVerifyTrust application programming interface (API) function,  (Citation: Microsoft WinVerifyTrust) which accepts an inquiry and coordinates with the appropriate trust provider, which is responsible for validating parameters of a signature. (Citation: SpectorOps Subverting Trust Sept 2017)",
         insertText: "T1198",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Scheduled Transfer",
@@ -4179,6 +4351,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may schedule data exfiltration to be performed only at certain times of day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability.",
         insertText: "T1029",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "Portable Executable Injection",
@@ -4186,6 +4359,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges. PE injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.002",
         parents: ["T1055"],
+        artifacts: {"may-add": ["ObjectFile"]},
     }
     ,    {
         label: "Component Object Model",
@@ -4221,6 +4395,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows stores local service configuration information in the Registry under <code>HKLM\\SYSTEM\\CurrentControlSet\\Services</code>. The information stored under a service's Registry keys can be manipulated to modify a service's execution parameters through tools such as the service controller, sc.exe, [PowerShell](https://attack.mitre.org/techniques/T1086), or [Reg](https://attack.mitre.org/software/S0075). Access to Registry keys is controlled through Access Control Lists and permissions. (Citation: MSDN Registry Key Security)",
         insertText: "T1058",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Disable or Modify Cloud Firewall",
@@ -4228,6 +4403,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable or modify a firewall within a cloud environment to bypass controls that limit access to cloud resources. Cloud firewalls are separate from system firewalls that are described in [Disable or Modify System Firewall](https://attack.mitre.org/techniques/T1562/004).",
         insertText: "T1562.007",
         parents: ["T1562"],
+        artifacts: {"modifies": ["CloudConfiguration"]},
     }
     ,    {
         label: "Direct Cloud VM Connections",
@@ -4242,6 +4418,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gather information on Group Policy settings to identify paths for privilege escalation, security measures applied within a domain, and to discover patterns in domain objects that can be manipulated or used to blend in the environment. Group Policy allows for centralized management of user and computer settings in Active Directory (AD). Group policy objects (GPOs) are containers for group policy settings made up of files stored within a predictable network path `\\<DOMAIN>\\SYSVOL\\<DOMAIN>\\Policies\\`.(Citation: TechNet Group Policy Basics)(Citation: ADSecurity GPO Persistence 2016)",
         insertText: "T1615",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"reads": ["GroupPolicy"]},
     }
     ,    {
         label: "Network Boundary Bridging",
@@ -4277,6 +4454,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges. Thread Execution Hijacking is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.003",
         parents: ["T1055"],
+        artifacts: {"invokes": ["SystemCall"], "may-add": ["ExecutableBinary"]},
     }
     ,    {
         label: "Initial Access Technique",
@@ -4291,6 +4469,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse permission configurations that allow them to gain temporarily elevated access to cloud resources. Many cloud environments allow administrators to grant user or service accounts permission to request just-in-time access to roles, impersonate other accounts, pass roles onto resources and services, or otherwise gain short-term access to a set of privileges that may be distinct from their own.",
         insertText: "T1548.005",
         parents: ["T1548"],
+        artifacts: {"abuses": ["AccessControlConfiguration"], "uses": ["CloudUserAccount"]},
     }
     ,    {
         label: "Disable or Modify Network Device Firewall",
@@ -4298,6 +4477,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable network device-based firewall mechanisms entirely or add, delete, or modify particular rules in order to bypass controls limiting network usage.",
         insertText: "T1562.013",
         parents: ["T1562"],
+        artifacts: {"disables": ["Firewall"]},
     }
     ,    {
         label: "Exfiltration Over Bluetooth",
@@ -4319,6 +4499,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may target the different network services provided by systems to conduct a denial of service (DoS). Adversaries often target the availability of DNS and web services, however others have been targeted as well.(Citation: Arbor AnnualDoSreport Jan 2018) Web server software can be attacked through a variety of means, some of which apply generally while others are specific to the software being used to provide the service.",
         insertText: "T1499.002",
         parents: ["T1498", "T1499"],
+        artifacts: {"produces": ["InboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Local Email Collection",
@@ -4326,6 +4507,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may target user email on local systems to collect sensitive information. Files containing email data can be acquired from a user\u2019s local system, such as Outlook storage or cache files.",
         insertText: "T1114.001",
         parents: ["T1114"],
+        artifacts: {"reads": ["Email"]},
     }
     ,    {
         label: "Establish Accounts",
@@ -4361,6 +4543,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use an existing, legitimate external Web service to exfiltrate data rather than their primary command and control channel. Popular Web services acting as an exfiltration mechanism may give a significant amount of cover due to the likelihood that hosts within a network are already communicating with them prior to compromise. Firewall rules may also already exist to permit traffic to these services.",
         insertText: "T1567",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["OutboundInternetWebTraffic"]},
     }
     ,    {
         label: "Remote Access Hardware",
@@ -4382,6 +4565,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may insert, delete, or manipulate data at rest in order to influence external outcomes or hide activity, thus threatening the integrity of the data.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating stored data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1565.001",
         parents: ["T1565"],
+        artifacts: {"modifies": ["File"]},
     }
     ,    {
         label: "Stored Data Manipulation",
@@ -4389,6 +4573,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may insert, delete, or manipulate data at rest in order to manipulate external outcomes or hide activity.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating stored data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1492",
         parents: ["ImpactTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Standard Cryptographic Protocol",
@@ -4396,6 +4581,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may explicitly employ a known encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Despite the use of a secure algorithm, these implementations may be vulnerable to reverse engineering if necessary secret keys are encoded and/or generated within malware samples/configuration files.",
         insertText: "T1032",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Virtual Machine Discovery",
@@ -4417,6 +4603,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may match or approximate the name or location of legitimate files or resources when naming/placing them. This is done for the sake of evading defenses and observation. This may be done by placing an executable in a commonly trusted directory (ex: under System32) or giving it the name of a legitimate, trusted program (ex: svchost.exe). In containerized environments, this may also be done by creating a resource in a namespace that matches the naming convention of a container pod or cluster. Alternatively, a file or container image name given may be a close approximation to legitimate programs/images or something innocuous.",
         insertText: "T1036.005",
         parents: ["T1036"],
+        artifacts: {"invokes": ["MoveFile"], "may-create": ["File"]},
     }
     ,    {
         label: "Fallback Channels",
@@ -4424,6 +4611,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer thresholds.",
         insertText: "T1008",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Exploit Public-Facing Application",
@@ -4431,6 +4619,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network. The weakness in the system can be a software bug, a temporary glitch, or a misconfiguration.",
         insertText: "T1190",
         parents: ["InitialAccessTechnique"],
+        artifacts: {"injects": ["DatabaseQuery"], "modifies": ["ProcessSegment"], "produces": ["InboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Cloud Service Hijacking",
@@ -4445,6 +4634,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may spoof the parent process identifier (PPID) of a new process to evade process-monitoring defenses or to elevate privileges. New processes are typically spawned directly from their parent, or calling, process unless explicitly specified. One way of explicitly assigning the PPID of a new process is via the <code>CreateProcess</code> API call, which supports a parameter that defines the PPID to use.(Citation: DidierStevens SelectMyParent Nov 2009) This functionality is used by Windows features such as User Account Control (UAC) to correctly set the PPID after a requested elevated process is spawned by SYSTEM (typically via <code>svchost.exe</code> or <code>consent.exe</code>) rather than the current user context.(Citation: Microsoft UAC Nov 2018)",
         insertText: "T1134.004",
         parents: ["T1134"],
+        artifacts: {"invokes": ["CreateProcess"]},
     }
     ,    {
         label: "Parent PID Spoofing",
@@ -4452,6 +4642,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may spoof the parent process identifier (PPID) of a new process to evade process-monitoring defenses or to elevate privileges. New processes are typically spawned directly from their parent, or calling, process unless explicitly specified. One way of explicitly assigning the PPID of a new process is via the <code>CreateProcess</code> API call, which supports a parameter that defines the PPID to use.(Citation: DidierStevens SelectMyParent Nov 2009) This functionality is used by Windows features such as User Account Control (UAC) to correctly set the PPID after a requested elevated process is spawned by SYSTEM (typically via <code>svchost.exe</code> or <code>consent.exe</code>) rather than the current user context.(Citation: Microsoft UAC Nov 2018)",
         insertText: "T1502",
         parents: ["DefenseEvasionTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Re-opened Applications",
@@ -4459,6 +4650,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify plist files to automatically run an application when a user logs in. When a user logs out or restarts via the macOS Graphical User Interface (GUI), a prompt is provided to the user with a checkbox to \"Reopen windows when logging back in\".(Citation: Re-Open windows on Mac) When selected, all applications currently open are added to a property list file named <code>com.apple.loginwindow.[UUID].plist</code> within the <code>~/Library/Preferences/ByHost</code> directory.(Citation: Methods of Mac Malware Persistence)(Citation: Wardle Persistence Chapter) Applications listed in this file are automatically reopened upon the user\u2019s next logon.",
         insertText: "T1547.007",
         parents: ["T1547"],
+        artifacts: {"modifies": ["ApplicationConfigurationFile"]},
     }
     ,    {
         label: "Re-opened Applications",
@@ -4466,6 +4658,7 @@ export const COMPLETION_DATA = [
         documentation: "Starting in Mac OS X 10.7 (Lion), users can specify certain applications to be re-opened when a user reboots their machine. While this is usually done via a Graphical User Interface (GUI) on an app-by-app basis, there are property list files (plist) that contain this information as well located at <code>~/Library/Preferences/com.apple.loginwindow.plist</code> and <code>~/Library/Preferences/ByHost/com.apple.loginwindow.* .plist</code>.",
         insertText: "T1164",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Email Hiding Rules",
@@ -4473,6 +4666,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use email rules to hide inbound emails in a compromised user's mailbox. Many email clients allow users to create inbox rules for various email functions, including moving emails to other folders, marking emails as read, or deleting emails. Rules may be created or modified within email clients or through external features such as the <code>New-InboxRule</code> or <code>Set-InboxRule</code> [PowerShell](https://attack.mitre.org/techniques/T1059/001) cmdlets on Windows systems.(Citation: Microsoft Inbox Rules)(Citation: MacOS Email Rules)(Citation: Microsoft New-InboxRule)(Citation: Microsoft Set-InboxRule)",
         insertText: "T1564.008",
         parents: ["T1564"],
+        artifacts: {"may-create": ["EmailRule"], "may-modify": ["EmailRule"], "modifies": ["ApplicationConfiguration"]},
     }
     ,    {
         label: "Path Interception by Search Order Hijacking",
@@ -4480,6 +4674,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking the search order used to load other programs. Because some programs do not call other programs using the full path, adversaries may place their own file in the directory where the calling program is located, causing the operating system to launch their malicious software at the request of the calling program.",
         insertText: "T1574.008",
         parents: ["T1574"],
+        artifacts: {"creates": ["ExecutableFile"]},
     }
     ,    {
         label: "Device Driver Discovery",
@@ -4508,6 +4703,7 @@ export const COMPLETION_DATA = [
         documentation: "Compiled HTML files (.chm) are commonly distributed as part of the Microsoft HTML Help system. CHM files are compressed compilations of various content such as HTML documents, images, and scripting/web related programming languages such VBA, JScript, Java, and ActiveX. (Citation: Microsoft HTML Help May 2018) CHM content is displayed using underlying components of the Internet Explorer browser (Citation: Microsoft HTML Help ActiveX) loaded by the HTML Help executable program (hh.exe). (Citation: Microsoft HTML Help Executable Program)",
         insertText: "T1223",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Compiled HTML File",
@@ -4515,6 +4711,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Compiled HTML files (.chm) to conceal malicious code. CHM files are commonly distributed as part of the Microsoft HTML Help system. CHM files are compressed compilations of various content such as HTML documents, images, and scripting/web related programming languages such VBA, JScript, Java, and ActiveX. (Citation: Microsoft HTML Help May 2018) CHM content is displayed using underlying components of the Internet Explorer browser (Citation: Microsoft HTML Help ActiveX) loaded by the HTML Help executable program (hh.exe). (Citation: Microsoft HTML Help Executable Program)",
         insertText: "T1218.001",
         parents: ["T1218"],
+        artifacts: {"invokes": ["CreateFile", "CreateProcess"]},
     }
     ,    {
         label: "Exclusive Control",
@@ -4529,6 +4726,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
         insertText: "T1049",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-invoke": ["GetOpenSockets"]},
     }
     ,    {
         label: "Multilayer Encryption",
@@ -4536,6 +4734,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary performs C2 communications using multiple layers of encryption, typically (but not exclusively) tunneling a custom encryption scheme within a protocol encryption scheme such as HTTPS or SMTPS.",
         insertText: "T1079",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Multi-Stage Channels",
@@ -4543,6 +4742,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions. Use of multiple stages may obfuscate the command and control channel to make detection more difficult.",
         insertText: "T1104",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Windows Credential Manager",
@@ -4557,6 +4757,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to gather information about the system language of a victim in order to infer the geographical location of that host. This information may be used to shape follow-on behaviors, including whether the adversary infects the target and/or attempts specific actions. This decision may be employed by malware developers and operators to reduce their risk of attracting the attention of specific law enforcement agencies or prosecution/scrutiny from other entities.(Citation: Malware System Language Check)",
         insertText: "T1614.001",
         parents: ["T1614"],
+        artifacts: {"queries": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "Environmental Keying",
@@ -4585,6 +4786,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Internet browser extensions to establish persistent access to victim systems. Browser extensions or plugins are small programs that can add functionality and customize aspects of Internet browsers. They can be installed directly or through a browser's app store and generally have access and permissions to everything that the browser can access.(Citation: Wikipedia Browser Extension)(Citation: Chrome Extensions Definition)",
         insertText: "T1176",
         parents: ["PersistenceTechnique"],
+        artifacts: {"modifies": ["BrowserExtension"]},
     }
     ,    {
         label: "Modify Existing Service",
@@ -4592,6 +4794,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Registry. Service configurations can be modified using utilities such as sc.exe and [Reg](https://attack.mitre.org/software/S0075).",
         insertText: "T1031",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Drive-by Compromise",
@@ -4599,6 +4802,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing. With this technique, the user's web browser is typically targeted for exploitation, but adversaries may also use compromised websites for non-exploitation behavior such as acquiring [Application Access Token](https://attack.mitre.org/techniques/T1550/001).",
         insertText: "T1189",
         parents: ["InitialAccessTechnique"],
+        artifacts: {"modifies": ["ProcessSegment"], "produces": ["OutboundInternetNetworkTraffic", "URL"]},
     }
     ,    {
         label: "Vulnerability Scanning",
@@ -4620,6 +4824,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Path Interception by PATH Environment Variable](https://attack.mitre.org/techniques/T1574/007), [Path Interception by Search Order Hijacking](https://attack.mitre.org/techniques/T1574/008), and/or [Path Interception by Unquoted Path](https://attack.mitre.org/techniques/T1574/009).**",
         insertText: "T1034",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Software Deployment Tools",
@@ -4627,6 +4832,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gain access to and use centralized software suites installed within an enterprise to execute commands and move laterally through the network. Configuration management and software deployment applications may be used in an enterprise network or cloud environment for routine administration purposes. These systems may also be integrated into CI/CD pipelines. Examples of such solutions include: SCCM, HBSS, Altiris, AWS Systems Manager, Microsoft Intune, Azure Arc, and GCP Deployment Manager.",
         insertText: "T1072",
         parents: ["ExecutionTechnique", "LateralMovementTechnique"],
+        artifacts: {"adds": ["File"], "executes": ["SoftwareDeploymentTool"], "installs": ["Software"]},
     }
     ,    {
         label: "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
@@ -4634,6 +4840,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal data by exfiltrating it over an asymmetrically encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.",
         insertText: "T1048.002",
         parents: ["T1048"],
+        artifacts: {"may-transfer": ["CertificateFile"], "produces": ["OutboundInternetEncryptedTraffic"]},
     }
     ,    {
         label: "Search Closed Sources",
@@ -4648,6 +4855,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Remote Services](https://attack.mitre.org/techniques/T1021) where appropriate.**",
         insertText: "T1061",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Mutual Exclusion",
@@ -4662,6 +4870,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may compress or encrypt data that is collected prior to exfiltration using 3rd party libraries. Many libraries exist that can archive data, including [Python](https://attack.mitre.org/techniques/T1059/006) rarfile (Citation: PyPI RAR), libzip (Citation: libzip), and zlib (Citation: Zlib Github). Most libraries include functionality to encrypt and/or compress data.",
         insertText: "T1560.002",
         parents: ["T1560"],
+        artifacts: {"creates": ["ArchiveFile"]},
     }
     ,    {
         label: "Malicious Library",
@@ -4676,6 +4885,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may deface systems internal to an organization in an attempt to intimidate or mislead users, thus discrediting the integrity of the systems. This may take the form of modifications to internal websites, or directly to user systems with the replacement of the desktop wallpaper.(Citation: Novetta Blockbuster) Disturbing or offensive images may be used as a part of [Internal Defacement](https://attack.mitre.org/techniques/T1491/001) in order to cause user discomfort, or to pressure compliance with accompanying messages. Since internally defacing systems exposes an adversary's presence, it often takes place after other intrusion goals have been accomplished.(Citation: Novetta Blockbuster Destructive Malware)",
         insertText: "T1491.001",
         parents: ["T1491"],
+        artifacts: {"modifies": ["Resource"]},
     }
     ,    {
         label: "Command and Scripting Interpreter",
@@ -4683,6 +4893,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries. These interfaces and languages provide ways of interacting with computer systems and are a common feature across many different platforms. Most systems come with some built-in command-line interface and scripting capabilities, for example, macOS and Linux distributions include some flavor of [Unix Shell](https://attack.mitre.org/techniques/T1059/004) while Windows installations include the [Windows Command Shell](https://attack.mitre.org/techniques/T1059/003) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).",
         insertText: "T1059",
         parents: ["ExecutionTechnique"],
+        artifacts: {"executes": ["ExecutableScript"]},
     }
     ,    {
         label: "Domain Trust Discovery",
@@ -4697,6 +4908,7 @@ export const COMPLETION_DATA = [
         documentation: "If a malicious tool is detected and quarantined or otherwise curtailed, an adversary may be able to determine why the malicious tool was detected (the indicator), modify the tool by removing the indicator, and use the updated version that is no longer detected by the target's defensive systems or subsequent targets that may use similar systems.",
         insertText: "T1066",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Indicator Removal from Tools",
@@ -4711,6 +4923,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using application layer protocols associated with transferring files to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.",
         insertText: "T1071.002",
         parents: ["T1071"],
+        artifacts: {"produces": ["OutboundInternetFileTransferTraffic"]},
     }
     ,    {
         label: "Custom Command and Control Protocol",
@@ -4718,6 +4931,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using a custom command and control protocol instead of encapsulating commands/data in an existing [Application Layer Protocol](https://attack.mitre.org/techniques/T1071). Implementations include mimicking well-known protocols or developing custom protocols (including raw sockets) on top of fundamental protocols provided by TCP/IP/another standard network stack.",
         insertText: "T1094",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Dynamic Data Exchange",
@@ -4725,6 +4939,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Dynamic Data Exchange (DDE) is a client-server protocol for one-time and/or continuous inter-process communication (IPC) between applications. Once a link is established, applications can autonomously exchange transactions consisting of strings, warm data links (notifications when a data item changes), hot data links (duplications of changes to a data item), and requests for command execution.",
         insertText: "T1173",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Dynamic Data Exchange",
@@ -4739,6 +4954,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network. Network sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection. An adversary may place a network interface into promiscuous mode to passively access data in transit over the network, or use span ports to capture a larger amount of data.",
         insertText: "T1040",
         parents: ["CredentialAccessTechnique", "DiscoveryTechnique"],
+        artifacts: {"may-produce": ["DNSLookup"]},
     }
     ,    {
         label: "Spearphishing via Service",
@@ -4746,6 +4962,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may send spearphishing messages via third-party services in an attempt to gain access to victim systems. Spearphishing via service is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of third party services rather than directly via enterprise email channels.",
         insertText: "T1566.003",
         parents: ["T1566"],
+        artifacts: {"produces": ["File", "URL"]},
     }
     ,    {
         label: "Spearphishing via Service",
@@ -4753,6 +4970,7 @@ export const COMPLETION_DATA = [
         documentation: "Spearphishing via service is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of third party services rather than directly via enterprise email channels.",
         insertText: "T1194",
         parents: ["InitialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Weaken Encryption",
@@ -4788,6 +5006,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal data by exfiltrating it over a symmetrically encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.",
         insertText: "T1048.001",
         parents: ["T1048"],
+        artifacts: {"produces": ["OutboundInternetEncryptedTraffic"]},
     }
     ,    {
         label: "Component Object Model Hijacking",
@@ -4795,6 +5014,7 @@ export const COMPLETION_DATA = [
         documentation: "The Component Object Model (COM) is a system within Windows to enable interaction between software components through the operating system. (Citation: Microsoft Component Object Model) Adversaries can use this system to insert malicious code that can be executed in place of legitimate software through hijacking the COM references and relationships as a means for persistence. Hijacking a COM object requires a change in the Windows Registry to replace a reference to a legitimate system component which may cause that component to not work when executed. When that system component is executed through normal system operation the adversary's code will be executed instead. (Citation: GDATA COM Hijacking) An adversary is likely to hijack objects that are used frequently enough to maintain a consistent level of persistence, but are unlikely to break noticeable functionality within the system as to avoid system instability that could lead to detection.",
         insertText: "T1122",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Component Object Model Hijacking",
@@ -4802,6 +5022,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by hijacked references to Component Object Model (COM) objects. COM is a system within Windows to enable interaction between software components through the operating system.(Citation: Microsoft Component Object Model)  References to various COM objects are stored in the Registry.",
         insertText: "T1546.015",
         parents: ["T1546"],
+        artifacts: {"loads": ["ExecutableBinary"], "modifies": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "Subvert Trust Controls",
@@ -4816,6 +5037,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations. This may be achieved by using malware that shares a common algorithm with the infrastructure the adversary uses to receive the malware's communications. These calculations can be used to dynamically adjust parameters such as the domain name, IP address, or port number the malware uses for command and control.",
         insertText: "T1568",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetDNSLookupTraffic"]},
     }
     ,    {
         label: "Dynamic API Resolution",
@@ -4851,6 +5073,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage external-facing remote services to initially access and/or persist within a network. Remote services such as VPNs, Citrix, and other access mechanisms allow users to connect to internal enterprise network resources from external locations. There are often remote service gateways that manage connections and credential authentication for these services. Services such as [Windows Remote Management](https://attack.mitre.org/techniques/T1021/006) and [VNC](https://attack.mitre.org/techniques/T1021/005) can also be used externally.(Citation: MacOS VNC software for Remote Desktop)",
         insertText: "T1133",
         parents: ["InitialAccessTechnique", "PersistenceTechnique"],
+        artifacts: {"produces": ["NetworkSession"]},
     }
     ,    {
         label: "Non-Standard Port",
@@ -4858,6 +5081,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088(Citation: Symantec Elfin Mar 2019) or port 587(Citation: Fortinet Agent Tesla April 2018) as opposed to the traditional port 443. Adversaries may make changes to the standard port used by a protocol to bypass filtering or muddle analysis/parsing of network data.",
         insertText: "T1571",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Modify Cloud Compute Configurations",
@@ -4865,6 +5089,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify settings that directly affect the size, locations, and resources available to cloud compute infrastructure in order to evade defenses. These settings may include service quotas, subscription associations, tenant-wide policies, or other configurations that impact available compute. Such modifications may allow adversaries to abuse the victim\u2019s compute resources to achieve their goals, potentially without affecting the execution of running instances and/or revealing their activities to the victim.",
         insertText: "T1578.005",
         parents: ["T1578"],
+        artifacts: {"modifies": ["CloudConfiguration"]},
     }
     ,    {
         label: "Application or System Exploitation",
@@ -4886,6 +5111,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may obtain and abuse credentials of a default account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Default accounts are those that are built-into an OS, such as the Guest or Administrator accounts on Windows systems. Default accounts also include default factory/provider set accounts on other types of systems, software, or devices, including the root user account in AWS and the default service account in Kubernetes.(Citation: Microsoft Local Accounts Feb 2019)(Citation: AWS Root User)(Citation: Threat Matrix for Kubernetes)",
         insertText: "T1078.001",
         parents: ["T1078"],
+        artifacts: {"uses": ["DefaultUserAccount"]},
     }
     ,    {
         label: "Component Object Model and Distributed COM",
@@ -4893,6 +5119,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Distributed Component Object Model](https://attack.mitre.org/techniques/T1021/003) and [Component Object Model](https://attack.mitre.org/techniques/T1559/001).**",
         insertText: "T1175",
         parents: ["ExecutionTechnique", "LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Internal Spearphishing",
@@ -4900,6 +5127,7 @@ export const COMPLETION_DATA = [
         documentation: "After they already have access to accounts or systems within the environment, adversaries may use internal spearphishing to gain access to additional information or compromise other users within the same organization. Internal spearphishing is multi-staged campaign where a legitimate account is initially compromised either by controlling the user's device or by compromising the account credentials of the user. Adversaries may then attempt to take advantage of the trusted internal account to increase the likelihood of tricking more victims into falling for phish attempts, often incorporating [Impersonation](https://attack.mitre.org/techniques/T1656).(Citation: Trend Micro - Int SP)",
         insertText: "T1534",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"produces": ["Email"]},
     }
     ,    {
         label: "Rename Legitimate Utilities",
@@ -4907,6 +5135,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may rename legitimate system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for system utilities adversaries are capable of abusing. (Citation: LOLBAS Main Site) It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename <code>rundll32.exe</code>). (Citation: Elastic Masquerade Ball) An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on system utilities executing from non-standard paths. (Citation: F-Secure CozyDuke)",
         insertText: "T1036.003",
         parents: ["T1036"],
+        artifacts: {"may-create": ["ExecutableFile"], "may-modify": ["OperatingSystemExecutableFile"]},
     }
     ,    {
         label: "Indicator Blocking",
@@ -4921,6 +5150,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may attempt to block indicators or events typically captured by sensors from being gathered and analyzed. This could include maliciously redirecting (Citation: Microsoft Lamin Sept 2017) or even disabling host-based sensors, such as Event Tracing for Windows (ETW),(Citation: Microsoft About Event Tracing 2018) by tampering settings that control the collection and flow of event telemetry. (Citation: Medium Event Tracing Tampering 2018) These settings may be stored on the system in configuration files and/or in the Registry as well as being accessible via administrative utilities such as [PowerShell](https://attack.mitre.org/techniques/T1086) or [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047).",
         insertText: "T1054",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Account Access Removal",
@@ -4928,6 +5158,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users. Accounts may be deleted, locked, or manipulated (ex: changed credentials) to remove access to accounts. Adversaries may also subsequently log off and/or perform a [System Shutdown/Reboot](https://attack.mitre.org/techniques/T1529) to set malicious changes into place.(Citation: CarbonBlack LockerGoga 2019)(Citation: Unit42 LockerGoga 2019)",
         insertText: "T1531",
         parents: ["ImpactTechnique"],
+        artifacts: {"modifies": ["UserAccount"]},
     }
     ,    {
         label: "Identify Business Tempo",
@@ -4942,6 +5173,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel. Cloud storage services allow for the storage, edit, and retrieval of data from a remote cloud storage server over the Internet.",
         insertText: "T1567.002",
         parents: ["T1567"],
+        artifacts: {"produces": ["OutboundInternetEncryptedWebTraffic"]},
     }
     ,    {
         label: "Remote System Discovery",
@@ -4949,6 +5181,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system. Functionality could exist within remote access tools to enable this, but utilities available on the operating system could also be used such as  [Ping](https://attack.mitre.org/software/S0097) or <code>net view</code> using [Net](https://attack.mitre.org/software/S0039).",
         insertText: "T1018",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-access": ["OperatingSystemConfigurationFile"], "may-invoke": ["CreateProcess", "CreateSocket"], "produces": ["NetworkTraffic"]},
     }
     ,    {
         label: "Inter-Process Communication",
@@ -4956,6 +5189,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution. IPC is typically used by processes to share data, communicate with each other, or synchronize execution. IPC is also commonly used to avoid situations such as deadlocks, which occurs when processes are stuck in a cyclic waiting pattern.",
         insertText: "T1559",
         parents: ["ExecutionTechnique"],
+        artifacts: {"injects": ["InterprocessCommunication"]},
     }
     ,    {
         label: "Image File Execution Options Injection",
@@ -4963,6 +5197,7 @@ export const COMPLETION_DATA = [
         documentation: "Image File Execution Options (IFEO) enable a developer to attach a debugger to an application. When a process is created, a debugger present in an application\u2019s IFEO will be prepended to the application\u2019s name, effectively launching the new process under the debugger (e.g., \u201cC:\\dbg\\ntsd.exe -g  notepad.exe\u201d). (Citation: Microsoft Dev Blog IFEO Mar 2010)",
         insertText: "T1183",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Image File Execution Options Injection",
@@ -4970,6 +5205,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by Image File Execution Options (IFEO) debuggers. IFEOs enable a developer to attach a debugger to an application. When a process is created, a debugger present in an application\u2019s IFEO will be prepended to the application\u2019s name, effectively launching the new process under the debugger (e.g., <code>C:\\dbg\\ntsd.exe -g  notepad.exe</code>). (Citation: Microsoft Dev Blog IFEO Mar 2010)",
         insertText: "T1546.012",
         parents: ["T1546"],
+        artifacts: {"modifies": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "Resource Forking",
@@ -4977,6 +5213,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse resource forks to hide malicious code or executables to evade detection and bypass security applications. A resource fork provides applications a structured way to store resources such as thumbnail images, menu definitions, icons, dialog boxes, and code.(Citation: macOS Hierarchical File System Overview) Usage of a resource fork is identifiable when displaying a file\u2019s extended attributes, using <code>ls -l@</code> or <code>xattr -l</code> commands. Resource forks have been deprecated and replaced with the application bundle structure. Non-localized resources are placed at the top level directory of an application bundle, while localized resources are placed in the <code>/Resources</code> folder.(Citation: Resource and Data Forks)(Citation: ELC Extended Attributes)",
         insertText: "T1564.009",
         parents: ["T1564"],
+        artifacts: {"may-create": ["ResourceFork"], "may-modify": ["ResourceFork"]},
     }
     ,    {
         label: "Digital Certificates",
@@ -5012,6 +5249,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may take control of preexisting sessions with remote services to move laterally in an environment. Users may use valid credentials to log into a service specifically designed to accept remote connections, such as telnet, SSH, and RDP. When a user logs into a service, a session will be established that will allow them to maintain a continuous interaction with that service.",
         insertText: "T1563",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"accesses": ["RemoteSession"], "produces": ["AdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "Traffic Duplication",
@@ -5026,6 +5264,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may enumerate objects in cloud storage infrastructure. Adversaries may use this information during automated discovery to shape follow-on behaviors, including requesting all or specific objects from cloud storage.  Similar to [File and Directory Discovery](https://attack.mitre.org/techniques/T1083) on a local host, after identifying available storage services (i.e. [Cloud Infrastructure Discovery](https://attack.mitre.org/techniques/T1580)) adversaries may access the contents/objects stored in cloud infrastructure.",
         insertText: "T1619",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"accesses": ["CloudStorage"]},
     }
     ,    {
         label: "Application Access Token",
@@ -5033,6 +5272,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use application access tokens to bypass the typical authentication process and access restricted accounts, information, or services on remote systems. These tokens are typically stolen from users and used in lieu of login credentials.",
         insertText: "T1527",
         parents: ["DefenseEvasionTechnique", "LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Application Access Token",
@@ -5040,6 +5280,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use stolen application access tokens to bypass the typical authentication process and access restricted accounts, information, or services on remote systems. These tokens are typically stolen from users or services and used in lieu of login credentials.",
         insertText: "T1550.001",
         parents: ["T1550"],
+        artifacts: {"may-produce": ["NetworkTraffic"], "uses": ["AccessToken"]},
     }
     ,    {
         label: "Compromise Software Dependencies and Development Tools",
@@ -5047,6 +5288,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may manipulate software dependencies and development tools prior to receipt by a final consumer for the purpose of data or system compromise. Applications often depend on external software to function properly. Popular open source projects that are used as dependencies in many applications may be targeted as a means to add malicious code to users of the dependency.(Citation: Trendmicro NPM Compromise)",
         insertText: "T1195.001",
         parents: ["T1195"],
+        artifacts: {"modifies": ["Software"]},
     }
     ,    {
         label: "Exfiltration over USB",
@@ -5054,6 +5296,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to exfiltrate data over a USB connected physical device. In certain circumstances, such as an air-gapped network compromise, exfiltration could occur via a USB device introduced by a user. The USB device could be used as the final exfiltration point or to hop between otherwise disconnected systems.",
         insertText: "T1052.001",
         parents: ["T1052"],
+        artifacts: {"modifies": ["RemovableMediaDevice"]},
     }
     ,    {
         label: "Office Application Startup",
@@ -5068,6 +5311,7 @@ export const COMPLETION_DATA = [
         documentation: "Group Policy Object / Active Directory Users and Computers are both Active Directory-based.",
         insertText: "T1037.003",
         parents: ["T1037"],
+        artifacts: {"modifies": ["NetworkInitScriptFileResource"]},
     }
     ,    {
         label: "Security Support Provider",
@@ -5075,6 +5319,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse security support providers (SSPs) to execute DLLs when the system boots. Windows SSP DLLs are loaded into the Local Security Authority (LSA) process at system start. Once loaded into the LSA, SSP DLLs have access to encrypted and plaintext passwords that are stored in Windows, such as any logged-on user's Domain password or smart card PINs.",
         insertText: "T1547.005",
         parents: ["T1547"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Security Support Provider",
@@ -5082,6 +5327,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Security Support Provider (SSP) DLLs are loaded into the Local Security Authority (LSA) process at system start. Once loaded into the LSA, SSP DLLs have access to encrypted and plaintext passwords that are stored in Windows, such as any logged-on user's Domain password or smart card PINs. The SSP configuration is stored in two Registry keys: <code>HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\Security Packages</code> and <code>HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\OSConfig\\Security Packages</code>. An adversary may modify these Registry keys to add new SSPs, which will be loaded the next time the system boots, or when the AddSecurityPackage Windows API function is called.",
         insertText: "T1101",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Network Address Translation Traversal",
@@ -5096,6 +5342,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to find unsecured credentials in Group Policy Preferences (GPP). GPP are tools that allow administrators to create domain policies with embedded credentials. These policies allow administrators to set local accounts.(Citation: Microsoft GPP 2016)",
         insertText: "T1552.006",
         parents: ["T1552"],
+        artifacts: {"accesses": ["GroupPolicy"]},
     }
     ,    {
         label: "Access Token Manipulation",
@@ -5117,6 +5364,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls. Downgrade attacks typically take advantage of a system\u2019s backward compatibility to force it into less secure modes of operation.",
         insertText: "T1562.010",
         parents: ["T1562"],
+        artifacts: {"accesses": ["LegacySystem"]},
     }
     ,    {
         label: "Gather Victim Host Information",
@@ -5138,6 +5386,7 @@ export const COMPLETION_DATA = [
         documentation: "",
         insertText: "CredentialAccessTechnique",
         parents: ["OffensiveTechnique"],
+        artifacts: {"accesses": ["Credential"], "may-access": ["PasswordFile"], "may-invoke": ["CreateProcess"]},
     }
     ,    {
         label: "Data Manipulation",
@@ -5152,6 +5401,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify pluggable authentication modules (PAM) to access user credentials or enable otherwise unwarranted access to accounts. PAM is a modular system of configuration files, libraries, and executable files which guide authentication for many services. The most common authentication module is <code>pam_unix.so</code>, which retrieves, sets, and verifies account authentication information in <code>/etc/passwd</code> and <code>/etc/shadow</code>.(Citation: Apple PAM)(Citation: Man Pam_Unix)(Citation: Red Hat PAM)",
         insertText: "T1556.003",
         parents: ["T1556"],
+        artifacts: {"may-modify": ["OperatingSystemConfigurationFile", "OperatingSystemSharedLibraryFile"]},
     }
     ,    {
         label: "Compromise Hardware Supply Chain",
@@ -5159,6 +5409,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may manipulate hardware components in products prior to receipt by a final consumer for the purpose of data or system compromise. By modifying hardware or firmware in the supply chain, adversaries can insert a backdoor into consumer networks that may be difficult to detect and give the adversary a high degree of control over the system. Hardware backdoors may be inserted into various devices, such as servers, workstations, network infrastructure, or peripherals.",
         insertText: "T1195.003",
         parents: ["T1195"],
+        artifacts: {"modifies": ["HardwareDevice"]},
     }
     ,    {
         label: "Exfiltration Over Unencrypted Non-C2 Protocol",
@@ -5166,6 +5417,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal data by exfiltrating it over an un-encrypted network protocol other than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.(Citation: copy_cmd_cisco)",
         insertText: "T1048.003",
         parents: ["T1048"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Local Storage Discovery",
@@ -5180,6 +5432,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable or modify conditional access policies to enable persistent access to compromised accounts. Conditional access policies are additional verifications used by identity providers and identity and access management systems to determine whether a user should be granted access to a resource.",
         insertText: "T1556.009",
         parents: ["T1556"],
+        artifacts: {"modifies": ["AccessControlConfiguration"]},
     }
     ,    {
         label: "Uncommonly Used Port",
@@ -5187,6 +5440,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may conduct C2 communications over a non-standard port to bypass proxies and firewalls that have been improperly configured.",
         insertText: "T1065",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Messaging Applications",
@@ -5215,6 +5469,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable Windows event logging to limit data that can be leveraged for detections and audits. Windows event logs record user and system activity such as login attempts, process creation, and much more.(Citation: Windows Log Events) This data is used by security tools and analysts to generate detections.",
         insertText: "T1562.002",
         parents: ["T1562"],
+        artifacts: {"may-modify": ["ApplicationConfiguration", "OperatingSystemConfigurationComponent"]},
     }
     ,    {
         label: "Social Media Accounts",
@@ -5257,6 +5512,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search local file systems and remote file shares for files containing passwords. These can be files created by users to store their own credentials, shared credential stores for a group of individuals, configuration files containing passwords for a system or service, or source code/binary files containing embedded passwords.",
         insertText: "T1081",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Business Relationships",
@@ -5285,6 +5541,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may manipulate application software prior to receipt by a final consumer for the purpose of data or system compromise. Supply chain compromise of software can take place in a number of ways, including manipulation of the application source code, manipulation of the update/distribution mechanism for that software, or replacing compiled releases with a modified version.",
         insertText: "T1195.002",
         parents: ["T1195"],
+        artifacts: {"modifies": ["Software"]},
     }
     ,    {
         label: "Exploitation for Defense Evasion",
@@ -5292,6 +5549,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exploit a system or application vulnerability to bypass security features. Exploitation of a vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code.\u00a0Vulnerabilities may exist in defensive security software that can be used to disable or circumvent them.",
         insertText: "T1211",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"may-modify": ["ProcessCodeSegment", "StackFrame"]},
     }
     ,    {
         label: "Space after Filename",
@@ -5299,6 +5557,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can hide a program's true filetype by changing the extension of a file. With certain file types (specifically this does not work with .app extensions), appending a space to the end of a filename will change how the file is processed by the operating system.",
         insertText: "T1036.006",
         parents: ["T1036"],
+        artifacts: {"creates": ["File"]},
     }
     ,    {
         label: "Space after Filename",
@@ -5306,6 +5565,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can hide a program's true filetype by changing the extension of a file. With certain file types (specifically this does not work with .app extensions), appending a space to the end of a filename will change how the file is processed by the operating system. For example, if there is a Mach-O executable file called evil.bin, when it is double clicked by a user, it will launch Terminal.app and execute. If this file is renamed to evil.txt, then when double clicked by a user, it will launch with the default text editing application (not executing the binary). However, if the file is renamed to \"evil.txt \" (note the space at the end), then when double clicked by a user, the true file type is determined by the OS and handled appropriately and the binary will be executed (Citation: Mac Backdoors are back).",
         insertText: "T1151",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Obfuscated Files or Information",
@@ -5320,6 +5580,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search network shares on computers they have compromised to find files of interest. Sensitive data can be collected from remote systems via shared network drives (host shared directory, network file server, etc.) that are accessible from the current system prior to Exfiltration. Interactive command shells may be in use, and common functionality within [cmd](https://attack.mitre.org/software/S0106) may be used to gather information.",
         insertText: "T1039",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["NetworkFileShareResource"]},
     }
     ,    {
         label: "Reflective Code Loading",
@@ -5327,6 +5588,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads. Reflective loading involves allocating then executing payloads directly within the memory of the process, vice creating a thread or process backed by a file path on disk (e.g., [Shared Modules](https://attack.mitre.org/techniques/T1129)).",
         insertText: "T1620",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"modifies": ["ProcessSegment"]},
     }
     ,    {
         label: "Container Orchestration Job",
@@ -5355,6 +5617,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination for command and control traffic rather than relying on a list of static IP addresses or domains. This has the advantage of making it much harder for defenders block, track, or take over the command and control channel, as there potentially could be thousands of domains that malware can check for instructions.(Citation: Cybereason Dissecting DGAs)(Citation: Cisco Umbrella DGA)(Citation: Unit 42 DGA Feb 2019)",
         insertText: "T1483",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Password Filter DLL",
@@ -5362,6 +5625,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may register malicious password filter dynamic link libraries (DLLs) into the authentication process to acquire user credentials as they are validated.",
         insertText: "T1556.002",
         parents: ["T1556"],
+        artifacts: {"creates": ["SharedLibraryFile"], "modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Password Filter DLL",
@@ -5369,6 +5633,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows password filters are password policy enforcement mechanisms for both domain and local accounts. Filters are implemented as dynamic link libraries (DLLs) containing a method to validate potential passwords against password policies. Filter DLLs can be positioned on local computers for local accounts and/or domain controllers for domain accounts.",
         insertText: "T1174",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Create or Modify System Process",
@@ -5383,6 +5648,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. (Citation: Microsoft SID) An account can hold additional SIDs in the SID-History Active Directory attribute (Citation: Microsoft SID-History Attribute), allowing inter-operable account migration between domains (e.g., all values in SID-History are included in access tokens).",
         insertText: "T1134.005",
         parents: ["T1134"],
+        artifacts: {"modifies": ["AccessControlConfiguration"]},
     }
     ,    {
         label: "SID-History Injection",
@@ -5390,6 +5656,7 @@ export const COMPLETION_DATA = [
         documentation: "The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. (Citation: Microsoft SID) An account can hold additional SIDs in the SID-History Active Directory attribute (Citation: Microsoft SID-History Attribute), allowing inter-operable account migration between domains (e.g., all values in SID-History are included in access tokens).",
         insertText: "T1178",
         parents: ["PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Hidden Files and Directories",
@@ -5397,6 +5664,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may set files and directories to be hidden to evade detection mechanisms. To prevent normal users from accidentally changing special files on a system, most operating systems have the concept of a \u2018hidden\u2019 file. These files don\u2019t show up when a user browses the file system with a GUI or when using normal commands on the command line. Users must explicitly ask to show the hidden files either via a series of Graphical User Interface (GUI) prompts or with command line switches (<code>dir /a</code> for Windows and <code>ls \u2013a</code> for Linux and macOS).",
         insertText: "T1564.001",
         parents: ["T1564"],
+        artifacts: {"modifies": ["FileSystemMetadata"]},
     }
     ,    {
         label: "Hidden Files and Directories",
@@ -5404,6 +5672,7 @@ export const COMPLETION_DATA = [
         documentation: "To prevent normal users from accidentally changing special files on a system, most operating systems have the concept of a \u2018hidden\u2019 file. These files don\u2019t show up when a user browses the file system with a GUI or when using normal commands on the command line. Users must explicitly ask to show the hidden files either via a series of Graphical User Interface (GUI) prompts or with command line switches (<code>dir /a</code> for Windows and <code>ls \u2013a</code> for Linux and macOS).",
         insertText: "T1158",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Disable or Modify Tools",
@@ -5411,6 +5680,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities. This may take many forms, such as killing security software processes or services, modifying / deleting Registry keys or configuration files so that tools do not operate properly, or other methods to interfere with security tools scanning or reporting information. Adversaries may also disable updates to prevent the latest security patches from reaching tools on victim systems.(Citation: SCADAfence_ransomware)",
         insertText: "T1562.001",
         parents: ["T1562"],
+        artifacts: {"disables": ["OperatingSystemProcess"]},
     }
     ,    {
         label: "Remote Desktop Protocol",
@@ -5418,6 +5688,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into a computer using the Remote Desktop Protocol (RDP). The adversary may then perform actions as the logged-on user.",
         insertText: "T1021.001",
         parents: ["T1021"],
+        artifacts: {"creates": ["RDPSession"], "produces": ["AdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "Remote Desktop Protocol",
@@ -5425,6 +5696,7 @@ export const COMPLETION_DATA = [
         documentation: "Remote desktop is a common feature in operating systems. It allows a user to log into an interactive session with a system desktop graphical user interface on a remote system. Microsoft refers to its implementation of the Remote Desktop Protocol (RDP) as Remote Desktop Services (RDS). (Citation: TechNet Remote Desktop Services) There are other implementations and third-party tools that provide graphical access [Remote Services](https://attack.mitre.org/techniques/T1021) similar to RDS.",
         insertText: "T1076",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "DLL Search Order Hijacking",
@@ -5432,6 +5704,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows systems use a common method to look for required DLLs to load into a program. (Citation: Microsoft DLL Search) Adversaries may take advantage of the Windows DLL search order and programs that ambiguously specify DLLs to gain privilege escalation and persistence.",
         insertText: "T1038",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "DLL Side-Loading",
@@ -5439,6 +5712,7 @@ export const COMPLETION_DATA = [
         documentation: "Programs may specify DLLs that are loaded at runtime. Programs that improperly or vaguely specify a required DLL may be open to a vulnerability in which an unintended DLL is loaded. Side-loading vulnerabilities specifically occur when Windows Side-by-Side (WinSxS) manifests (Citation: MSDN Manifests) are not explicit enough about characteristics of the DLL to be loaded. Adversaries may take advantage of a legitimate program that is vulnerable to side-loading to load a malicious DLL. (Citation: Stewart 2014)",
         insertText: "T1073",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "DLL Side-Loading",
@@ -5446,6 +5720,8 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by side-loading DLLs. Similar to [DLL Search Order Hijacking](https://attack.mitre.org/techniques/T1574/001), side-loading involves hijacking which DLL a program loads. But rather than just planting the DLL within the search order of a program then waiting for the victim application to be invoked, adversaries may directly side-load their payloads by planting then invoking a legitimate application that executes their payload(s).",
         insertText: "T1574.002",
         parents: ["T1574"],
+        deprecated: true,
+        artifacts: {"may-create": ["SharedLibraryFile"], "may-modify": ["SharedLibraryFile"]},
     }
     ,    {
         label: "Browser Fingerprint",
@@ -5460,6 +5736,7 @@ export const COMPLETION_DATA = [
         documentation: "Once established within a system or network, an adversary may use automated techniques for collecting internal data. Methods for performing this technique could include use of a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059) to search for and copy information fitting set criteria such as file type, location, or name at specific time intervals.",
         insertText: "T1119",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["File"]},
     }
     ,    {
         label: "Network Device Configuration Dump",
@@ -5474,6 +5751,7 @@ export const COMPLETION_DATA = [
         documentation: "Spearphishing attachment is a specific variant of spearphishing. Spearphishing attachment is different from other forms of spearphishing in that it employs the use of malware attached to an email. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, adversaries attach a file to the spearphishing email and usually rely upon [User Execution](https://attack.mitre.org/techniques/T1204) to gain execution.",
         insertText: "T1193",
         parents: ["InitialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Spearphishing Attachment",
@@ -5488,6 +5766,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing. Spearphishing attachment is different from other forms of spearphishing in that it employs the use of malware attached to an email. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, adversaries attach a file to the spearphishing email and usually rely upon [User Execution](https://attack.mitre.org/techniques/T1204) to gain execution.(Citation: Unit 42 DarkHydrus July 2018) Spearphishing may also involve social engineering techniques, such as posing as a trusted source.",
         insertText: "T1566.001",
         parents: ["T1566"],
+        artifacts: {"produces": ["Email", "InboundInternetMailTraffic"]},
     }
     ,    {
         label: "Stage Capabilities",
@@ -5509,6 +5788,7 @@ export const COMPLETION_DATA = [
         documentation: "In addition to clearing system logs, an adversary may clear the command history of a compromised account to conceal the actions undertaken during an intrusion. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they've done.",
         insertText: "T1070.003",
         parents: ["T1070"],
+        artifacts: {"modifies": ["CommandHistoryLog"]},
     }
     ,    {
         label: "Clear Command History",
@@ -5516,6 +5796,7 @@ export const COMPLETION_DATA = [
         documentation: "In addition to clearing system logs, an adversary may clear the command history of a compromised account to conceal the actions undertaken during an intrusion. macOS and Linux both keep track of the commands users type in their terminal so that users can retrace what they've done. These logs can be accessed in a few different ways. While logged in, this command history is tracked in a file pointed to by the environment variable <code>HISTFILE</code>. When a user logs off a system, this information is flushed to a file in the user's home directory called <code>~/.bash_history</code>. The benefit of this is that it allows users to go back to commands they've used before in different sessions. Since everything typed on the command-line is saved, passwords passed in on the command line are also saved. Adversaries can abuse this by searching these files for cleartext passwords. Additionally, adversaries can use a variety of methods to prevent their own commands from appear in these logs such as <code>unset HISTFILE</code>, <code>export HISTFILESIZE=0</code>, <code>history -c</code>, <code>rm ~/.bash_history</code>.",
         insertText: "T1146",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Event Triggered Execution",
@@ -5530,6 +5811,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use alternate authentication material, such as password hashes, Kerberos tickets, and application access tokens, in order to move laterally within an environment and bypass normal system access controls.",
         insertText: "T1550",
         parents: ["DefenseEvasionTechnique", "LateralMovementTechnique"],
+        artifacts: {"accesses": ["AuthenticationService"]},
     }
     ,    {
         label: "Dynamic-link Library Injection",
@@ -5537,6 +5819,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges. DLL injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.001",
         parents: ["T1055"],
+        artifacts: {"adds": ["SharedLibraryFile"], "invokes": ["SystemCall"], "loads": ["SharedLibraryFile"]},
     }
     ,    {
         label: "Container and Resource Discovery",
@@ -5586,6 +5869,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads. WMI is designed for programmers and is the infrastructure for management data and operations on Windows systems.(Citation: WMI 1-3) WMI is an administration feature that provides a uniform environment to access Windows system components.",
         insertText: "T1047",
         parents: ["ExecutionTechnique"],
+        artifacts: {"may-create": ["IntranetAdministrativeNetworkTraffic"], "may-invoke": ["CreateProcess"]},
     }
     ,    {
         label: "Exploitation for Client Execution",
@@ -5593,6 +5877,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior. Adversaries can take advantage of certain vulnerabilities through targeted exploitation for the purpose of arbitrary code execution. Oftentimes the most valuable exploits to an offensive toolkit are those that can be used to obtain code execution on a remote system because they can be used to gain access to that system. Users will expect to see files related to the applications they commonly used to do work, so they are a useful target for exploit research and development because of their high utility.",
         insertText: "T1203",
         parents: ["ExecutionTechnique"],
+        artifacts: {"modifies": ["ProcessCodeSegment", "StackFrame"]},
     }
     ,    {
         label: "Inhibit System Recovery",
@@ -5600,6 +5885,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.(Citation: Talos Olympic Destroyer 2018)(Citation: FireEye WannaCry 2017) This may deny access to available backups and recovery options.",
         insertText: "T1490",
         parents: ["ImpactTechnique"],
+        artifacts: {"modifies": ["OperatingSystemConfiguration", "SystemServiceSoftware"]},
     }
     ,    {
         label: "Compute Hijacking",
@@ -5635,6 +5921,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable security tools to avoid possible detection of their tools and activities. This can take the form of killing security software or event logging processes, deleting Registry keys so that tools do not start at run time, or other methods to interfere with security scanning or event reporting.",
         insertText: "T1089",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Steal Application Access Token",
@@ -5642,6 +5929,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can steal application access tokens as a means of acquiring credentials to access remote systems and resources.",
         insertText: "T1528",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"accesses": ["AccessToken"]},
     }
     ,    {
         label: "Local Job Scheduling",
@@ -5649,6 +5937,7 @@ export const COMPLETION_DATA = [
         documentation: "On Linux and macOS systems, multiple methods are supported for creating pre-scheduled and periodic background jobs: cron, (Citation: Die.net Linux crontab Man Page) at, (Citation: Die.net Linux at Man Page) and launchd. (Citation: AppleDocs Scheduling Timed Jobs) Unlike [Scheduled Task/Job](https://attack.mitre.org/techniques/T1053) on Windows systems, job scheduling on Linux-based systems cannot be done remotely unless used in conjunction within an established remote session, like secure shell (SSH).",
         insertText: "T1168",
         parents: ["ExecutionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Multi-Factor Authentication Request Generation",
@@ -5656,6 +5945,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to bypass multi-factor authentication (MFA) mechanisms and gain access to accounts by generating MFA requests sent to users.",
         insertText: "T1621",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"abuses": ["RemoteAuthenticationService"]},
     }
     ,    {
         label: "Trusted Relationship",
@@ -5663,6 +5953,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may breach or otherwise leverage organizations who have access to intended victims. Access through trusted third party relationship abuses an existing connection that may not be protected or receives less scrutiny than standard mechanisms of gaining access to a network.",
         insertText: "T1199",
         parents: ["InitialAccessTechnique"],
+        artifacts: {"creates": ["LoginSession"], "produces": ["IntranetNetworkTraffic"]},
     }
     ,    {
         label: "Disable or Modify Cloud Logs",
@@ -5670,6 +5961,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may disable or modify cloud logging capabilities and integrations to limit what data is collected on their activities and avoid detection. Cloud environments allow for collection and analysis of audit and application logs that provide insight into what activities a user does within the environment. If an adversary has sufficient permissions, they can disable or modify logging to avoid detection of their activities.",
         insertText: "T1562.008",
         parents: ["T1562"],
+        artifacts: {"disables": ["CloudServiceSensor"], "modifies": ["CloudConfiguration"]},
     }
     ,    {
         label: "Process Argument Spoofing",
@@ -5726,6 +6018,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage the AuthorizationExecuteWithPrivileges API to escalate privileges by prompting the user for credentials.(Citation: AppleDocs AuthorizationExecuteWithPrivileges) The purpose of this API is to give application developers an easy way to perform operations with root privileges, such as for application installation or updating.  This API does not validate that the program requesting root privileges comes from a reputable source or has been maliciously modified. Although this API is deprecated, it still fully functions in the latest releases of macOS. When calling this API, the user will be prompted to enter their credentials but no checks on the origin or integrity of the program are made. The program calling the API may also load world writable files which can be modified to perform malicious behavior with elevated privileges.",
         insertText: "T1514",
         parents: ["PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Elevated Execution with Prompt",
@@ -5733,6 +6026,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage the <code>AuthorizationExecuteWithPrivileges</code> API to escalate privileges by prompting the user for credentials.(Citation: AppleDocs AuthorizationExecuteWithPrivileges) The purpose of this API is to give application developers an easy way to perform operations with root privileges, such as for application installation or updating. This API does not validate that the program requesting root privileges comes from a reputable source or has been maliciously modified.",
         insertText: "T1548.004",
         parents: ["T1548"],
+        artifacts: {"creates": ["SystemConfigurationDatabase"], "invokes": ["SystemCall"]},
     }
     ,    {
         label: "Archive Collected Data",
@@ -5740,6 +6034,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may compress and/or encrypt data that is collected prior to exfiltration. Compressing the data can help to obfuscate the collected data and minimize the amount of data sent over the network.(Citation: DOJ GRU Indictment Jul 2018) Encryption can be used to hide information that is being exfiltrated from detection or make exfiltration less conspicuous upon inspection by a defender.",
         insertText: "T1560",
         parents: ["CollectionTechnique"],
+        artifacts: {"creates": ["ArchiveFile"]},
     }
     ,    {
         label: "Extra Window Memory Injection",
@@ -5747,6 +6042,7 @@ export const COMPLETION_DATA = [
         documentation: "Before creating a window, graphical Windows-based processes must prescribe to or register a windows class, which stipulate appearance and behavior (via windows procedures, which are functions that handle input/output of data). (Citation: Microsoft Window Classes) Registration of new windows classes can include a request for up to 40 bytes of extra window memory (EWM) to be appended to the allocated memory of each instance of that class. This EWM is intended to store data specific to that window and has specific application programming interface (API) functions to set and get its value. (Citation: Microsoft GetWindowLong function) (Citation: Microsoft SetWindowLong function)",
         insertText: "T1181",
         parents: ["DefenseEvasionTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Extra Window Memory Injection",
@@ -5761,6 +6057,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking the binaries used by an installer. These processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing a target binary, or permissions on the binary itself, are improperly set, then the target binary may be overwritten with another binary using user-level permissions and executed by the original process. If the original process and thread are running under a higher permissions level, then the replaced binary will also execute under higher-level permissions, which could include SYSTEM.",
         insertText: "T1574.005",
         parents: ["T1574"],
+        artifacts: {"modifies": ["ServiceApplication"]},
     }
     ,    {
         label: "System Location Discovery",
@@ -5768,6 +6065,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gather information in an attempt to calculate the geographical location of a victim host. Adversaries may use the information from [System Location Discovery](https://attack.mitre.org/techniques/T1614) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1614",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"accesses": ["ConfigurationResource"]},
     }
     ,    {
         label: "Security Account Manager",
@@ -5775,6 +6073,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is stored. The SAM is a database file that contains local accounts for the host, typically those found with the <code>net user</code> command. Enumerating the SAM database requires SYSTEM level access.",
         insertText: "T1003.002",
         parents: ["T1003"],
+        artifacts: {"may-access": ["AuthenticationService", "Process", "SystemPasswordDatabase"]},
     }
     ,    {
         label: "Exfiltration Over C2 Channel",
@@ -5782,6 +6081,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal data by exfiltrating it over an existing command and control channel. Stolen data is encoded into the normal communications channel using the same protocol as command and control communications.",
         insertText: "T1041",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"may-transfer": ["CertificateFile"], "produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "Protocol Tunneling",
@@ -5789,6 +6089,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems. Tunneling involves explicitly encapsulating a protocol within another. This behavior may conceal malicious traffic by blending in with existing traffic and/or provide an outer layer of encryption (similar to a VPN). Tunneling could also enable routing of network packets that would otherwise not reach their intended destination, such as SMB, RDP, or other traffic that would be filtered by network appliances or not routed over the Internet.",
         insertText: "T1572",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Outlook Home Page",
@@ -5796,6 +6097,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft Outlook's Home Page feature to obtain persistence on a compromised system. Outlook Home Page is a legacy feature used to customize the presentation of Outlook folders. This feature allows for an internal or external URL to be loaded and presented whenever a folder is opened. A malicious HTML page can be crafted that will execute code when loaded by Outlook Home Page.(Citation: SensePost Outlook Home Page)",
         insertText: "T1137.004",
         parents: ["T1137"],
+        artifacts: {"modifies": ["ApplicationConfigurationDatabase"]},
     }
     ,    {
         label: "Spearphishing Link",
@@ -5803,6 +6105,7 @@ export const COMPLETION_DATA = [
         documentation: "Spearphishing with a link is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of links to download malware contained in email, instead of attaching malicious files to the email itself, to avoid defenses that may inspect email attachments.",
         insertText: "T1192",
         parents: ["InitialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Spearphishing Link",
@@ -5810,6 +6113,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of links to download malware contained in email, instead of attaching malicious files to the email itself, to avoid defenses that may inspect email attachments. Spearphishing may also involve social engineering techniques, such as posing as a trusted source.",
         insertText: "T1566.002",
         parents: ["T1566"],
+        artifacts: {"produces": ["Email", "InboundInternetMailTraffic", "URL"]},
     }
     ,    {
         label: "Spearphishing Link",
@@ -5831,6 +6135,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal data by exfiltrating it over a different protocol than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.",
         insertText: "T1048",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "Domain or Tenant Policy Modification",
@@ -5838,6 +6143,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments. Such services provide a centralized means of managing identity resources such as devices and accounts, and often include configuration settings that may apply between domains or tenants such as trust relationships, identity syncing, or identity federation.",
         insertText: "T1484",
         parents: ["DefenseEvasionTechnique", "PrivilegeEscalationTechnique"],
+        artifacts: {"modifies": ["GroupPolicy"]},
     }
     ,    {
         label: "System Shutdown/Reboot",
@@ -5852,6 +6158,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exfiltrate data to a code repository rather than over their primary command and control channel. Code repositories are often accessible via an API (ex: https://api.github.com). Access to these APIs are often over HTTPS, which gives the adversary an additional level of protection.",
         insertText: "T1567.001",
         parents: ["T1567"],
+        artifacts: {"may-produce": ["OutboundInternetEncryptedRemoteTerminalTraffic", "OutboundInternetEncryptedWebTraffic"]},
     }
     ,    {
         label: "Local Data Staging",
@@ -5859,6 +6166,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.",
         insertText: "T1074.001",
         parents: ["T1074"],
+        artifacts: {"may-create": ["File"], "may-invoke": ["CreateFile"]},
     }
     ,    {
         label: "LLMNR/NBT-NS Poisoning and Relay",
@@ -5866,6 +6174,7 @@ export const COMPLETION_DATA = [
         documentation: "Link-Local Multicast Name Resolution (LLMNR) and NetBIOS Name Service (NBT-NS) are Microsoft Windows components that serve as alternate methods of host identification. LLMNR is based upon the Domain Name System (DNS) format and allows hosts on the same local link to perform name resolution for other hosts. NBT-NS identifies systems on a local network by their NetBIOS name. (Citation: Wikipedia LLMNR) (Citation: TechNet NetBIOS)",
         insertText: "T1171",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Additional Local or Domain Groups",
@@ -5880,6 +6189,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of open application windows. Window listings could convey information about how the system is used.(Citation: Prevailion DarkWatchman 2021) For example, information about application windows could be used identify potential data to collect as well as identifying security tooling ([Security Software Discovery](https://attack.mitre.org/techniques/T1518/001)) to evade.(Citation: ESET Grandoreiro April 2020)",
         insertText: "T1010",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-invoke": ["CreateProcess", "GetOpenWindows"]},
     }
     ,    {
         label: "Run Virtual Instance",
@@ -5887,6 +6197,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may carry out malicious operations using a virtual instance to avoid detection. A wide variety of virtualization technologies exist that allow for the emulation of a computer or computing environment. By running malicious code inside of a virtual instance, adversaries can hide artifacts associated with their behavior from security tools that are unable to monitor activity inside the virtual instance. Additionally, depending on the virtual networking implementation (ex: bridged adapter), network traffic generated by the virtual instance can be difficult to trace back to the compromised host as the IP address and hostname might not match known values.(Citation: SingHealth Breach Jan 2019)",
         insertText: "T1564.006",
         parents: ["T1564"],
+        artifacts: {"creates": ["File"], "executes": ["VirtualizationSoftware"], "may-add": ["VirtualizationSoftware"], "may-create": ["Directory"]},
     }
     ,    {
         label: "Path Interception by Unquoted Path",
@@ -5894,6 +6205,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking vulnerable file path references. Adversaries can take advantage of paths that lack surrounding quotations by placing an executable in a higher level directory within the path, so that Windows will choose the adversary's executable to launch.",
         insertText: "T1574.009",
         parents: ["T1574"],
+        artifacts: {"creates": ["ExecutableFile"]},
     }
     ,    {
         label: "File and Directory Discovery",
@@ -5901,6 +6213,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system. Adversaries may use the information from [File and Directory Discovery](https://attack.mitre.org/techniques/T1083) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1083",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"accesses": ["Directory", "File"]},
     }
     ,    {
         label: "Thread Local Storage",
@@ -5908,6 +6221,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into processes via thread local storage (TLS) callbacks in order to evade process-based defenses as well as possibly elevate privileges. TLS callback injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.005",
         parents: ["T1055"],
+        artifacts: {"invokes": ["SystemCall"]},
     }
     ,    {
         label: "Overwrite Process Arguments",
@@ -5922,6 +6236,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence through executing malicious commands triggered by a user\u2019s shell. User shells execute several configuration scripts at different points throughout the session based on events. For example, when a user opens a command line interface or remotely logs in (such as SSH) a login shell is initiated. The login shell executes scripts from the system (/etc) and the user\u2019s home directory (~/) to configure the environment. All login shells on a system use <code>/etc/profile</code> when initiated. These configuration scripts run at the permission level of their directory and are often used to set environment variables, create aliases, and customize the user\u2019s environment. When the shell exits or terminates, additional shell scripts are executed to ensure the shell exits appropriately.",
         insertText: "T1156",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Phishing for Information",
@@ -5936,6 +6251,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search compromised systems to find and obtain insecurely stored credentials. These credentials can be stored and/or misplaced in many locations on a system, including plaintext files (e.g. [Bash History](https://attack.mitre.org/techniques/T1552/003)), operating system or application-specific repositories (e.g. [Credentials in Registry](https://attack.mitre.org/techniques/T1552/002)),  or other specialized files/artifacts (e.g. [Private Keys](https://attack.mitre.org/techniques/T1552/004)).(Citation: Brining MimiKatz to Unix)",
         insertText: "T1552",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"accesses": ["Credential"]},
     }
     ,    {
         label: "Winlogon Helper DLL",
@@ -5943,6 +6259,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse features of Winlogon to execute DLLs and/or executables when a user logs in. Winlogon.exe is a Windows component responsible for actions at logon/logoff as well as the secure attention sequence (SAS) triggered by Ctrl-Alt-Delete. Registry entries in <code>HKLM\\Software[\\\\Wow6432Node\\\\]\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\</code> and <code>HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\</code> are used to manage additional helper programs and functionalities that support Winlogon.(Citation: Cylance Reg Persistence Sept 2013)",
         insertText: "T1547.004",
         parents: ["T1547"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Winlogon Helper DLL",
@@ -5950,6 +6267,7 @@ export const COMPLETION_DATA = [
         documentation: "Winlogon.exe is a Windows component responsible for actions at logon/logoff as well as the secure attention sequence (SAS) triggered by Ctrl-Alt-Delete. Registry entries in <code>HKLM\\Software\\[Wow6432Node\\]Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\</code> and <code>HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\</code> are used to manage additional helper programs and functionalities that support Winlogon. (Citation: Cylance Reg Persistence Sept 2013)",
         insertText: "T1004",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Cloud Service Discovery",
@@ -5957,6 +6275,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may attempt to enumerate the cloud services running on a system after gaining access. These methods can differ from platform-as-a-service (PaaS), to infrastructure-as-a-service (IaaS), or software-as-a-service (SaaS). Many services exist throughout the various cloud providers and can include Continuous Integration and Continuous Delivery (CI/CD), Lambda Functions, Azure AD, etc. They may also include security services, such as AWS GuardDuty and Microsoft Defender for Cloud, and logging services, such as AWS CloudTrail and Google Cloud Audit Logs.",
         insertText: "T1526",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"reads": ["CloudConfiguration"]},
     }
     ,    {
         label: "Patch System Image",
@@ -5992,6 +6311,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may target user email to collect sensitive information. Emails may contain sensitive data, including trade secrets or personal information, that can prove valuable to adversaries. Adversaries can collect or forward email from mail servers or clients.",
         insertText: "T1114",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["Resource"]},
     }
     ,    {
         label: "Downgrade System Image",
@@ -6013,6 +6333,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse SQL stored procedures to establish persistent access to systems. SQL Stored Procedures are code that can be saved and reused so that database users do not waste time rewriting frequently used SQL queries. Stored procedures can be invoked via SQL statements to the database using the procedure name or via defined events (e.g. when a SQL server application is started/restarted).",
         insertText: "T1505.001",
         parents: ["T1505"],
+        artifacts: {"creates": ["StoredProcedure"], "invokes": ["CreateProcess"]},
     }
     ,    {
         label: "Steal or Forge Kerberos Tickets",
@@ -6020,6 +6341,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable [Pass the Ticket](https://attack.mitre.org/techniques/T1550/003). Kerberos is an authentication protocol widely used in modern Windows domain environments. In Kerberos environments, referred to as \u201crealms\u201d, there are three basic participants: client, service, and Key Distribution Center (KDC).(Citation: ADSecurity Kerberos Ring Decoder) Clients request access to a service and through the exchange of Kerberos tickets, originating from KDC, they are granted access after having successfully authenticated. The KDC is responsible for both authentication and ticket granting.  Adversaries may attempt to abuse Kerberos by stealing tickets or forging tickets to enable unauthorized access.",
         insertText: "T1558",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"may-access": ["KerberosTicket"], "may-create": ["KerberosTicket"]},
     }
     ,    {
         label: "Transmitted Data Manipulation",
@@ -6027,6 +6349,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may alter data en route to storage or other systems in order to manipulate external outcomes or hide activity, thus threatening the integrity of the data.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating transmitted data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1565.002",
         parents: ["T1565"],
+        artifacts: {"may-modify": ["NetworkTraffic"]},
     }
     ,    {
         label: "Transmitted Data Manipulation",
@@ -6034,6 +6357,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may alter data en route to storage or other systems in order to manipulate external outcomes or hide activity.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating transmitted data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1493",
         parents: ["ImpactTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Additional Email Delegate Permissions",
@@ -6041,6 +6365,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may grant additional permission levels to maintain persistent access to an adversary-controlled email account.",
         insertText: "T1098.002",
         parents: ["T1098"],
+        artifacts: {"modifies": ["DomainUserAccount"]},
     }
     ,    {
         label: "Unix Shell Configuration Modification",
@@ -6048,6 +6373,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence through executing malicious commands triggered by a user\u2019s shell. User [Unix Shell](https://attack.mitre.org/techniques/T1059/004)s execute several configuration scripts at different points throughout the session based on events. For example, when a user opens a command-line interface or remotely logs in (such as via SSH) a login shell is initiated. The login shell executes scripts from the system (<code>/etc</code>) and the user\u2019s home directory (<code>~/</code>) to configure the environment. All login shells on a system use /etc/profile when initiated. These configuration scripts run at the permission level of their directory and are often used to set environment variables, create aliases, and customize the user\u2019s environment. When the shell exits or terminates, additional shell scripts are executed to ensure the shell exits appropriately.",
         insertText: "T1546.004",
         parents: ["T1546"],
+        artifacts: {"modifies": ["UserInitConfigurationFile"]},
     }
     ,    {
         label: "Commonly Used Port",
@@ -6055,6 +6381,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Non-Standard Port](https://attack.mitre.org/techniques/T1571) where appropriate.**",
         insertText: "T1043",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Account Manipulation",
@@ -6062,6 +6389,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may manipulate accounts to maintain and/or elevate access to victim systems. Account manipulation may consist of any action that preserves or modifies adversary access to a compromised account, such as modifying credentials or permission groups.(Citation: FireEye SMOKEDHAM June 2021) These actions could also include account activity designed to subvert security policies, such as performing iterative password updates to bypass password duration policies and preserve the life of compromised credentials.",
         insertText: "T1098",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        artifacts: {"modifies": ["UserAccount"]},
     }
     ,    {
         label: "Virtualization/Sandbox Evasion",
@@ -6104,6 +6432,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Remote Management (WinRM) is the name of both a Windows service and a protocol that allows a user to interact with a remote system (e.g., run an executable, modify the Registry, modify services). (Citation: Microsoft WinRM) It may be called with the <code>winrm</code> command or by any number of programs such as PowerShell. (Citation: Jacobsen 2014)",
         insertText: "T1028",
         parents: ["ExecutionTechnique", "LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Windows Remote Management",
@@ -6118,6 +6447,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may directly access a volume to bypass file access controls and file system monitoring. Windows allows programs to have direct access to logical volumes. Programs with direct access may read and write files directly from the drive by analyzing file system data structures. This technique may bypass Windows file access controls as well as file system monitoring tools. (Citation: Hakobyan 2009)",
         insertText: "T1006",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"accesses": ["Volume"]},
     }
     ,    {
         label: "Setuid and Setgid",
@@ -6125,6 +6455,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may abuse configurations where an application has the setuid or setgid bits set in order to get code running in a different (and possibly more privileged) user\u2019s context. On Linux or macOS, when the setuid or setgid bits are set for an application binary, the application will run with the privileges of the owning user or group respectively.(Citation: setuid man page) Normally an application is run in the current user\u2019s context, regardless of which user or group owns the application. However, there are instances where programs need to be executed in an elevated context to function properly, but the user running them may not have the specific required privileges.",
         insertText: "T1548.001",
         parents: ["T1548"],
+        artifacts: {"modifies": ["AccessControlConfiguration"]},
     }
     ,    {
         label: "Setuid and Setgid",
@@ -6132,6 +6463,7 @@ export const COMPLETION_DATA = [
         documentation: "When the setuid or setgid bits are set on Linux or macOS for an application, this means that the application will run with the privileges of the owning user or group respectively  (Citation: setuid man page). Normally an application is run in the current user\u2019s context, regardless of which user or group owns the application. There are instances where programs need to be executed in an elevated context to function properly, but the user running them doesn\u2019t need the elevated privileges. Instead of creating an entry in the sudoers file, which must be done by root, any user can specify the setuid or setgid flag to be set for their own applications. These bits are indicated with an \"s\" instead of an \"x\" when viewing a file's attributes via <code>ls -l</code>. The <code>chmod</code> program can set these bits with via bitmasking, <code>chmod 4777 [file]</code> or via shorthand naming, <code>chmod u+s [file]</code>.",
         insertText: "T1166",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Clear Windows Event Logs",
@@ -6139,6 +6471,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may clear Windows Event Logs to hide the activity of an intrusion. Windows Event Logs are a record of a computer's alerts and notifications. There are three system-defined sources of events: System, Application, and Security, with five event types: Error, Warning, Information, Success Audit, and Failure Audit.",
         insertText: "T1070.001",
         parents: ["T1070"],
+        artifacts: {"modifies": ["EventLog"]},
     }
     ,    {
         label: "Group Policy Modification",
@@ -6153,6 +6486,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may compress or encrypt data that is collected prior to exfiltration using a custom method. Adversaries may choose to use custom archival methods, such as encryption with XOR or stream ciphers implemented with no external library or utility references. Custom implementations of well-known compression algorithms have also been used.(Citation: ESET Sednit Part 2)",
         insertText: "T1560.003",
         parents: ["T1560"],
+        artifacts: {"creates": ["CustomArchiveFile"]},
     }
     ,    {
         label: "Trust Modification",
@@ -6181,6 +6515,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search the Registry on compromised systems for insecurely stored credentials. The Windows Registry stores configuration information that can be used by the system or other programs. Adversaries may query the Registry looking for credentials and passwords that have been stored for use by other programs or services. Sometimes these credentials are used for automatic logons.",
         insertText: "T1552.002",
         parents: ["T1552"],
+        artifacts: {"accesses": ["SystemConfigurationDatabase"]},
     }
     ,    {
         label: "Credentials in Registry",
@@ -6188,6 +6523,7 @@ export const COMPLETION_DATA = [
         documentation: "The Windows Registry stores configuration information that can be used by the system or other programs. Adversaries may query the Registry looking for credentials and passwords that have been stored for use by other programs or services. Sometimes these credentials are used for automatic logons.",
         insertText: "T1214",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Multi-Factor Authentication Interception",
@@ -6195,6 +6531,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may target multi-factor authentication (MFA) mechanisms, (i.e., smart cards, token generators, etc.) to gain access to credentials that can be used to access systems, services, and network resources. Use of MFA is recommended and provides a higher level of security than usernames and passwords alone, but organizations should be aware of techniques that could be used to intercept and bypass these security mechanisms.",
         insertText: "T1111",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"may-access": ["SecurityToken"]},
     }
     ,    {
         label: "TCC Manipulation",
@@ -6209,6 +6546,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may erase the contents of storage devices on specific systems as well as large numbers of systems in a network to interrupt availability to system and network resources.",
         insertText: "T1488",
         parents: ["ImpactTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Disk Content Wipe",
@@ -6216,6 +6554,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may erase the contents of storage devices on specific systems or in large numbers in a network to interrupt availability to system and network resources.",
         insertText: "T1561.001",
         parents: ["T1561"],
+        artifacts: {"may-modify": ["BootSector", "Partition", "PartitionTable", "Volume"], "modifies": ["BlockDevice"]},
     }
     ,    {
         label: "Office Template Macros",
@@ -6223,6 +6562,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse Microsoft Office templates to obtain persistence on a compromised system. Microsoft Office contains templates that are part of common Office applications and are used to customize styles. The base templates within the application are used each time an application starts. (Citation: Microsoft Change Normal Template)",
         insertText: "T1137.001",
         parents: ["T1137"],
+        artifacts: {"may-add": ["ExecutableScript"], "may-modify": ["ExecutableScript", "SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Endpoint Denial of Service",
@@ -6237,6 +6577,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by Netsh Helper DLLs. Netsh.exe (also referred to as Netshell) is a command-line scripting utility used to interact with the network configuration of a system. It contains functionality to add helper DLLs for extending functionality of the utility.(Citation: TechNet Netsh) The paths to registered netsh.exe helper DLLs are entered into the Windows Registry at <code>HKLM\\SOFTWARE\\Microsoft\\Netsh</code>.",
         insertText: "T1546.007",
         parents: ["T1546"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"], "produces": ["Process"]},
     }
     ,    {
         label: "Netsh Helper DLL",
@@ -6244,6 +6585,7 @@ export const COMPLETION_DATA = [
         documentation: "Netsh.exe (also referred to as Netshell) is a command-line scripting utility used to interact with the network configuration of a system. It contains functionality to add helper DLLs for extending functionality of the utility. (Citation: TechNet Netsh) The paths to registered netsh.exe helper DLLs are entered into the Windows Registry at <code>HKLM\\SOFTWARE\\Microsoft\\Netsh</code>.",
         insertText: "T1128",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Replication Through Removable Media",
@@ -6251,6 +6593,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted into a system and executes. In the case of Lateral Movement, this may occur through modification of executable files stored on removable media or by copying malware and renaming it to look like a legitimate file to trick users into executing it on a separate system. In the case of Initial Access, this may occur through manual manipulation of the media, modification of systems used to initially format the media, or modification to the media's firmware itself.",
         insertText: "T1091",
         parents: ["InitialAccessTechnique", "LateralMovementTechnique"],
+        artifacts: {"executes": ["RemovableMediaDevice"]},
     }
     ,    {
         label: "Security Software Discovery",
@@ -6258,6 +6601,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment. This may include things such as cloud monitoring agents and anti-virus. Adversaries may use the information from [Security Software Discovery](https://attack.mitre.org/techniques/T1518/001) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1518.001",
         parents: ["T1518"],
+        artifacts: {"may-access": ["FileSystemMetadata", "KernelProcessTable", "SystemConfigurationDatabaseRecord", "SystemFirewallConfiguration"], "may-invoke": ["GetRunningProcesses"]},
     }
     ,    {
         label: "Security Software Discovery",
@@ -6265,6 +6609,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on the system. This may include things such as local firewall rules and anti-virus. Adversaries may use the information from [Security Software Discovery](https://attack.mitre.org/techniques/T1063) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1063",
         parents: ["DiscoveryTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Application Shimming",
@@ -6272,6 +6617,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by application shims. The Microsoft Windows Application Compatibility Infrastructure/Framework (Application Shim) was created to allow for backward compatibility of software as the operating system codebase changes over time. For example, the application shimming feature allows developers to apply fixes to applications (without rewriting code) that were created for Windows XP so that it will work with Windows 10. (Citation: Elastic Process Injection July 2017)",
         insertText: "T1546.011",
         parents: ["T1546"],
+        artifacts: {"creates": ["Shim"], "modifies": ["ShimDatabase"]},
     }
     ,    {
         label: "Application Shimming",
@@ -6279,6 +6625,7 @@ export const COMPLETION_DATA = [
         documentation: "The Microsoft Windows Application Compatibility Infrastructure/Framework (Application Shim) was created to allow for backward compatibility of software as the operating system codebase changes over time. For example, the application shimming feature allows developers to apply fixes to applications (without rewriting code) that were created for Windows XP so that it will work with Windows 10. (Citation: Elastic Process Injection July 2017) Within the framework, shims are created to act as a buffer between the program (or more specifically, the Import Address Table) and the Windows OS. When a program is executed, the shim cache is referenced to determine if the program requires the use of the shim database (.sdb). If so, the shim database uses [Hooking](https://attack.mitre.org/techniques/T1179) to redirect the code as necessary in order to communicate with the OS.",
         insertText: "T1138",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Masquerade Account Name",
@@ -6293,6 +6640,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may hook into Windows application programming interface (API) functions to collect user credentials. Malicious hooking mechanisms may capture API calls that include parameters that reveal user authentication credentials.(Citation: Microsoft TrojanSpy:Win32/Ursnif.gen!I Sept 2017) Unlike [Keylogging](https://attack.mitre.org/techniques/T1056/001),  this technique focuses specifically on API functions that include parameters that reveal user credentials. Hooking involves redirecting calls to these functions and can be implemented via:",
         insertText: "T1056.004",
         parents: ["T1056"],
+        artifacts: {"may-modify": ["ProcessCodeSegment"]},
     }
     ,    {
         label: "Securityd Memory",
@@ -6300,6 +6648,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary with root access may gather credentials by reading `securityd`\u2019s memory. `securityd` is a service/daemon responsible for implementing security protocols such as encryption and authorization.(Citation: Apple Dev SecurityD) A privileged adversary may be able to scan through `securityd`'s memory to find the correct sequence of keys to decrypt the user\u2019s logon keychain. This may provide the adversary with various plaintext passwords, such as those for users, WiFi, mail, browsers, certificates, secure notes, etc.(Citation: OS X Keychain)(Citation: OSX Keydnap malware)",
         insertText: "T1555.002",
         parents: ["T1555"],
+        artifacts: {"accesses": ["In-memoryPasswordStore"]},
     }
     ,    {
         label: "Securityd Memory",
@@ -6307,6 +6656,7 @@ export const COMPLETION_DATA = [
         documentation: "In OS X prior to El Capitan, users with root access can read plaintext keychain passwords of logged-in users because Apple\u2019s keychain implementation allows these credentials to be cached so that users are not repeatedly prompted for passwords. (Citation: OS X Keychain) (Citation: External to DA, the OS X Way) Apple\u2019s securityd utility takes the user\u2019s logon password, encrypts it with PBKDF2, and stores this master key in memory. Apple also uses a set of keys and algorithms to encrypt the user\u2019s password, but once the master key is found, an attacker need only iterate over the other values to unlock the final password. (Citation: OS X Keychain)",
         insertText: "T1167",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Selective Exclusion",
@@ -6321,6 +6671,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to cause a denial of service (DoS) by reflecting a high-volume of network traffic to a target. This type of Network DoS takes advantage of a third-party server intermediary that hosts and will respond to a given spoofed source IP address. This third-party server is commonly termed a reflector. An adversary accomplishes a reflection attack by sending packets to reflectors with the spoofed address of the victim. Similar to Direct Network Floods, more than one system may be used to conduct the attack, or a botnet may be used. Likewise, one or more reflectors may be used to focus traffic on the target.(Citation: Cloudflare ReflectionDoS May 2017) This Network DoS attack may also reduce the availability and functionality of the targeted system(s) and network.",
         insertText: "T1498.002",
         parents: ["T1498"],
+        artifacts: {"produces": ["InboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Build Image on Host",
@@ -6335,6 +6686,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause the program referenced to be executed when a user logs in.(Citation: Microsoft Run Key) These programs will be executed under the context of the user and will have the account's associated permissions level.",
         insertText: "T1547.001",
         parents: ["T1547"],
+        artifacts: {"may-modify": ["SystemConfigurationInitDatabaseRecord", "UserStartupScriptFile"]},
     }
     ,    {
         label: "Registry Run Keys / Startup Folder",
@@ -6342,6 +6694,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause the program referenced to be executed when a user logs in. (Citation: Microsoft Run Key) These programs will be executed under the context of the user and will have the account's associated permissions level.",
         insertText: "T1060",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Account Discovery",
@@ -6363,6 +6716,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage code repositories to collect valuable information. Code repositories are tools/services that store source code and automate software builds. They may be hosted internally or privately on third party sites such as Github, GitLab, SourceForge, and BitBucket. Users typically interact with code repositories through a web application or command-line utilities such as git.",
         insertText: "T1213.003",
         parents: ["T1213"],
+        artifacts: {"reads": ["CodeRepository"]},
     }
     ,    {
         label: "Data from Local System",
@@ -6370,6 +6724,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search local system sources, such as file systems and configuration files or local databases, to find files of interest and sensitive data prior to Exfiltration.",
         insertText: "T1005",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["File", "LocalResource"]},
     }
     ,    {
         label: "Indicator Removal",
@@ -6405,6 +6760,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access the Cloud Instance Metadata API to collect credentials and other sensitive data.",
         insertText: "T1552.005",
         parents: ["T1552"],
+        artifacts: {"accesses": ["CloudInstanceMetadata"]},
     }
     ,    {
         label: "Cloud Instance Metadata API",
@@ -6412,6 +6768,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to access the Cloud Instance Metadata API to collect credentials and other sensitive data.",
         insertText: "T1522",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Gatekeeper Bypass",
@@ -6419,6 +6776,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify file attributes and subvert Gatekeeper functionality to evade user prompts and execute untrusted programs. Gatekeeper is a set of technologies that act as layer of Apple\u2019s security model to ensure only trusted applications are executed on a host. Gatekeeper was built on top of File Quarantine in Snow Leopard (10.6, 2009) and has grown to include Code Signing, security policy compliance, Notarization, and more. Gatekeeper also treats applications running for the first time differently than reopened applications.(Citation: TheEclecticLightCompany Quarantine and the flag)(Citation: TheEclecticLightCompany apple notarization )",
         insertText: "T1553.001",
         parents: ["T1553"],
+        artifacts: {"modifies": ["FileSystemMetadata"]},
     }
     ,    {
         label: "Gatekeeper Bypass",
@@ -6426,6 +6784,7 @@ export const COMPLETION_DATA = [
         documentation: "In macOS and OS X, when applications or programs are downloaded from the internet, there is a special attribute set on the file called <code>com.apple.quarantine</code>. This attribute is read by Apple's Gatekeeper defense program at execution time and provides a prompt to the user to allow or deny execution.",
         insertText: "T1144",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Standard Encoding",
@@ -6440,6 +6799,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may make new tokens and impersonate users to escalate privileges and bypass access controls. For example, if an adversary has a username and password but the user is not logged onto the system the adversary can then create a logon session for the user using the `LogonUser` function.(Citation: LogonUserW function) The function will return a copy of the new session's access token and the adversary can use `SetThreadToken` to assign the token to a thread.",
         insertText: "T1134.003",
         parents: ["T1134"],
+        artifacts: {"copies": ["AccessToken"], "creates": ["LoginSession"], "may-modify": ["EventLog"]},
     }
     ,    {
         label: "Reduce Key Space",
@@ -6468,6 +6828,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Despite the use of a secure algorithm, these implementations may be vulnerable to reverse engineering if secret keys are encoded and/or generated within malware samples/configuration files.",
         insertText: "T1573",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetEncryptedTraffic"]},
     }
     ,    {
         label: "Spearphishing Service",
@@ -6482,6 +6843,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign. Tasks/services executed by the Task Scheduler or systemd will typically be given a name and/or description.(Citation: TechNet Schtasks)(Citation: Systemd Service Units) Windows services will have a service name as well as a display name. Many benign tasks and services exist that have commonly associated names. Adversaries may give tasks or services names that are similar or identical to those of legitimate ones.",
         insertText: "T1036.004",
         parents: ["T1036"],
+        artifacts: {"modifies": ["JobSchedule"]},
     }
     ,    {
         label: "File System Permissions Weakness",
@@ -6489,6 +6851,7 @@ export const COMPLETION_DATA = [
         documentation: "Processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing a target binary, or permissions on the binary itself, are improperly set, then the target binary may be overwritten with another binary using user-level permissions and executed by the original process. If the original process and thread are running under a higher permissions level, then the replaced binary will also execute under higher-level permissions, which could include SYSTEM.",
         insertText: "T1044",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Remote Access Tools",
@@ -6496,6 +6859,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may use legitimate desktop support and remote access software to establish an interactive command and control channel to target systems within networks. These services, such as `VNC`, `Team Viewer`, `AnyDesk`, `ScreenConnect`, `LogMein`, `AmmyyAdmin`, and other remote monitoring and management (RMM) tools, are commonly used as legitimate technical support software and may be allowed by application control within a target environment.(Citation: Symantec Living off the Land)(Citation: CrowdStrike 2015 Global Threat Report)(Citation: CrySyS Blog TeamSpy)",
         insertText: "T1219",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Password Spraying",
@@ -6503,6 +6867,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use a single or small list of commonly used passwords against many different accounts to attempt to acquire valid account credentials. Password spraying uses one password (e.g. 'Password01'), or a small list of commonly used passwords, that may match the complexity policy of the domain. Logins are attempted with that password against many different accounts on a network to avoid account lockouts that would normally occur when brute forcing a single account with many passwords. (Citation: BlackHillsInfosec Password Spraying)",
         insertText: "T1110.003",
         parents: ["T1110"],
+        artifacts: {"accesses": ["Password"], "may-create": ["IntranetAdministrativeNetworkTraffic"], "modifies": ["AuthenticationLog"]},
     }
     ,    {
         label: "Windows Management Instrumentation Event Subscription",
@@ -6510,6 +6875,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and elevate privileges by executing malicious content triggered by a Windows Management Instrumentation (WMI) event subscription. WMI can be used to install event filters, providers, consumers, and bindings that execute code when a defined event occurs. Examples of events that may be subscribed to are the wall clock time, user login, or the computer's uptime.(Citation: Mandiant M-Trends 2015)",
         insertText: "T1546.003",
         parents: ["T1546"],
+        artifacts: {"modifies": ["EventLog"], "produces": ["IntranetAdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "Windows Management Instrumentation Event Subscription",
@@ -6517,6 +6883,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Management Instrumentation (WMI) can be used to install event filters, providers, consumers, and bindings that execute code when a defined event occurs. Adversaries may use the capabilities of WMI to subscribe to an event and execute arbitrary code when that event occurs, providing persistence on a system. Adversaries may attempt to evade detection of this technique by compiling WMI scripts into Windows Management Object (MOF) files (.mof extension). (Citation: Dell WMI Persistence) Examples of events that may be subscribed to are the wall clock time or the computer's uptime. (Citation: Kazanciyan 2014) Several threat groups have reportedly used this technique to maintain persistence. (Citation: Mandiant M-Trends 2015)",
         insertText: "T1084",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Disk Structure Wipe",
@@ -6524,6 +6891,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may corrupt or wipe the disk data structures on hard drive necessary to boot systems; targeting specific critical systems as well as a large number of systems in a network to interrupt availability to system and network resources.",
         insertText: "T1487",
         parents: ["ImpactTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Disk Structure Wipe",
@@ -6531,6 +6899,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may corrupt or wipe the disk data structures on a hard drive necessary to boot a system; targeting specific critical systems or in large numbers in a network to interrupt availability to system and network resources.",
         insertText: "T1561.002",
         parents: ["T1561"],
+        artifacts: {"may-modify": ["BootSector", "PartitionTable"]},
     }
     ,    {
         label: "Data from Cloud Storage",
@@ -6552,6 +6921,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated and should no longer be used.**",
         insertText: "T1026",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Additional Cloud Roles",
@@ -6559,6 +6929,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may add additional roles or permissions to an adversary-controlled cloud account to maintain persistent access to a tenant. For example, adversaries may update IAM policies in cloud-based environments or add a new global administrator in Office 365 environments.(Citation: AWS IAM Policies and Permissions)(Citation: Google Cloud IAM Policies)(Citation: Microsoft Support O365 Add Another Admin, October 2019)(Citation: Microsoft O365 Admin Roles) With sufficient permissions, a compromised account can gain almost unlimited access to data and settings (including the ability to reset the passwords of other admins).(Citation: Expel AWS Attacker)",
         insertText: "T1098.003",
         parents: ["T1098"],
+        artifacts: {"modifies": ["GlobalUserAccount"]},
     }
     ,    {
         label: "Dead Drop Resolver",
@@ -6573,6 +6944,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking the binaries used by services. Adversaries may use flaws in the permissions of Windows services to replace the binary that is executed upon service start. These service processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing a target binary, or permissions on the binary itself are improperly set, then the target binary may be overwritten with another binary using user-level permissions and executed by the original process. If the original process and thread are running under a higher permissions level, then the replaced binary will also execute under higher-level permissions, which could include SYSTEM.",
         insertText: "T1574.010",
         parents: ["T1574"],
+        artifacts: {"modifies": ["ServiceApplication"]},
     }
     ,    {
         label: "Right-to-Left Override",
@@ -6580,6 +6952,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse the right-to-left override (RTLO or RLO) character (U+202E) to disguise a string and/or file name to make it appear benign. RTLO is a non-printing Unicode character that causes the text that follows it to be displayed in reverse. For example, a Windows screensaver executable named <code>March 25 \\u202Excod.scr</code> will display as <code>March 25 rcs.docx</code>. A JavaScript file named <code>photo_high_re\\u202Egnp.js</code> will be displayed as <code>photo_high_resj.png</code>.(Citation: Infosecinstitute RTLO Technique)",
         insertText: "T1036.002",
         parents: ["T1036"],
+        artifacts: {"modifies": ["FileSystemMetadata"]},
     }
     ,    {
         label: "Resource Hijacking",
@@ -6601,6 +6974,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may gather credential material by invoking or forcing a user to automatically provide authentication information through a mechanism in which they can intercept.",
         insertText: "T1187",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"may-modify": ["WindowsShortcutFile"], "modifies": ["AuthenticationLog"]},
     }
     ,    {
         label: "Hijack Execution Flow",
@@ -6643,6 +7017,7 @@ export const COMPLETION_DATA = [
         documentation: "Session is initiated by the client, and may be a custom protocol which is why it is related to generic network traffic instead of file transfer network traffic.",
         insertText: "T1105",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Shortcut Modification",
@@ -6650,6 +7025,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create or modify shortcuts that can execute a program during system boot or user login. Shortcuts or symbolic links are used to reference other files or programs that will be opened or executed when the shortcut is clicked or executed by a system startup process.",
         insertText: "T1547.009",
         parents: ["T1547"],
+        artifacts: {"may-modify": ["SymbolicLink", "UserStartupScriptFile"]},
     }
     ,    {
         label: "Shortcut Modification",
@@ -6657,6 +7033,7 @@ export const COMPLETION_DATA = [
         documentation: "Shortcuts or symbolic links are ways of referencing other files or programs that will be opened or executed when the shortcut is clicked or executed by a system startup process. Adversaries could use shortcuts to execute their tools for persistence. They may create a new shortcut as a means of indirection that may use [Masquerading](https://attack.mitre.org/techniques/T1036) to look like a legitimate program. Adversaries could also edit the target path or entirely replace an existing shortcut so their tools will be executed instead of the intended legitimate program.",
         insertText: "T1023",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Rogue Domain Controller",
@@ -6664,6 +7041,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may register a rogue Domain Controller to enable manipulation of Active Directory data. DCShadow may be used to create a rogue Domain Controller (DC). DCShadow is a method of manipulating Active Directory (AD) data, including objects and schemas, by registering (or reusing an inactive registration) and simulating the behavior of a DC. (Citation: DCShadow Blog) Once registered, a rogue DC may be able to inject and replicate changes into AD infrastructure for any domain object, including credentials and keys.",
         insertText: "T1207",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"modifies": ["SystemConfigurationDatabase"], "produces": ["IntranetAdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "Network Device Authentication",
@@ -6685,6 +7063,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify authentication mechanisms and processes to access user credentials or enable otherwise unwarranted access to accounts. The authentication process is handled by mechanisms, such as the Local Security Authentication Server (LSASS) process and the Security Accounts Manager (SAM) on Windows, pluggable authentication modules (PAM) on Unix-based systems, and authorization plugins on MacOS systems, responsible for gathering, storing, and validating credentials. By modifying an authentication process, an adversary may be able to authenticate to a service or system without using [Valid Accounts](https://attack.mitre.org/techniques/T1078).",
         insertText: "T1556",
         parents: ["CredentialAccessTechnique", "DefenseEvasionTechnique", "PersistenceTechnique"],
+        artifacts: {"modifies": ["AuthenticationService"]},
     }
     ,    {
         label: "Threat Intel Vendors",
@@ -6713,6 +7092,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code. Security constructs such as permission levels will often hinder access to information and use of certain techniques, so adversaries will likely need to perform privilege escalation to include use of software exploitation to circumvent those restrictions.",
         insertText: "T1068",
         parents: ["PrivilegeEscalationTechnique"],
+        artifacts: {"may-modify": ["StackFrame"], "modifies": ["ProcessCodeSegment"]},
     }
     ,    {
         label: "NTFS File Attributes",
@@ -6720,6 +7100,7 @@ export const COMPLETION_DATA = [
         documentation: "Every New Technology File System (NTFS) formatted partition contains a Master File Table (MFT) that maintains a record for every file/directory on the partition. (Citation: SpectorOps Host-Based Jul 2017) Within MFT entries are file attributes, (Citation: Microsoft NTFS File Attributes Aug 2010) such as Extended Attributes (EA) and Data [known as Alternate Data Streams (ADSs) when more than one Data attribute is present], that can be used to store arbitrary data (and even complete files). (Citation: SpectorOps Host-Based Jul 2017) (Citation: Microsoft File Streams) (Citation: MalwareBytes ADS July 2015) (Citation: Microsoft ADS Mar 2014)",
         insertText: "T1096",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "NTFS File Attributes",
@@ -6727,6 +7108,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use NTFS file attributes to hide their malicious data in order to evade detection. Every New Technology File System (NTFS) formatted partition contains a Master File Table (MFT) that maintains a record for every file/directory on the partition. (Citation: SpectorOps Host-Based Jul 2017) Within MFT entries are file attributes, (Citation: Microsoft NTFS File Attributes Aug 2010) such as Extended Attributes (EA) and Data [known as Alternate Data Streams (ADSs) when more than one Data attribute is present], that can be used to store arbitrary data (and even complete files). (Citation: SpectorOps Host-Based Jul 2017) (Citation: Microsoft File Streams) (Citation: MalwareBytes ADS July 2015) (Citation: Microsoft ADS Mar 2014)",
         insertText: "T1564.004",
         parents: ["T1564"],
+        artifacts: {"modifies": ["FileSystemMetadata"]},
     }
     ,    {
         label: "Custom Cryptographic Protocol",
@@ -6734,6 +7116,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use a custom cryptographic protocol or algorithm to hide command and control traffic. A simple scheme, such as XOR-ing the plaintext with a fixed key, will produce a very weak ciphertext.",
         insertText: "T1024",
         parents: ["CommandAndControlTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Additional Cloud Credentials",
@@ -6741,6 +7124,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may add adversary-controlled credentials to a cloud account to maintain persistent access to victim accounts and instances within the environment.",
         insertText: "T1098.001",
         parents: ["T1098"],
+        artifacts: {"creates": ["Credential"], "produces": ["IntranetAdministrativeNetworkTraffic"]},
     }
     ,    {
         label: "Remote Desktop Software",
@@ -6755,6 +7139,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as [Network Sniffing](https://attack.mitre.org/techniques/T1040), [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002), or replay attacks ([Exploitation for Credential Access](https://attack.mitre.org/techniques/T1212)). By abusing features of common networking protocols that can determine the flow of network traffic (e.g. ARP, DNS, LLMNR, etc.), adversaries may force a device to communicate through an adversary controlled system so they can collect information or perform additional actions.(Citation: Rapid7 MiTM Basics)",
         insertText: "T1557",
         parents: ["CollectionTechnique", "CredentialAccessTechnique"],
+        artifacts: {"produces": ["NetworkTraffic"]},
     }
     ,    {
         label: "Windows Admin Shares",
@@ -6762,6 +7147,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows systems have hidden network shares that are accessible only to administrators and provide the ability for remote file copy and other administrative functions. Example network shares include <code>C$</code>, <code>ADMIN$</code>, and <code>IPC$</code>.",
         insertText: "T1077",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "XDG Autostart Entries",
@@ -6776,6 +7162,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server.",
         insertText: "T1071",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"may-transfer": ["CertificateFile"], "produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Browser Session Hijacking",
@@ -6783,6 +7170,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various browser session hijacking techniques.(Citation: Wikipedia Man in the Browser)",
         insertText: "T1185",
         parents: ["CollectionTechnique"],
+        artifacts: {"produces": ["WebNetworkTraffic"]},
     }
     ,    {
         label: "Additional Container Cluster Roles",
@@ -6818,6 +7206,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may setup email forwarding rules to collect sensitive information. Adversaries may abuse email forwarding rules to monitor the activities of a victim, steal information, and further gain intelligence on the victim or the victim\u2019s organization to use as part of further exploits or operations.(Citation: US-CERT TA18-068A 2018) Furthermore, email forwarding rules can allow adversaries to maintain persistent access to victim's emails even after compromised credentials are reset by administrators.(Citation: Pfammatter - Hidden Inbox Rules) Most email clients allow users to create inbox rules for various email functions, including forwarding to a different recipient. These rules may be created through a local email application, a web interface, or by command-line interface. Messages can be forwarded to internal or external recipients, and there are no restrictions limiting the extent of this rule. Administrators may also create forwarding rules for user accounts with the same considerations and outcomes.(Citation: Microsoft Tim McMichael Exchange Mail Forwarding 2)(Citation: Mac Forwarding Rules)",
         insertText: "T1114.003",
         parents: ["T1114"],
+        artifacts: {"modifies": ["ApplicationConfiguration"]},
     }
     ,    {
         label: "Linux and Mac File and Directory Permissions Modification",
@@ -6839,6 +7228,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may deploy malicious software to systems within a network using application deployment systems employed by enterprise administrators. The permissions required for this action vary by system configuration; local credentials may be sufficient with direct access to the deployment server, or specific domain credentials may be required. However, the system may require an administrative account to log in or to perform software deployment.",
         insertText: "T1017",
         parents: ["LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Token Impersonation/Theft",
@@ -6846,6 +7236,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may duplicate then impersonate another user's existing token to escalate privileges and bypass access controls. For example, an adversary can duplicate an existing token using `DuplicateToken` or `DuplicateTokenEx`.(Citation: DuplicateToken function) The token can then be used with `ImpersonateLoggedOnUser` to allow the calling thread to impersonate a logged on user's security context, or with `SetThreadToken` to assign the impersonated token to a thread.",
         insertText: "T1134.001",
         parents: ["T1134"],
+        artifacts: {"copies": ["AccessToken"]},
     }
     ,    {
         label: "Traffic Signaling",
@@ -6853,6 +7244,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries use traffic signaling techniques, such as sending specific network sequences or magic packets, to covertly trigger actions like opening ports, activating backdoors, or installing filters, facilitating command and control, persistence, and defense evasion.",
         insertText: "T1205",
         parents: ["CommandAndControlTechnique", "DefenseEvasionTechnique", "PersistenceTechnique"],
+        artifacts: {"produces": ["NetworkTraffic"]},
     }
     ,    {
         label: "Container CLI/API",
@@ -6874,6 +7266,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may obfuscate command and control traffic to make it more difficult to detect.(Citation: Bitdefender FunnyDream Campaign November 2020) Command and control (C2) communications are hidden (but not necessarily encrypted) in an attempt to make the content more difficult to discover or decipher and to make the communication less conspicuous and hide commands from being seen. This encompasses many methods, such as adding junk data to protocol traffic, using steganography, or impersonating legitimate protocols.",
         insertText: "T1001",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Resource Development Technique",
@@ -6888,6 +7281,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use password cracking to attempt to recover usable credentials, such as plaintext passwords, when credential material such as password hashes are obtained. [OS Credential Dumping](https://attack.mitre.org/techniques/T1003) can be used to obtain password hashes, this may only get an adversary so far when [Pass the Hash](https://attack.mitre.org/techniques/T1550/002) is not an option. Further,  adversaries may leverage [Data from Configuration Repository](https://attack.mitre.org/techniques/T1602) in order to obtain hashed credentials for network devices.(Citation: US-CERT-TA18-106A)",
         insertText: "T1110.002",
         parents: ["T1110"],
+        artifacts: {"accesses": ["Password"]},
     }
     ,    {
         label: "System Binary Proxy Execution",
@@ -6902,6 +7296,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence. Windows allows logon scripts to be run whenever a specific user or group of users log into a system.(Citation: TechNet Logon Scripts) This is done via adding a path to a script to the <code>HKCU\\Environment\\UserInitMprLogonScript</code> Registry key.(Citation: Hexacorn Logon Scripts)",
         insertText: "T1037.001",
         parents: ["T1037"],
+        artifacts: {"modifies": ["UserInitScript"]},
     }
     ,    {
         label: "Compromise Accounts",
@@ -6916,6 +7311,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action.(Citation: TechNet How UAC Works)",
         insertText: "T1548.002",
         parents: ["T1548"],
+        artifacts: {"executes": ["ExecutableFile"], "invokes": ["CreateProcess"], "may-modify": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Bypass User Account Control",
@@ -6923,6 +7319,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows User Account Control (UAC) allows a program to elevate its privileges to perform a task under administrator-level permissions by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action. (Citation: TechNet How UAC Works)",
         insertText: "T1088",
         parents: ["DefenseEvasionTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Credentials from Web Browsers",
@@ -6930,6 +7327,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.(Citation: Talos Olympic Destroyer 2018) Web browsers commonly save credentials such as website usernames and passwords so that they do not need to be entered manually in the future. Web browsers typically store the credentials in an encrypted format within a credential store; however, methods exist to extract plaintext credentials from web browsers.",
         insertText: "T1555.003",
         parents: ["T1555"],
+        artifacts: {"accesses": ["DatabaseFile"], "may-access": ["In-memoryPasswordStore"], "may-invoke": ["ReadFile"]},
     }
     ,    {
         label: "Credentials from Web Browsers",
@@ -6937,6 +7335,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.  (Citation: Talos Olympic Destroyer 2018)",
         insertText: "T1503",
         parents: ["CredentialAccessTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Remote Data Staging",
@@ -6944,6 +7343,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may stage data collected from multiple systems in a central location or directory on one system prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.",
         insertText: "T1074.002",
         parents: ["T1074"],
+        artifacts: {"modifies": ["NetworkResource"]},
     }
     ,    {
         label: "Masquerade File Type",
@@ -6965,6 +7365,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may install code on externally facing portals, such as a VPN login page, to capture and transmit credentials of users who attempt to log into the service. For example, a compromised login page may log provided user credentials before logging the user in to the service.",
         insertText: "T1056.003",
         parents: ["T1056"],
+        artifacts: {"modifies": ["WebApplication"]},
     }
     ,    {
         label: "Malicious Copy and Paste",
@@ -6979,6 +7380,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may clear system logs to hide evidence of an intrusion. macOS and Linux both keep track of system or user-initiated actions via system logs. The majority of native system logging is stored under the <code>/var/log/</code> directory. Subfolders in this directory categorize logs by their related functions, such as:(Citation: Linux Logs)",
         insertText: "T1070.002",
         parents: ["T1070"],
+        artifacts: {"modifies": ["OperatingSystemLogFile"]},
     }
     ,    {
         label: "Compromise Infrastructure",
@@ -6993,6 +7395,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable or modify system firewalls in order to bypass controls limiting network usage. Changes could be disabling the entire mechanism as well as adding, deleting, or modifying particular rules. This can be done numerous ways depending on the operating system, including via command-line, editing Windows Registry keys, and Windows Control Panel.",
         insertText: "T1562.004",
         parents: ["T1562"],
+        artifacts: {"modifies": ["SystemFirewallConfiguration"]},
     }
     ,    {
         label: "Double File Extension",
@@ -7000,6 +7403,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse a double extension in the filename as a means of masquerading the true file type. A file name may include a secondary file type extension that may cause only the first extension to be displayed (ex: <code>File.txt.exe</code> may render in some views as just <code>File.txt</code>). However, the second extension is the true file type that determines how the file is opened and executed. The real file extension may be hidden by the operating system in the file browser (ex: explorer.exe), as well as in any software configured using or similar to the system\u2019s policies.(Citation: PCMag DoubleExtension)(Citation: SOCPrime DoubleExtension)",
         insertText: "T1036.007",
         parents: ["T1036"],
+        artifacts: {"modifies": ["FileSystemMetadata"]},
     }
     ,    {
         label: "SSH Authorized Keys",
@@ -7028,6 +7432,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may use a cloud service dashboard GUI with stolen credentials to gain useful information from an operational cloud environment, such as specific services, resources, and features. For example, the GCP Command Center can be used to view all assets, findings of potential security risks, and to run additional queries, such as finding public IP addresses and open ports.(Citation: Google Command Center Dashboard)",
         insertText: "T1538",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"accesses": ["CloudConfiguration"]},
     }
     ,    {
         label: "LLMNR/NBT-NS Poisoning and SMB Relay",
@@ -7035,6 +7440,7 @@ export const COMPLETION_DATA = [
         documentation: "By responding to LLMNR/NBT-NS network traffic, adversaries may spoof an authoritative source for name resolution to force communication with an adversary controlled system. This activity may be used to collect or relay authentication materials.",
         insertText: "T1557.001",
         parents: ["T1557"],
+        artifacts: {"produces": ["IntranetMulticastNetworkTraffic"]},
     }
     ,    {
         label: "Software Packing",
@@ -7042,6 +7448,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable. Packing an executable changes the file signature in an attempt to avoid signature-based detection. Most decompression techniques decompress the executable code in memory. Virtual machine software protection translates an executable's original code into a special format that only a special virtual machine can run. A virtual machine is then called to run this code.(Citation: ESET FinFisher Jan 2018)",
         insertText: "T1027.002",
         parents: ["T1027"],
+        artifacts: {"obfuscates": ["ExecutableFile"]},
     }
     ,    {
         label: "Software Packing",
@@ -7049,6 +7456,7 @@ export const COMPLETION_DATA = [
         documentation: "Software packing is a method of compressing or encrypting an executable. Packing an executable changes the file signature in an attempt to avoid signature-based detection. Most decompression techniques decompress the executable code in memory.",
         insertText: "T1045",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Bidirectional Communication",
@@ -7063,6 +7471,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems. Several operating system administration utilities exist that can be used to gather this information. Examples include [Arp](https://attack.mitre.org/software/S0099), [ipconfig](https://attack.mitre.org/software/S0100)/[ifconfig](https://attack.mitre.org/software/S0101), [nbtstat](https://attack.mitre.org/software/S0102), and [route](https://attack.mitre.org/software/S0103).",
         insertText: "T1016",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-execute": ["ExecutableScript"], "may-invoke": ["CreateProcess", "GetSystemNetworkConfigValue"]},
     }
     ,    {
         label: "ESXi Administration Command",
@@ -7098,6 +7507,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries with no prior knowledge of legitimate credentials within the system or environment may guess passwords to attempt access to accounts. Without knowledge of the password for an account, an adversary may opt to systematically guess the password using a repetitive or iterative mechanism. An adversary may guess login credentials without prior knowledge of system or environment passwords during an operation by using a list of common passwords. Password guessing may or may not take into account the target's policies on password complexity or use policies that may lock accounts out after a number of failed attempts.",
         insertText: "T1110.001",
         parents: ["T1110"],
+        artifacts: {"accesses": ["Password"], "modifies": ["AuthenticationLog"]},
     }
     ,    {
         label: "System Information Discovery",
@@ -7105,6 +7515,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use the information from [System Information Discovery](https://attack.mitre.org/techniques/T1082) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1082",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-access": ["DecoyArtifact"], "may-invoke": ["CreateProcess"]},
     }
     ,    {
         label: "Service Execution",
@@ -7112,6 +7523,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute a binary, command, or script via a method that interacts with Windows services, such as the Service Control Manager. This can be done by either creating a new service or modifying an existing service. This technique is the execution used in conjunction with [New Service](https://attack.mitre.org/techniques/T1050) and [Modify Existing Service](https://attack.mitre.org/techniques/T1031) during service persistence or privilege escalation.",
         insertText: "T1035",
         parents: ["ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Service Execution",
@@ -7126,6 +7538,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand. They extend the functionality of the kernel without the need to reboot the system. For example, one type of module is the device driver, which allows the kernel to access hardware connected to the system.(Citation: Linux Kernel Programming)\u00a0",
         insertText: "T1547.006",
         parents: ["T1547"],
+        artifacts: {"modifies": ["KernelModule"]},
     }
     ,    {
         label: "Kernel Modules and Extensions",
@@ -7133,6 +7546,7 @@ export const COMPLETION_DATA = [
         documentation: "Loadable Kernel Modules (or LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand. They extend the functionality of the kernel without the need to reboot the system. For example, one type of module is the device driver, which allows the kernel to access hardware connected to the system. (Citation: Linux Kernel Programming)\u00a0When used maliciously, Loadable Kernel Modules (LKMs) can be a type of kernel-mode [Rootkit](https://attack.mitre.org/techniques/T1014) that run with the highest operating system privilege (Ring 0). (Citation: Linux Kernel Module Programming Guide)\u00a0Adversaries can use loadable kernel modules to covertly persist on a system and evade defenses. Examples have been found in the wild and there are some open source projects. (Citation: Volatility Phalanx2) (Citation: CrowdStrike Linux Rootkit) (Citation: GitHub Reptile) (Citation: GitHub Diamorphine)",
         insertText: "T1215",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Clear Persistence",
@@ -7147,6 +7561,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may manipulate products or product delivery mechanisms prior to receipt by a final consumer for the purpose of data or system compromise.",
         insertText: "T1195",
         parents: ["InitialAccessTechnique"],
+        artifacts: {"modifies": ["DigitalArtifact"]},
     }
     ,    {
         label: "Direct Network Flood",
@@ -7154,6 +7569,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target. This DoS attack may also reduce the availability and functionality of the targeted system(s) and network. [Direct Network Flood](https://attack.mitre.org/techniques/T1498/001)s are when one or more systems are used to send a high-volume of network packets towards the targeted service's network. Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well.",
         insertText: "T1498.001",
         parents: ["T1498"],
+        artifacts: {"creates": ["InboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Disable Crypto Hardware",
@@ -7168,6 +7584,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search connected removable media on computers they have compromised to find files of interest. Sensitive data can be collected from any removable media (optical disk drive, USB memory, etc.) connected to the compromised system prior to Exfiltration. Interactive command shells may be in use, and common functionality within [cmd](https://attack.mitre.org/software/S0106) may be used to gather information.",
         insertText: "T1025",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["RemovableMediaDevice"]},
     }
     ,    {
         label: "LC_LOAD_DYLIB Addition",
@@ -7175,6 +7592,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by the execution of tainted binaries. Mach-O binaries have a series of headers that are used to perform certain operations when a binary is loaded. The LC_LOAD_DYLIB header in a Mach-O binary tells macOS and OS X which dynamic libraries (dylibs) to load during execution time. These can be added ad-hoc to the compiled binary as long as adjustments are made to the rest of the fields and dependencies.(Citation: Writing Bad Malware for OSX) There are tools available to perform these changes.",
         insertText: "T1546.006",
         parents: ["T1546"],
+        artifacts: {"modifies": ["ExecutableBinary"]},
     }
     ,    {
         label: "LC_LOAD_DYLIB Addition",
@@ -7182,6 +7600,7 @@ export const COMPLETION_DATA = [
         documentation: "Mach-O binaries have a series of headers that are used to perform certain operations when a binary is loaded. The LC_LOAD_DYLIB header in a Mach-O binary tells macOS and OS X which dynamic libraries (dylibs) to load during execution time. These can be added ad-hoc to the compiled binary as long adjustments are made to the rest of the fields and dependencies (Citation: Writing Bad Malware for OSX). There are tools available to perform these changes. Any changes will invalidate digital signatures on binaries because the binary is being modified. Adversaries can remediate this issue by simply removing the LC_CODE_SIGNATURE command from the binary so that the signature isn\u2019t checked at load time (Citation: Malware Persistence on OS X).",
         insertText: "T1161",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Authentication Package",
@@ -7189,6 +7608,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse authentication packages to execute DLLs when the system boots. Windows authentication package DLLs are loaded by the Local Security Authority (LSA) process at system start. They provide support for multiple logon processes and multiple security protocols to the operating system.(Citation: MSDN Authentication Packages)",
         insertText: "T1547.002",
         parents: ["T1547"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Authentication Package",
@@ -7196,6 +7616,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Authentication Package DLLs are loaded by the Local Security Authority (LSA) process at system start. They provide support for multiple logon processes and multiple security protocols to the operating system. (Citation: MSDN Authentication Packages)",
         insertText: "T1131",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Data Encrypted for Impact",
@@ -7203,6 +7624,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources. They can attempt to render stored data inaccessible by encrypting files or data on local and remote drives and withholding access to a decryption key. This may be done in order to extract monetary compensation from a victim in exchange for decryption or a decryption key (ransomware) or to render data permanently inaccessible in cases where the key is not saved or transmitted.(Citation: US-CERT Ransomware 2016)(Citation: FireEye WannaCry 2017)(Citation: US-CERT NotPetya 2017)(Citation: US-CERT SamSam 2018)",
         insertText: "T1486",
         parents: ["ImpactTechnique"],
+        artifacts: {"encrypts": ["File"], "uses": ["CryptographicKey"]},
     }
     ,    {
         label: "Runtime Data Manipulation",
@@ -7210,6 +7632,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify systems in order to manipulate the data as it is accessed and displayed to an end user.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating runtime data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1494",
         parents: ["ImpactTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Runtime Data Manipulation",
@@ -7217,6 +7640,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify systems in order to manipulate the data as it is accessed and displayed to an end user, thus threatening the integrity of the data.(Citation: FireEye APT38 Oct 2018)(Citation: DOJ Lazarus Sony 2018) By manipulating runtime data, adversaries may attempt to affect a business process, organizational understanding, and decision making.",
         insertText: "T1565.003",
         parents: ["T1565"],
+        artifacts: {"may-modify": ["ExecutableFile"]},
     }
     ,    {
         label: "Services Registry Permissions Weakness",
@@ -7224,6 +7648,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services. Adversaries may use flaws in the permissions for Registry keys related to services to redirect from the originally specified executable to one that they control, in order to launch their own code when a service starts. Windows stores local service configuration information in the Registry under <code>HKLM\\SYSTEM\\CurrentControlSet\\Services</code>. The information stored under a service's Registry keys can be manipulated to modify a service's execution parameters through tools such as the service controller, sc.exe,  [PowerShell](https://attack.mitre.org/techniques/T1059/001), or [Reg](https://attack.mitre.org/software/S0075). Access to Registry keys is controlled through access control lists and user permissions. (Citation: Registry Key Security)(Citation: malware_hides_service)",
         insertText: "T1574.011",
         parents: ["T1574"],
+        artifacts: {"modifies": ["SystemConfigurationInitDatabaseRecord"]},
     }
     ,    {
         label: "Offensive Technique",
@@ -7238,6 +7663,8 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can modify property list files (plist files) to execute their code as part of establishing persistence. Plist files are used by macOS applications to store properties and configuration settings for applications and services. Applications use information plist files, <code>Info.plist</code>, to tell the operating system how to handle the application at runtime using structured metadata in the form of keys and values. Plist files are formatted in XML and based on Apple's Core Foundation DTD and can be saved in text or binary format.(Citation: fileinfo plist file description)",
         insertText: "T1547.011",
         parents: ["T1547"],
+        deprecated: true,
+        artifacts: {"modifies": ["ApplicationConfigurationFile"]},
     }
     ,    {
         label: "Plist Modification",
@@ -7245,6 +7672,7 @@ export const COMPLETION_DATA = [
         documentation: "Property list (plist) files contain all of the information that macOS and OS X uses to configure applications and services. These files are UTF-8 encoded and formatted like XML documents via a series of keys surrounded by < >. They detail when programs should execute, file paths to the executables, program arguments, required OS permissions, and many others. plists are located in certain locations depending on their purpose such as <code>/Library/Preferences</code> (which execute with elevated privileges) and <code>~/Library/Preferences</code> (which execute with a user's privileges).",
         insertText: "T1150",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Redundant Access",
@@ -7252,6 +7680,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated. Please use [Create Account](https://attack.mitre.org/techniques/T1136), [Web Shell](https://attack.mitre.org/techniques/T1505/003), and [External Remote Services](https://attack.mitre.org/techniques/T1133) where appropriate.**",
         insertText: "T1108",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Remote Email Collection",
@@ -7259,6 +7688,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may target an Exchange server, Office 365, or Google Workspace to collect sensitive information. Adversaries may leverage a user's credentials and interact directly with the Exchange server to acquire information from within a network. Adversaries may also access externally facing Exchange services, Office 365, or Google Workspace to access email using credentials or access tokens. Tools such as [MailSniper](https://attack.mitre.org/software/S0413) can be used to automate searches for specific keywords.",
         insertText: "T1114.002",
         parents: ["T1114"],
+        artifacts: {"accesses": ["MailServer"]},
     }
     ,    {
         label: "Data from Configuration Repository",
@@ -7273,6 +7703,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may leverage information repositories to mine valuable information. Information repositories are tools that allow for storage of information, typically to facilitate collaboration or information sharing between users, and can store a wide variety of data that may aid adversaries in further objectives, or direct access to the target information. Adversaries may also abuse external sharing features to share sensitive documents with recipients outside of the organization.",
         insertText: "T1213",
         parents: ["CollectionTechnique"],
+        artifacts: {"accesses": ["Resource"]},
     }
     ,    {
         label: "Process Doppelg\u00e4nging",
@@ -7280,6 +7711,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Transactional NTFS (TxF) was introduced in Vista as a method to perform safe file operations. (Citation: Microsoft TxF) To ensure data integrity, TxF enables only one transacted handle to write to a file at a given time. Until the write handle transaction is terminated, all other handles are isolated from the writer and may only read the committed version of the file that existed at the time the handle was opened. (Citation: Microsoft Basic TxF Concepts) To avoid corruption, TxF performs an automatic rollback if the system or application fails during a write transaction. (Citation: Microsoft Where to use TxF)",
         insertText: "T1186",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Process Doppelg\u00e4nging",
@@ -7287,6 +7719,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into process via process doppelg\u00e4nging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelg\u00e4nging is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.013",
         parents: ["T1055"],
+        artifacts: {"invokes": ["CreateProcess"]},
     }
     ,    {
         label: "Lateral Tool Transfer",
@@ -7294,6 +7727,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may transfer tools or other files between systems in a compromised environment. Once brought into the victim environment (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) files may then be copied from one system to another to stage adversary tools or other files over the course of an operation.",
         insertText: "T1570",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"produces": ["IntranetFileTransferTraffic"]},
     }
     ,    {
         label: "Change Default File Association",
@@ -7301,6 +7735,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence by executing malicious content triggered by a file type association. When a file is opened, the default program used to open the file (also called the file association or handler) is checked. File association selections are stored in the Windows Registry and can be edited by users, administrators, or programs that have Registry access or by administrators using the built-in assoc utility.(Citation: Microsoft Change Default Programs)(Citation: Microsoft File Handlers)(Citation: Microsoft Assoc Oct 2017) Applications can modify the file association for a given file extension to call an arbitrary program when a file with the given extension is opened.",
         insertText: "T1546.001",
         parents: ["T1546"],
+        artifacts: {"modifies": ["SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Change Default File Association",
@@ -7308,6 +7743,7 @@ export const COMPLETION_DATA = [
         documentation: "When a file is opened, the default program used to open the file (also called the file association or handler) is checked. File association selections are stored in the Windows Registry and can be edited by users, administrators, or programs that have Registry access (Citation: Microsoft Change Default Programs) (Citation: Microsoft File Handlers) or by administrators using the built-in assoc utility. (Citation: Microsoft Assoc Oct 2017) Applications can modify the file association for a given file extension to call an arbitrary program when a file with the given extension is opened.",
         insertText: "T1042",
         parents: ["PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "GUI Input Capture",
@@ -7315,6 +7751,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt. When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: [Bypass User Account Control](https://attack.mitre.org/techniques/T1548/002)).",
         insertText: "T1056.002",
         parents: ["T1056"],
+        artifacts: {"accesses": ["GraphicalUserInterface"]},
     }
     ,    {
         label: "Wordlist Scanning",
@@ -7329,6 +7766,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking environment variables used to load libraries. The PATH environment variable contains a list of directories (User and System) that the OS searches sequentially through in search of the binary that was called from a script or the command line.",
         insertText: "T1574.007",
         parents: ["T1574"],
+        artifacts: {"creates": ["ExecutableFile"]},
     }
     ,    {
         label: "KernelCallbackTable",
@@ -7350,6 +7788,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may abuse the [at](https://attack.mitre.org/software/S0110) utility to perform task scheduling for initial, recurring, or future execution of malicious code. The [at](https://attack.mitre.org/software/S0110) command within Linux operating systems enables administrators to schedule tasks.(Citation: Kifarunix - Task Scheduling in Linux)",
         insertText: "T1053.001",
         parents: ["T1053"],
+        deprecated: true,
     }
     ,    {
         label: "External Defacement",
@@ -7357,6 +7796,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may deface systems external to an organization in an attempt to deliver messaging, intimidate, or otherwise mislead an organization or users. [External Defacement](https://attack.mitre.org/techniques/T1491/002) may ultimately cause users to distrust the systems and to question/discredit the system\u2019s integrity. Externally-facing websites are a common victim of defacement; often targeted by adversary and hacktivist groups in order to push a political message or spread propaganda.(Citation: FireEye Cyber Threats to Media Industries)(Citation: Kevin Mandia Statement to US Senate Committee on Intelligence)(Citation: Anonymous Hackers Deface Russian Govt Site) [External Defacement](https://attack.mitre.org/techniques/T1491/002) may be used as a catalyst to trigger events, or as a response to actions taken by an organization or government. Similarly, website defacement may also be used as setup, or a precursor, for future attacks such as [Drive-by Compromise](https://attack.mitre.org/techniques/T1189).(Citation: Trend Micro Deep Dive Into Defacement)",
         insertText: "T1491.002",
         parents: ["T1491"],
+        artifacts: {"modifies": ["NetworkResource"]},
     }
     ,    {
         label: "Password Policy Discovery",
@@ -7371,6 +7811,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may gather the system time and/or time zone settings from a local or remote system. The system time is set and stored by services, such as the Windows Time Service on Windows or <code>systemsetup</code> on macOS.(Citation: MSDN System Time)(Citation: Technet Windows Time Service)(Citation: systemsetup mac time) These time settings may also be synchronized between systems and services in an enterprise network, typically accomplished with a network time server within a domain.(Citation: Mac Time Sync)(Citation: linux system time)",
         insertText: "T1124",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-invoke": ["CreateProcess", "GetSystemTime"]},
     }
     ,    {
         label: "Process Hollowing",
@@ -7378,6 +7819,7 @@ export const COMPLETION_DATA = [
         documentation: "Process hollowing occurs when a process is created in a suspended state then its memory is unmapped and replaced with malicious code. Similar to [Process Injection](https://attack.mitre.org/techniques/T1055), execution of the malicious code is masked under a legitimate process and may evade defenses and detection analysis. (Citation: Leitch Hollowing) (Citation: Elastic Process Injection July 2017)",
         insertText: "T1093",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Process Hollowing",
@@ -7385,6 +7827,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses. Process hollowing is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.012",
         parents: ["T1055"],
+        artifacts: {"modifies": ["ProcessCodeSegment"]},
     }
     ,    {
         label: "Defense Evasion Technique",
@@ -7399,6 +7842,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may execute their own malicious payloads by hijacking environment variables the dynamic linker uses to load shared libraries. During the execution preparation phase of a program, the dynamic linker loads specified absolute paths of shared libraries from environment variables and files, such as <code>LD_PRELOAD</code> on Linux or <code>DYLD_INSERT_LIBRARIES</code> on macOS. Libraries specified in environment variables are loaded first, taking precedence over system libraries with the same function name.(Citation: Man LD.SO)(Citation: TLDP Shared Libraries)(Citation: Apple Doco Archive Dynamic Libraries) These variables are often used by developers to debug binaries without needing to recompile, deconflict mapped symbols, and implement custom functions without changing the original library.(Citation: Baeldung LD_PRELOAD)",
         insertText: "T1574.006",
         parents: ["T1574"],
+        artifacts: {"modifies": ["OperatingSystemConfigurationFile"]},
     }
     ,    {
         label: "Component Firmware",
@@ -7406,6 +7850,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify component firmware to persist on systems. Some adversaries may employ sophisticated means to compromise computer components and install malicious firmware that will execute adversary code outside of the operating system and main system firmware or BIOS. This technique may be similar to [System Firmware](https://attack.mitre.org/techniques/T1542/001) but conducted upon other system components/devices that may not have the same capability or level of integrity checking.",
         insertText: "T1542.002",
         parents: ["T1542"],
+        artifacts: {"modifies": ["Firmware"]},
     }
     ,    {
         label: "Component Firmware",
@@ -7413,6 +7858,7 @@ export const COMPLETION_DATA = [
         documentation: "Some adversaries may employ sophisticated means to compromise computer components and install malicious firmware that will execute adversary code outside of the operating system and main system firmware or BIOS. This technique may be similar to [System Firmware](https://attack.mitre.org/techniques/T1019) but conducted upon other system components that may not have the same capability or level of integrity checking. Malicious device firmware could provide both a persistent level of access to systems despite potential typical failures to maintain access and hard disk re-images, as well as a way to evade host software-based defenses and integrity checks.",
         insertText: "T1109",
         parents: ["DefenseEvasionTechnique", "PersistenceTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Device Registration",
@@ -7427,6 +7873,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows contains accessibility features that may be launched with a key combination before a user has logged in (for example, when the user is on the Windows logon screen). An adversary can modify the way these programs are launched to get a command prompt or backdoor without logging in to the system.",
         insertText: "T1015",
         parents: ["PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Accessibility Features",
@@ -7434,6 +7881,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by accessibility features. Windows contains accessibility features that may be launched with a key combination before a user has logged in (ex: when the user is on the Windows logon screen). An adversary can modify the way these programs are launched to get a command prompt or backdoor without logging in to the system.",
         insertText: "T1546.008",
         parents: ["T1546"],
+        artifacts: {"may-create": ["IntranetAdministrativeNetworkTraffic"], "may-modify": ["ExecutableBinary", "SystemConfigurationDatabaseRecord"]},
     }
     ,    {
         label: "Implant Internal Image",
@@ -7441,6 +7889,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may implant cloud or container images with malicious code to establish persistence after gaining access to an environment. Amazon Web Services (AWS) Amazon Machine Images (AMIs), Google Cloud Platform (GCP) Images, and Azure Images as well as popular container runtimes such as Docker can be implanted or backdoored. Unlike [Upload Malware](https://attack.mitre.org/techniques/T1608/001), this technique focuses on adversaries implanting an image in a registry within a victim\u2019s environment. Depending on how the infrastructure is provisioned, this could provide persistent access if the infrastructure provisioning tool is instructed to always use the latest image.(Citation: Rhino Labs Cloud Image Backdoor Technique Sept 2019)",
         insertText: "T1525",
         parents: ["PersistenceTechnique"],
+        artifacts: {"adds": ["ContainerImage"]},
     }
     ,    {
         label: "Code Signing Certificates",
@@ -7462,6 +7911,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.(Citation: ESET Gamaredon June 2020)",
         insertText: "T1020",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "Data Transfer Size Limits",
@@ -7469,6 +7919,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds. This approach may be used to avoid triggering network data transfer threshold alerts.",
         insertText: "T1030",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "Ignore Process Interrupts",
@@ -7490,6 +7941,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may forge credential materials that can be used to gain access to web applications or Internet services. Web applications and services (hosted in cloud SaaS environments or on-premise servers) often use session cookies, tokens, or other materials to authenticate and authorize user access.",
         insertText: "T1606",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"forges": ["Credential"]},
     }
     ,    {
         label: "File and Directory Permissions Modification",
@@ -7497,6 +7949,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify file or directory permissions/attributes to evade access control lists (ACLs) and access protected files.(Citation: Hybrid Analysis Icacls1 June 2018)(Citation: Hybrid Analysis Icacls2 May 2018) File and directory permissions are commonly managed by ACLs configured by the file or directory owner, or users with the appropriate permissions. File and directory ACL implementations vary by platform, but generally explicitly designate which users or groups can perform which actions (read, write, execute, etc.).",
         insertText: "T1222",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"modifies": ["AccessControlConfiguration"]},
     }
     ,    {
         label: "Customer Relationship Management Software",
@@ -7518,6 +7971,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may disable or modify the Linux audit system to hide malicious activity and avoid detection. Linux admins use the Linux Audit system to track security-relevant information on a system. The Linux Audit system operates at the kernel-level and maintains event logs on application and system activity such as process, network, file, and login events based on pre-configured rules.",
         insertText: "T1562.012",
         parents: ["T1562"],
+        artifacts: {"disables": ["KernelAPISensor"]},
     }
     ,    {
         label: "Scheduled Task/Job",
@@ -7525,6 +7979,7 @@ export const COMPLETION_DATA = [
         documentation: "The sub-techniques of this are specific software implementations of scheduling capabilities.",
         insertText: "T1053",
         parents: ["ExecutionTechnique", "PersistenceTechnique", "PrivilegeEscalationTechnique"],
+        artifacts: {"executes": ["ScheduledJob"], "invokes": ["CreateProcess"], "modifies": ["JobSchedule"]},
     }
     ,    {
         label: "Develop Capabilities",
@@ -7546,6 +8001,7 @@ export const COMPLETION_DATA = [
         documentation: "**This technique has been deprecated and should no longer be used.**",
         insertText: "T1149",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Steal or Forge Authentication Certificates",
@@ -7553,6 +8009,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may steal or forge certificates used for authentication to access remote systems or resources. Digital certificates are often used to sign and encrypt messages and/or files. Certificates are also used as authentication material. For example, Azure AD device certificates and Active Directory Certificate Services (AD CS) certificates bind to an identity and can be used as credentials for domain accounts.(Citation: O365 Blog Azure AD Device IDs)(Citation: Microsoft AD CS Overview)",
         insertText: "T1649",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"accesses": ["CertificateFile"], "forges": ["Certificate"], "may-access": ["CertificateTrustStore", "CredentialManagementSystem"]},
     }
     ,    {
         label: "Modify Cloud Resource Hierarchy",
@@ -7560,6 +8017,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to modify hierarchical structures in infrastructure-as-a-service (IaaS) environments in order to evade defenses.",
         insertText: "T1666",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"modifies": ["CloudConfiguration"]},
     }
     ,    {
         label: "Virtual Private Server",
@@ -7588,6 +8046,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories. Content stored on network drives or in other shared locations may be tainted by adding malicious programs, scripts, or exploit code to otherwise valid files. Once a user opens the shared tainted content, the malicious portion can be executed to run the adversary's code on a remote system. Adversaries may use tainted shared content to move laterally.",
         insertText: "T1080",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"modifies": ["NetworkResource"]},
     }
     ,    {
         label: "Mark-of-the-Web Bypass",
@@ -7602,6 +8061,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may revert changes made to a cloud instance after they have performed malicious activities in attempt to evade detection and remove evidence of their presence. In highly virtualized environments, such as cloud-based infrastructure, this may be accomplished by restoring virtual machine (VM) or data storage snapshots through the cloud management dashboard or cloud APIs.",
         insertText: "T1578.004",
         parents: ["T1578"],
+        artifacts: {"modifies": ["CloudInstanceMetadata", "Host"]},
     }
     ,    {
         label: "Revert Cloud Instance",
@@ -7609,6 +8069,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may revert changes made to a cloud instance after they have performed malicious activities in attempt to evade detection and remove evidence of their presence. In highly virtualized environments, such as cloud-based infrastructure, this may be accomplished by restoring virtual machine (VM) or data storage snapshots through the cloud management dashboard or cloud APIs.",
         insertText: "T1536",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "One-Way Communication",
@@ -7623,6 +8084,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can use stolen session cookies to authenticate to web applications and services. This technique bypasses some multi-factor authentication protocols since the session is already authenticated.(Citation: Pass The Cookie)",
         insertText: "T1550.004",
         parents: ["T1550"],
+        artifacts: {"adds": ["SessionCookie"], "produces": ["WebNetworkTraffic"]},
     }
     ,    {
         label: "Web Session Cookie",
@@ -7630,6 +8092,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can use stolen session cookies to authenticate to web applications and services. This technique bypasses some multi-factor authentication protocols since the session is already authenticated.(Citation: Pass The Cookie)",
         insertText: "T1506",
         parents: ["DefenseEvasionTechnique", "LateralMovementTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Search Open Technical Databases",
@@ -7644,6 +8107,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to get information about running processes on a system. Information obtained could be used to gain an understanding of common software/applications running on systems within the network. Administrator or otherwise elevated access may provide better process details. Adversaries may use the information from [Process Discovery](https://attack.mitre.org/techniques/T1057) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1057",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-invoke": ["CreateProcess", "GetRunningProcesses"]},
     }
     ,    {
         label: "Firmware Corruption",
@@ -7658,6 +8122,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may modify host software binaries to establish persistent access to systems. Software binaries/executables provide a wide range of system commands or services, programs, and libraries. Common software binaries are SSH clients, FTP clients, email clients, web browsers, and many other user or server applications.",
         insertText: "T1554",
         parents: ["PersistenceTechnique"],
+        artifacts: {"modifies": ["ClientApplication"]},
     }
     ,    {
         label: "Encrypted/Encoded File",
@@ -7679,6 +8144,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use credentials obtained from breach dumps of unrelated accounts to gain access to target accounts through credential overlap. Occasionally, large numbers of username and password pairs are dumped online when a website or service is compromised and the user account credentials accessed. The information may be useful to an adversary attempting to compromise accounts by taking advantage of the tendency for users to use the same passwords across personal and business accounts.",
         insertText: "T1110.004",
         parents: ["T1110"],
+        artifacts: {"may-create": ["IntranetAdministrativeNetworkTraffic"], "modifies": ["AuthenticationLog"]},
     }
     ,    {
         label: "Non-Application Layer Protocol",
@@ -7686,6 +8152,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.(Citation: Wikipedia OSI) Specific examples include use of network layer protocols, such as the Internet Control Message Protocol (ICMP), transport layer protocols, such as the User Datagram Protocol (UDP), session layer protocols, such as Socket Secure (SOCKS), as well as redirected/tunneled protocols, such as Serial over LAN (SOL).",
         insertText: "T1095",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"produces": ["OutboundInternetNetworkTraffic"]},
     }
     ,    {
         label: "Hidden File System",
@@ -7693,6 +8160,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use a hidden file system to conceal malicious activity from users and security tools. File systems provide a structure to store and access data from physical storage. Typically, a user engages with a file system through applications that allow them to access files and directories, which are an abstraction from their physical location (ex: disk sector). Standard file systems include FAT, NTFS, ext4, and APFS. File systems can also contain other structures, such as the Volume Boot Record (VBR) and Master File Table (MFT) in NTFS.(Citation: MalwareTech VFS Nov 2014)",
         insertText: "T1564.005",
         parents: ["T1564"],
+        artifacts: {"may-modify": ["SystemConfigurationDatabase"], "modifies": ["Storage"]},
     }
     ,    {
         label: "System Owner/User Discovery",
@@ -7700,6 +8168,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system. They may do this, for example, by retrieving account usernames or by using [OS Credential Dumping](https://attack.mitre.org/techniques/T1003). The information may be collected in a number of different ways using other Discovery techniques, because user and username details are prevalent throughout a system and include running process ownership, file/directory ownership, session information, and system logs. Adversaries may use the information from [System Owner/User Discovery](https://attack.mitre.org/techniques/T1033) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.",
         insertText: "T1033",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-access": ["DirectoryService", "GetSystemConfigValue", "PasswordFile", "ProcessSegment"], "may-invoke": ["CopyToken", "CreateProcess"]},
     }
     ,    {
         label: "Internet Connection Discovery",
@@ -7714,6 +8183,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may employ a known asymmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Asymmetric cryptography, also known as public key cryptography, uses a keypair per party: one public that can be freely distributed, and one private. Due to how the keys are generated, the sender encrypts data with the receiver\u2019s public key and the receiver decrypts the data with their private key. This ensures that only the intended recipient can read the encrypted data. Common public key encryption algorithms include RSA and ElGamal.",
         insertText: "T1573.002",
         parents: ["T1573"],
+        artifacts: {"creates": ["OutboundInternetEncryptedTraffic"], "may-transfer": ["CertificateFile"]},
     }
     ,    {
         label: "Content Injection",
@@ -7728,6 +8198,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may remove share connections that are no longer useful in order to clean up traces of their operation. Windows shared drive and [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002) connections can be removed when no longer needed. [Net](https://attack.mitre.org/software/S0039) is an example utility that can be used to remove network share connections with the <code>net use \\\\system\\share /delete</code> command. (Citation: Technet Net Use)",
         insertText: "T1070.005",
         parents: ["T1070"],
+        artifacts: {"unmounts": ["NetworkFileShareResource"]},
     }
     ,    {
         label: "Network Share Connection Removal",
@@ -7735,6 +8206,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may remove share connections that are no longer useful in order to clean up traces of their operation. Windows shared drive and [Windows Admin Shares](https://attack.mitre.org/techniques/T1077) connections can be removed when no longer needed. [Net](https://attack.mitre.org/software/S0039) is an example utility that can be used to remove network share connections with the <code>net use \\\\system\\share /delete</code> command. (Citation: Technet Net Use)",
         insertText: "T1126",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Create Process with Token",
@@ -7742,6 +8214,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may create a new process with an existing token to escalate privileges and bypass access controls. Processes can be created with the token and resulting security context of another user using features such as <code>CreateProcessWithTokenW</code> and <code>runas</code>.(Citation: Microsoft RunAs)",
         insertText: "T1134.002",
         parents: ["T1134"],
+        artifacts: {"copies": ["AccessToken"], "may-modify": ["EventLog"]},
     }
     ,    {
         label: "Install Root Certificate",
@@ -7749,6 +8222,7 @@ export const COMPLETION_DATA = [
         documentation: "Root certificates are used in public key cryptography to identify a root certificate authority (CA). When a root certificate is installed, the system or application will trust certificates in the root's chain of trust that have been signed by the root certificate. (Citation: Wikipedia Root Certificate) Certificates are commonly used for establishing secure TLS/SSL communications within a web browser. When a user attempts to browse a website that presents a certificate that is not trusted an error message will be displayed to warn the user of the security risk. Depending on the security settings, the browser may not allow the user to establish a connection to the website.",
         insertText: "T1130",
         parents: ["DefenseEvasionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Install Root Certificate",
@@ -7756,6 +8230,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may install a root certificate on a compromised system to avoid warnings when connecting to adversary controlled web servers. Root certificates are used in public key cryptography to identify a root certificate authority (CA). When a root certificate is installed, the system or application will trust certificates in the root's chain of trust that have been signed by the root certificate.(Citation: Wikipedia Root Certificate) Certificates are commonly used for establishing secure TLS/SSL communications within a web browser. When a user attempts to browse a website that presents a certificate that is not trusted an error message will be displayed to warn the user of the security risk. Depending on the security settings, the browser may not allow the user to establish a connection to the website.",
         insertText: "T1553.004",
         parents: ["T1553"],
+        artifacts: {"modifies": ["CertificateTrustStore"]},
     }
     ,    {
         label: "Credentials In Files",
@@ -7763,6 +8238,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search local file systems and remote file shares for files containing insecurely stored credentials. These can be files created by users to store their own credentials, shared credential stores for a group of individuals, configuration files containing passwords for a system or service, or source code/binary files containing embedded passwords.",
         insertText: "T1552.001",
         parents: ["T1552"],
+        artifacts: {"accesses": ["File"]},
     }
     ,    {
         label: "Persistence Technique",
@@ -7784,6 +8260,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol. Symmetric encryption algorithms use the same key for plaintext encryption and ciphertext decryption. Common symmetric encryption algorithms include AES, DES, 3DES, Blowfish, and RC4.",
         insertText: "T1573.001",
         parents: ["T1573"],
+        artifacts: {"creates": ["OutboundInternetEncryptedTraffic"]},
     }
     ,    {
         label: "Communication Through Removable Media",
@@ -7791,6 +8268,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries can perform command and control between compromised hosts on potentially disconnected networks using removable media to transfer commands from system to system.(Citation: ESET Sednit USBStealer 2014) Both systems would need to be compromised, with the likelihood that an Internet-connected system was compromised first and the second through lateral movement by [Replication Through Removable Media](https://attack.mitre.org/techniques/T1091). Commands and files would be relayed from the disconnected system to the Internet-connected system to which the adversary has direct access.",
         insertText: "T1092",
         parents: ["CommandAndControlTechnique"],
+        artifacts: {"modifies": ["RemovableMediaDevice"]},
     }
     ,    {
         label: "Unused/Unsupported Cloud Regions",
@@ -7812,6 +8290,7 @@ export const COMPLETION_DATA = [
         documentation: "Windows Control Panel items are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files, the latter are actually renamed dynamic-link library (.dll) files that export a CPlApplet function. (Citation: Microsoft Implementing CPL) (Citation: TrendMicro CPL Malware Jan 2014) Control Panel items can be executed directly from the command line, programmatically via an application programming interface (API) call, or by simply double-clicking the file. (Citation: Microsoft Implementing CPL) (Citation: TrendMicro CPL Malware Jan 2014) (Citation: TrendMicro CPL Malware Dec 2013)",
         insertText: "T1196",
         parents: ["DefenseEvasionTechnique", "ExecutionTechnique"],
+        deprecated: true,
     }
     ,    {
         label: "Exploitation of Remote Services",
@@ -7819,6 +8298,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may exploit remote services to gain unauthorized access to internal systems once inside of a network. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code.\u00a0A common goal for post-compromise exploitation of remote services is for lateral movement to enable access to a remote system.",
         insertText: "T1210",
         parents: ["LateralMovementTechnique"],
+        artifacts: {"may-modify": ["ProcessCodeSegment", "ProcessSegment", "StackFrame"], "produces": ["IntranetNetworkTraffic"]},
     }
     ,    {
         label: "Reversible Encryption",
@@ -7833,6 +8313,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to mimic features of valid code signatures to increase the chance of deceiving a user, analyst, or tool. Code signing provides a level of authenticity on a binary from the developer and a guarantee that the binary has not been tampered with. Adversaries can copy the metadata and signature information from a signed program, then use it as a template for an unsigned program. Files with invalid code signatures will fail digital signature validation checks, but they may appear more legitimate to users and security tools may improperly handle these files.(Citation: Threatexpress MetaTwin 2017)",
         insertText: "T1036.001",
         parents: ["T1036"],
+        artifacts: {"creates": ["ExecutableBinary"]},
     }
     ,    {
         label: "Steal Web Session Cookie",
@@ -7840,6 +8321,7 @@ export const COMPLETION_DATA = [
         documentation: "An adversary may steal web application or service session cookies and use them to gain access to web applications or Internet services as an authenticated user without needing credentials. Web applications and services often use session cookies as an authentication token after a user has authenticated to a website.",
         insertText: "T1539",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"accesses": ["SessionCookie"]},
     }
     ,    {
         label: "Deobfuscate/Decode Files or Information",
@@ -7847,6 +8329,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may use [Obfuscated Files or Information](https://attack.mitre.org/techniques/T1027) to hide artifacts of an intrusion from analysis. They may require separate mechanisms to decode or deobfuscate that information depending on how they intend to use it. Methods for doing that include built-in functionality of malware or by using utilities present on the system.",
         insertText: "T1140",
         parents: ["DefenseEvasionTechnique"],
+        artifacts: {"invokes": ["CreateProcess"], "may-add": ["ExecutableFile"], "may-modify": ["EventLog"]},
     }
     ,    {
         label: "Hardware Additions",
@@ -7854,6 +8337,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may introduce computer accessories, networking hardware, or other computing devices into a system or network that can be used as a vector to gain access. Rather than just connecting and distributing payloads via removable storage (i.e. [Replication Through Removable Media](https://attack.mitre.org/techniques/T1091)), more robust hardware additions can be used to introduce new functionalities and/or features into a system that can then be abused.",
         insertText: "T1200",
         parents: ["InitialAccessTechnique"],
+        artifacts: {"connects": ["HardwareDevice"]},
     }
     ,    {
         label: "Time Based Checks",
@@ -7861,6 +8345,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may employ various time-based methods to detect and avoid virtualization and analysis environments. This may include enumerating time-based properties, such as uptime or the system clock, as well as the use of timers or other triggers to avoid a virtual machine environment (VME) or sandbox, specifically those that are automated or only operate for a limited amount of time.",
         insertText: "T1497.003",
         parents: ["T1497"],
+        artifacts: {"may-invoke": ["GetSystemTime"], "may-run": ["SystemTimeApplication"]},
     }
     ,    {
         label: "Electron Applications",
@@ -7889,6 +8374,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may impair command history logging to hide commands they run on a compromised system. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they've done.",
         insertText: "T1562.003",
         parents: ["T1562"],
+        artifacts: {"may-modify": ["UserInitScript", "WindowsRegistryKey"], "modifies": ["ProcessEnvironmentVariable"]},
     }
     ,    {
         label: "Exfiltration Over Other Network Medium",
@@ -7896,6 +8382,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel. If the command and control network is a wired Internet connection, the exfiltration may occur, for example, over a WiFi connection, modem, cellular data connection, Bluetooth, or another radio frequency (RF) channel.",
         insertText: "T1011",
         parents: ["ExfiltrationTechnique"],
+        artifacts: {"produces": ["InternetNetworkTraffic"]},
     }
     ,    {
         label: "System Service Discovery",
@@ -7903,6 +8390,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may try to gather information about registered local system services. Adversaries may obtain information about services using tools as well as OS utility commands such as <code>sc query</code>, <code>tasklist /svc</code>, <code>systemctl --type=service</code>, and <code>net start</code>.",
         insertText: "T1007",
         parents: ["DiscoveryTechnique"],
+        artifacts: {"may-invoke": ["CreateProcess", "GetRunningProcesses"]},
     }
     ,    {
         label: "Credentials from Password Stores",
@@ -7910,6 +8398,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may search for common password storage locations to obtain user credentials.(Citation: F-Secure The Dukes) Passwords are stored in several places on a system, depending on the operating system or application holding the credentials. There are also specific applications and services that store passwords to make them easier for users to manage and maintain, such as password managers and cloud secrets vaults. Once credentials are obtained, they can be used to perform lateral movement and access restricted information.",
         insertText: "T1555",
         parents: ["CredentialAccessTechnique"],
+        artifacts: {"accesses": ["PasswordStore"], "may-access": ["DatabaseFile"]},
     }
     ,    {
         label: "File/Path Exclusions",
@@ -7924,6 +8413,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may inject malicious code into processes via ptrace (process trace) system calls in order to evade process-based defenses as well as possibly elevate privileges. Ptrace system call injection is a method of executing arbitrary code in the address space of a separate live process.",
         insertText: "T1055.008",
         parents: ["T1055"],
+        artifacts: {"invokes": ["SystemCall"]},
     }
     ,    {
         label: "Domain Controller Authentication",
@@ -7938,6 +8428,7 @@ export const COMPLETION_DATA = [
         documentation: "Adversaries may attempt to dump the contents of <code>/etc/passwd</code> and <code>/etc/shadow</code> to enable offline password cracking. Most modern Linux operating systems use a combination of <code>/etc/passwd</code> and <code>/etc/shadow</code> to store user account information including password hashes in <code>/etc/shadow</code>. By default, <code>/etc/shadow</code> is only readable by the root user.(Citation: Linux Password and Shadow File Formats)",
         insertText: "T1003.008",
         parents: ["T1003"],
+        artifacts: {"accesses": ["EncryptedCredential", "PasswordFile"]},
     }
     ,    {
         label: "Execution Guardrails",
@@ -17771,5 +18262,7 @@ export const D3FEND_STATISTICS = {
     "total": 2522,
     "relations": 2736,
     "inverse_of_pairs": 88,
-    "characteristics": 6
+    "characteristics": 6,
+    "deprecated": 144,
+    "artifact_relations": 526
 };

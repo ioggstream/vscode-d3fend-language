@@ -12,7 +12,10 @@ export interface D3fToken {
 // Scans the whole line so hovering anywhere on the token works, including
 // inside fenced code blocks (e.g. mermaid), which keep the markdown languageId.
 export function matchD3fToken(lineText: string, character: number): D3fToken | undefined {
-    const re = /d3f:([\w-]+)/g;
+    // A dot joins the token only when followed by digits, so ATT&CK
+    // sub-techniques (d3f:T1001.001) match while a sentence-final period
+    // (d3f:File.) stays out of it.
+    const re = /d3f:([\w-]+(?:\.\d+)*)/g;
     let m;
     while ((m = re.exec(lineText)) !== null) {
         if (character >= m.index && character <= m.index + m[0].length) {
