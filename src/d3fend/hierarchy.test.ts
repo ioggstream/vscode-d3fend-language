@@ -64,6 +64,14 @@ test('completion excludes deprecated concepts', () => {
     assert.ok(!inserted.includes('T1002'));
 });
 
+test('completion entries show their label and the inserted id', () => {
+    const item = completionsFor('d3f:T100')?.find((i) => i.insertText === 'T1001');
+    assert.ok(item);
+    assert.deepEqual(item.label, { label: 'Data Obfuscation', description: 'T1001' });
+    // Typing the id must still match the entry.
+    assert.match(item.filterText!, /^T1001 /);
+});
+
 test('completion triggers on a partial sub-technique id', () => {
     assert.ok(completionsFor('d3f:T1001.')?.length);
     assert.ok(completionsFor('d3f:T1001.00')?.length);

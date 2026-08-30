@@ -7,11 +7,20 @@ const createCompletionItem = (item: { label: string; kind: vscode.CompletionItem
     if (item.insertText === undefined) {
         throw new Error('insertText is undefined');
     }
-    const ret = new vscode.CompletionItem(item.insertText.toString());
+    // The human-readable label leads, with the inserted id as the grey
+    // description next to it.
+    const ret = new vscode.CompletionItem({
+        label: item.label,
+        description: item.insertText.toString(),
+    });
     ret.kind = item.kind;
     ret.documentation = item.documentation;
     ret.insertText = item.insertText;
     ret.range = item.range;
+    // Typing the id (e.g. "T1001") no longer matches the label, so filter and
+    // sort on the id while still matching words from the label.
+    ret.filterText = `${item.insertText} ${item.label}`;
+    ret.sortText = item.insertText.toString();
     return ret;
 };
 

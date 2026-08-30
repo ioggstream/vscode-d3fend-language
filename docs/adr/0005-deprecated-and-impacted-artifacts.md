@@ -72,3 +72,4 @@ Cons:
   (it matched single quotes, so every regex-based check silently found no
   items), and the tests now read named groups through `parse_items()`
   instead of positional tuples.
+- Examples: d3f:T1001.001 d3f:T1001.002 d3f:AccessMediation
