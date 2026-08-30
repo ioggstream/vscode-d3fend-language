@@ -32,6 +32,14 @@ export class Hover {
     constructor(public contents: MarkdownString[], public range?: Range) { }
 }
 
+export interface CompletionItemLabel {
+    label: string;
+    detail?: string;
+    description?: string;
+}
+
 export class CompletionItem {
-    constructor(public label: string, public kind?: string) { }
+    filterText?: string;
+    sortText?: string;
+    constructor(public label: string | CompletionItemLabel, public kind?: string) { }
 }

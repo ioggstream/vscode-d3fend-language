@@ -11,6 +11,17 @@
 - Hovering a `d3f:` token in markdown — including inside mermaid code
   blocks — shows the concept's label, definition, hierarchy links and a
   link to d3fend.mitre.org (see [ADR 4](docs/adr/0004-hover-provider.md)).
+- Concepts flagged `owl:deprecated` in the ontology (revoked ATT&CK
+  techniques) are no longer proposed by completion nor listed while
+  browsing the hierarchy; hovering one still works and marks it as
+  deprecated.
+- Offensive techniques show the artifacts they impact, grouped by
+  relation (`produces`, `modifies`, `accesses`, …). Sub-techniques
+  reuse their ancestor's, labelled as inherited.
+- ATT&CK sub-technique identifiers such as `d3f:T1001.001` are matched
+  whole: hover no longer falls back to the parent technique, and
+  completion keeps working after the dot
+  (see [ADR 5](docs/adr/0005-deprecated-and-impacted-artifacts.md)).
 
 ## 0.1.0 - Jul 3, 2026
 

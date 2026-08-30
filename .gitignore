@@ -8,5 +8,8 @@ dist*
 .vscode
 .hypothesis
 .pytest_cache
+.yaml*
+.cache
 *.py[co]
 docs/d3fend.ttl
+lesson.md
